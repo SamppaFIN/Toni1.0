@@ -1,0 +1,1889 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-15T04:35:25.001Z",
+  "sport": "football",
+  "source": "live",
+  "providers": [
+    "The Odds API",
+    "Ristikaksi — Liiga-kausiennakko 2026-27 + toteutuneet tulokset (Elo)",
+    "liiga.fi/api/v2",
+    "RSS-uutissyötteet"
+  ],
+  "leagues": [
+    "Liiga"
+  ],
+  "matches": [
+    {
+      "totals": {
+        "books": [
+          {
+            "bookmaker": "1xBet",
+            "key": "onexbet",
+            "line": 4.5,
+            "over": 1.72,
+            "under": 1.96,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:26Z",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400106234-ilves-hpk"
+          },
+          {
+            "bookmaker": "Coolbet",
+            "key": "coolbet",
+            "line": 4.5,
+            "over": 1.85,
+            "under": 1.93,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:35:04Z",
+            "link": "https://www.coolbet.com/en/sports/match/6658525"
+          },
+          {
+            "bookmaker": "William Hill",
+            "key": "williamhill",
+            "line": 4.5,
+            "over": 1.53,
+            "under": 2.5,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:55Z",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132867/ilves-tampere-vs-hpk-hameenlinna"
+          }
+        ],
+        "edges": [
+          {
+            "line": 4.5,
+            "side": "over",
+            "odds": 1.85,
+            "odds_effective": 1.85,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6658525",
+            "model_prob": 0.4874,
+            "implied_prob": 0.5747,
+            "edge": -0.0984,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 4.5,
+            "side": "under",
+            "odds": 2.5,
+            "odds_effective": 2.5,
+            "book": "William Hill",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132867/ilves-tampere-vs-hpk-hameenlinna",
+            "model_prob": 0.5126,
+            "implied_prob": 0.4253,
+            "edge": 0.2816,
+            "flag": "strong",
+            "kelly_fraction": 0.02,
+            "stake_suggestion": 2
+          }
+        ]
+      },
+      "id": "icehockey_liiga:2026-12-15:ILV-HPK",
+      "league": "Liiga",
+      "kickoff": "2026-12-15T16:30:00.000Z",
+      "home": {
+        "name": "Ilves",
+        "short": "ILV",
+        "color": "#238636"
+      },
+      "away": {
+        "name": "HPK",
+        "short": "HPK",
+        "color": "#9E6A03"
+      },
+      "odds": [
+        {
+          "bookmaker": "1xBet",
+          "key": "onexbet",
+          "market": "1X2",
+          "home": 1.63,
+          "draw": 4.33,
+          "away": 4.37,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:26Z",
+          "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400106234-ilves-hpk"
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "key": "unibet_se",
+          "market": "1X2",
+          "home": 1.66,
+          "draw": 4.1,
+          "away": 4.6,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:37Z",
+          "link": "https://www.unibet.se/betting/sports/event/1028022236"
+        },
+        {
+          "bookmaker": "Coolbet",
+          "key": "coolbet",
+          "market": "1X2",
+          "home": 1.7,
+          "draw": 4.25,
+          "away": 4.85,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:35:04Z",
+          "link": "https://www.coolbet.com/en/sports/match/6658525"
+        }
+      ],
+      "best": {
+        "home": 1.7,
+        "draw": 4.33,
+        "away": 4.85,
+        "home_effective": 1.7,
+        "draw_effective": 4.33,
+        "away_effective": 4.85,
+        "home_book": "Coolbet",
+        "draw_book": "1xBet",
+        "away_book": "Coolbet"
+      },
+      "market": {
+        "margin": 0.0254,
+        "implied": {
+          "home": 0.5689,
+          "draw": 0.2276,
+          "away": 0.2035
+        },
+        "sharp": {
+          "home": 0.5689,
+          "draw": 0.2276,
+          "away": 0.2035
+        },
+        "sharp_source": "mediaani (3 toimistoa)"
+      },
+      "model": {
+        "method": "poisson+sharp-blend",
+        "lambda_home": 2.973,
+        "lambda_away": 1.64,
+        "probs": {
+          "home": 0.5833,
+          "draw": 0.2211,
+          "away": 0.1956
+        },
+        "poisson_probs": {
+          "home": 0.6122,
+          "draw": 0.2082,
+          "away": 0.1795
+        },
+        "blend_weight": 0.3319148936170213,
+        "over25": 0.8382,
+        "btts": 0.7671,
+        "top_scores": [
+          {
+            "score": "2-1",
+            "p": 0.0722
+          },
+          {
+            "score": "3-1",
+            "p": 0.0715
+          },
+          {
+            "score": "2-2",
+            "p": 0.0592
+          },
+          {
+            "score": "3-2",
+            "p": 0.0587
+          },
+          {
+            "score": "4-1",
+            "p": 0.0532
+          }
+        ],
+        "adjustments": [
+          {
+            "reason": "Voimat: tämä kausi (ILV, 32 ottelua) / tämä kausi (HPK, 31 ottelua)"
+          },
+          {
+            "reason": "Mallin luottamus 83 % → paino markkinaa vastaan 33 % (täysi 40 %). Kausidataa riittävästi."
+          }
+        ],
+        "home_strength": {
+          "attack": 1.1,
+          "defense": 0.77
+        },
+        "away_strength": {
+          "attack": 0.89,
+          "defense": 0.99
+        }
+      },
+      "analysis": {
+        "edges": [
+          {
+            "side": "home",
+            "odds": 1.7,
+            "odds_effective": 1.7,
+            "book": "Coolbet",
+            "model_prob": 0.5833,
+            "implied_prob": 0.5689,
+            "edge": -0.0084,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "draw",
+            "odds": 4.33,
+            "odds_effective": 4.33,
+            "book": "1xBet",
+            "model_prob": 0.2211,
+            "implied_prob": 0.2276,
+            "edge": -0.0426,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "away",
+            "odds": 4.85,
+            "odds_effective": 4.85,
+            "book": "Coolbet",
+            "model_prob": 0.1956,
+            "implied_prob": 0.2035,
+            "edge": -0.0513,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ],
+        "news_window": false,
+        "bankroll_basis": 100
+      },
+      "stats": {
+        "home": {
+          "rank": 2,
+          "played": 32,
+          "form": "WWDWD",
+          "gf_pg": 2.81,
+          "ga_pg": 1.88,
+          "home_gf_pg": 3.36,
+          "away_gf_pg": 2.39,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 2.06,
+          "elo": 1646,
+          "elo_change": 41,
+          "elo_rank": 1
+        },
+        "away": {
+          "rank": 12,
+          "played": 31,
+          "form": "LWWWD",
+          "gf_pg": 2.26,
+          "ga_pg": 2.52,
+          "home_gf_pg": 2.2,
+          "away_gf_pg": 2.31,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.42,
+          "elo": 1492,
+          "elo_change": 37,
+          "elo_rank": 9
+        },
+        "h2h": []
+      },
+      "news": [
+        {
+          "title": "SM-liigatuomio: Raimo Helmisen Ilves juonii kovaa siirtoa kulisseissa",
+          "url": "https://www.is.fi/sm-liiga/art-2000012477845.html",
+          "source": "IS jääkiekko",
+          "published_at": "2026-12-15T04:15:00.000Z",
+          "event_type": "transfer",
+          "team": "Ilves",
+          "player": null,
+          "confidence": 0.4,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
+        },
+        {
+          "title": "Sami Kapanen sai potkut – Julkaisi erikoisen viestin",
+          "url": "https://www.iltalehti.fi/smliiga/a/127bc11b-55f1-47fa-ba84-0a6f5704619b?utm_source=rss",
+          "source": "Iltalehti jääkiekko",
+          "published_at": "2026-12-14T10:26:23.000Z",
+          "event_type": "manager_change",
+          "team": "HPK",
+          "player": null,
+          "confidence": 0.4,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
+        },
+        {
+          "title": "SM-liigan hirmujoukkue Ilves lähtee reissuun, jossa raha haisee ja legenda jättää laivan",
+          "url": "https://www.is.fi/sm-liiga/art-2000012470859.html",
+          "source": "IS jääkiekko",
+          "published_at": "2026-12-13T11:25:00.000Z",
+          "event_type": null,
+          "team": "Ilves",
+          "player": null,
+          "confidence": null,
+          "impact": null
+        }
+      ]
+    },
+    {
+      "totals": {
+        "books": [
+          {
+            "bookmaker": "1xBet",
+            "key": "onexbet",
+            "line": 5.5,
+            "over": 1.89,
+            "under": 1.78,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:26Z",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400106235-kookoo-kouvola-kalpa"
+          },
+          {
+            "bookmaker": "Coolbet",
+            "key": "coolbet",
+            "line": 5.5,
+            "over": 1.87,
+            "under": 1.9,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:35:04Z",
+            "link": "https://www.coolbet.com/en/sports/match/6658526"
+          },
+          {
+            "bookmaker": "William Hill",
+            "key": "williamhill",
+            "line": 5.5,
+            "over": 2,
+            "under": 1.8,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:55Z",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40133330/koo-koo-kouvola-vs-kal-pa-kuopio"
+          }
+        ],
+        "edges": [
+          {
+            "line": 5.5,
+            "side": "over",
+            "odds": 2,
+            "odds_effective": 2,
+            "book": "William Hill",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40133330/koo-koo-kouvola-vs-kal-pa-kuopio",
+            "model_prob": 0.5602,
+            "implied_prob": 0.4872,
+            "edge": 0.1204,
+            "flag": "strong",
+            "kelly_fraction": 0.02,
+            "stake_suggestion": 2
+          },
+          {
+            "line": 5.5,
+            "side": "under",
+            "odds": 1.9,
+            "odds_effective": 1.9,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6658526",
+            "model_prob": 0.4398,
+            "implied_prob": 0.5128,
+            "edge": -0.1644,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ]
+      },
+      "id": "icehockey_liiga:2026-12-15:KOO-KAL",
+      "league": "Liiga",
+      "kickoff": "2026-12-15T16:30:00.000Z",
+      "home": {
+        "name": "KooKoo",
+        "short": "KOO",
+        "color": "#1F6FEB"
+      },
+      "away": {
+        "name": "KalPa",
+        "short": "KAL",
+        "color": "#57606A"
+      },
+      "odds": [
+        {
+          "bookmaker": "1xBet",
+          "key": "onexbet",
+          "market": "1X2",
+          "home": 3.22,
+          "draw": 4.25,
+          "away": 1.9,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:26Z",
+          "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400106235-kookoo-kouvola-kalpa"
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "key": "unibet_se",
+          "market": "1X2",
+          "home": 3.05,
+          "draw": 4.2,
+          "away": 2,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:37Z",
+          "link": "https://www.unibet.se/betting/sports/event/1028022623"
+        },
+        {
+          "bookmaker": "Coolbet",
+          "key": "coolbet",
+          "market": "1X2",
+          "home": 3.37,
+          "draw": 4.2,
+          "away": 2.02,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:35:04Z",
+          "link": "https://www.coolbet.com/en/sports/match/6658526"
+        }
+      ],
+      "best": {
+        "home": 3.37,
+        "draw": 4.25,
+        "away": 2.02,
+        "home_effective": 3.37,
+        "draw_effective": 4.25,
+        "away_effective": 2.02,
+        "home_book": "Coolbet",
+        "draw_book": "1xBet",
+        "away_book": "Coolbet"
+      },
+      "market": {
+        "margin": 0.0271,
+        "implied": {
+          "home": 0.2915,
+          "draw": 0.2248,
+          "away": 0.4837
+        },
+        "sharp": {
+          "home": 0.2915,
+          "draw": 0.2248,
+          "away": 0.4837
+        },
+        "sharp_source": "mediaani (3 toimistoa)"
+      },
+      "model": {
+        "method": "poisson+sharp-blend",
+        "lambda_home": 2.519,
+        "lambda_away": 3.55,
+        "probs": {
+          "home": 0.2786,
+          "draw": 0.2152,
+          "away": 0.5062
+        },
+        "poisson_probs": {
+          "home": 0.2527,
+          "draw": 0.196,
+          "away": 0.5513
+        },
+        "blend_weight": 0.3319148936170213,
+        "over25": 0.9404,
+        "btts": 0.8938,
+        "top_scores": [
+          {
+            "score": "2-3",
+            "p": 0.0554
+          },
+          {
+            "score": "2-4",
+            "p": 0.0492
+          },
+          {
+            "score": "2-2",
+            "p": 0.0468
+          },
+          {
+            "score": "3-3",
+            "p": 0.0465
+          },
+          {
+            "score": "1-3",
+            "p": 0.044
+          }
+        ],
+        "adjustments": [
+          {
+            "reason": "Voimat: tämä kausi (KOO, 31 ottelua) / tämä kausi (KAL, 31 ottelua)"
+          },
+          {
+            "reason": "Mallin luottamus 83 % → paino markkinaa vastaan 33 % (täysi 40 %). Kausidataa riittävästi."
+          }
+        ],
+        "home_strength": {
+          "attack": 0.91,
+          "defense": 1.47
+        },
+        "away_strength": {
+          "attack": 1.01,
+          "defense": 1.02
+        }
+      },
+      "analysis": {
+        "edges": [
+          {
+            "side": "home",
+            "odds": 3.37,
+            "odds_effective": 3.37,
+            "book": "Coolbet",
+            "model_prob": 0.2786,
+            "implied_prob": 0.2915,
+            "edge": -0.0611,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "draw",
+            "odds": 4.25,
+            "odds_effective": 4.25,
+            "book": "1xBet",
+            "model_prob": 0.2152,
+            "implied_prob": 0.2248,
+            "edge": -0.0854,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "away",
+            "odds": 2.02,
+            "odds_effective": 2.02,
+            "book": "Coolbet",
+            "model_prob": 0.5062,
+            "implied_prob": 0.4837,
+            "edge": 0.0225,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ],
+        "news_window": false,
+        "bankroll_basis": 100
+      },
+      "stats": {
+        "home": {
+          "rank": 17,
+          "played": 31,
+          "form": "LLLLD",
+          "gf_pg": 2.13,
+          "ga_pg": 4,
+          "home_gf_pg": 2.5,
+          "away_gf_pg": 1.73,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 0.52,
+          "elo": 1336,
+          "elo_change": -239,
+          "elo_rank": 17
+        },
+        "away": {
+          "rank": 13,
+          "played": 31,
+          "form": "DWWLD",
+          "gf_pg": 2.52,
+          "ga_pg": 2.58,
+          "home_gf_pg": 2.88,
+          "away_gf_pg": 2.07,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.35,
+          "elo": 1504,
+          "elo_change": -41,
+          "elo_rank": 8
+        },
+        "h2h": []
+      },
+      "news": []
+    },
+    {
+      "totals": {
+        "books": [
+          {
+            "bookmaker": "1xBet",
+            "key": "onexbet",
+            "line": 4.5,
+            "over": 1.67,
+            "under": 2.03,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:26Z",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400266391-hifk-pelicans"
+          },
+          {
+            "bookmaker": "Coolbet",
+            "key": "coolbet",
+            "line": 5,
+            "over": 1.89,
+            "under": 1.89,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:35:04Z",
+            "link": "https://www.coolbet.com/en/sports/match/6664376"
+          },
+          {
+            "bookmaker": "William Hill",
+            "key": "williamhill",
+            "line": 5.5,
+            "over": 2.3,
+            "under": 1.62,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:55Z",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132865/hifk-helsinki-vs-pelicans-lahti"
+          }
+        ],
+        "edges": [
+          {
+            "line": 4.5,
+            "side": "over",
+            "odds": 1.67,
+            "odds_effective": 1.67,
+            "book": "1xBet",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400266391-hifk-pelicans",
+            "model_prob": 0.5591,
+            "implied_prob": 0.5486,
+            "edge": -0.0663,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 4.5,
+            "side": "under",
+            "odds": 2.03,
+            "odds_effective": 2.03,
+            "book": "1xBet",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400266391-hifk-pelicans",
+            "model_prob": 0.4409,
+            "implied_prob": 0.4514,
+            "edge": -0.105,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5,
+            "side": "over",
+            "odds": 1.89,
+            "odds_effective": 1.89,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6664376",
+            "model_prob": 0.3832,
+            "implied_prob": 0.5,
+            "edge": -0.2758,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5,
+            "side": "under",
+            "odds": 1.89,
+            "odds_effective": 1.89,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6664376",
+            "model_prob": 0.6168,
+            "implied_prob": 0.5,
+            "edge": 0.1658,
+            "flag": "strong",
+            "kelly_fraction": 0.02,
+            "stake_suggestion": 2
+          },
+          {
+            "line": 5.5,
+            "side": "over",
+            "odds": 2.3,
+            "odds_effective": 2.3,
+            "book": "William Hill",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132865/hifk-helsinki-vs-pelicans-lahti",
+            "model_prob": 0.3832,
+            "implied_prob": 0.4133,
+            "edge": -0.1187,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5.5,
+            "side": "under",
+            "odds": 1.62,
+            "odds_effective": 1.62,
+            "book": "William Hill",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132865/hifk-helsinki-vs-pelicans-lahti",
+            "model_prob": 0.6168,
+            "implied_prob": 0.5867,
+            "edge": -0.0008,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ]
+      },
+      "id": "icehockey_liiga:2026-12-16:HIF-PEL",
+      "league": "Liiga",
+      "kickoff": "2026-12-16T16:30:00.000Z",
+      "home": {
+        "name": "HIFK",
+        "short": "HIF",
+        "color": "#BF3989"
+      },
+      "away": {
+        "name": "Pelicans",
+        "short": "PEL",
+        "color": "#0E7490"
+      },
+      "odds": [
+        {
+          "bookmaker": "1xBet",
+          "key": "onexbet",
+          "market": "1X2",
+          "home": 2.05,
+          "draw": 4,
+          "away": 2.98,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:26Z",
+          "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400266391-hifk-pelicans"
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "key": "unibet_se",
+          "market": "1X2",
+          "home": 1.97,
+          "draw": 4.1,
+          "away": 3.15,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:37Z",
+          "link": "https://www.unibet.se/betting/sports/event/1028022259"
+        },
+        {
+          "bookmaker": "Coolbet",
+          "key": "coolbet",
+          "market": "1X2",
+          "home": 2.13,
+          "draw": 3.95,
+          "away": 3.25,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:35:04Z",
+          "link": "https://www.coolbet.com/en/sports/match/6664376"
+        }
+      ],
+      "best": {
+        "home": 2.13,
+        "draw": 4.1,
+        "away": 3.25,
+        "home_effective": 2.13,
+        "draw_effective": 4.1,
+        "away_effective": 3.25,
+        "home_book": "Coolbet",
+        "draw_book": "Unibet (SE)",
+        "away_book": "Coolbet"
+      },
+      "market": {
+        "margin": 0.0211,
+        "implied": {
+          "home": 0.4616,
+          "draw": 0.2359,
+          "away": 0.3025
+        },
+        "sharp": {
+          "home": 0.4616,
+          "draw": 0.2359,
+          "away": 0.3025
+        },
+        "sharp_source": "mediaani (3 toimistoa)"
+      },
+      "model": {
+        "method": "poisson+sharp-blend",
+        "lambda_home": 2.675,
+        "lambda_away": 2.329,
+        "probs": {
+          "home": 0.4543,
+          "draw": 0.2349,
+          "away": 0.3108
+        },
+        "poisson_probs": {
+          "home": 0.4397,
+          "draw": 0.2327,
+          "away": 0.3276
+        },
+        "blend_weight": 0.3304347826086957,
+        "over25": 0.8754,
+        "btts": 0.8423,
+        "top_scores": [
+          {
+            "score": "2-2",
+            "p": 0.0653
+          },
+          {
+            "score": "3-2",
+            "p": 0.0582
+          },
+          {
+            "score": "2-1",
+            "p": 0.0561
+          },
+          {
+            "score": "2-3",
+            "p": 0.0507
+          },
+          {
+            "score": "3-1",
+            "p": 0.05
+          }
+        ],
+        "adjustments": [
+          {
+            "reason": "Voimat: tämä kausi (HIF, 30 ottelua) / tämä kausi (PEL, 30 ottelua)"
+          },
+          {
+            "reason": "Mallin luottamus 83 % → paino markkinaa vastaan 33 % (täysi 40 %). Kausidataa riittävästi."
+          }
+        ],
+        "home_strength": {
+          "attack": 1.04,
+          "defense": 1.02
+        },
+        "away_strength": {
+          "attack": 0.95,
+          "defense": 0.95
+        }
+      },
+      "analysis": {
+        "edges": [
+          {
+            "side": "home",
+            "odds": 2.13,
+            "odds_effective": 2.13,
+            "book": "Coolbet",
+            "model_prob": 0.4543,
+            "implied_prob": 0.4616,
+            "edge": -0.0323,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "draw",
+            "odds": 4.1,
+            "odds_effective": 4.1,
+            "book": "Unibet (SE)",
+            "model_prob": 0.2349,
+            "implied_prob": 0.2359,
+            "edge": -0.0369,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "away",
+            "odds": 3.25,
+            "odds_effective": 3.25,
+            "book": "Coolbet",
+            "model_prob": 0.3108,
+            "implied_prob": 0.3025,
+            "edge": 0.0101,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ],
+        "news_window": false,
+        "bankroll_basis": 100
+      },
+      "stats": {
+        "home": {
+          "rank": 10,
+          "played": 30,
+          "form": "LWWLL",
+          "gf_pg": 2.7,
+          "ga_pg": 2.57,
+          "home_gf_pg": 3.38,
+          "away_gf_pg": 2.18,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.53,
+          "elo": 1521,
+          "elo_change": 21,
+          "elo_rank": 6
+        },
+        "away": {
+          "rank": 14,
+          "played": 30,
+          "form": "DWLLL",
+          "gf_pg": 2.47,
+          "ga_pg": 2.4,
+          "home_gf_pg": 2.53,
+          "away_gf_pg": 2.38,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.27,
+          "elo": 1450,
+          "elo_change": 10,
+          "elo_rank": 15
+        },
+        "h2h": []
+      },
+      "news": [
+        {
+          "title": "HIFK julkaisi tiedotteen: pelaajasopimus revitty",
+          "url": "https://www.is.fi/sm-liiga/art-2000012479351.html",
+          "source": "IS jääkiekko",
+          "published_at": "2026-12-14T16:11:00.000Z",
+          "event_type": "transfer",
+          "team": "HIFK",
+          "player": null,
+          "confidence": 0.4,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
+        },
+        {
+          "title": "Entinen NHL-pelaaja loikkaa SM-liigaan – vahva mielipide Suomesta",
+          "url": "https://www.is.fi/sm-liiga/art-2000012477861.html",
+          "source": "IS jääkiekko",
+          "published_at": "2026-12-14T12:22:00.000Z",
+          "event_type": null,
+          "team": "Pelicans",
+          "player": null,
+          "confidence": null,
+          "impact": null
+        },
+        {
+          "title": "Pelicansissa alkoi kova kilpailu – Näin kävi kohuvahti Patrik Bartosakille",
+          "url": "https://www.iltalehti.fi/smliiga/a/cd549ebf-06ff-40c7-ae96-dec556149683?utm_source=rss",
+          "source": "Iltalehti jääkiekko",
+          "published_at": "2026-12-14T11:15:51.000Z",
+          "event_type": "manager_change",
+          "team": "Pelicans",
+          "player": null,
+          "confidence": 0.4,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
+        },
+        {
+          "title": "Sami Kapanen sai potkut – Julkaisi erikoisen viestin",
+          "url": "https://www.iltalehti.fi/smliiga/a/127bc11b-55f1-47fa-ba84-0a6f5704619b?utm_source=rss",
+          "source": "Iltalehti jääkiekko",
+          "published_at": "2026-12-14T10:26:23.000Z",
+          "event_type": "manager_change",
+          "team": "Pelicans",
+          "player": null,
+          "confidence": 0.4,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
+        },
+        {
+          "title": "Näin Sami Kapanen reagoi potkuihinsa – Pelicans-pomo kertoo sunnuntain käänteestä",
+          "url": "https://www.iltalehti.fi/smliiga/a/17921e6f-1745-416e-9982-30d382059889?utm_source=rss",
+          "source": "Iltalehti jääkiekko",
+          "published_at": "2026-12-14T09:30:31.000Z",
+          "event_type": "manager_change",
+          "team": "Pelicans",
+          "player": null,
+          "confidence": 0.4,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
+        }
+      ]
+    },
+    {
+      "totals": {
+        "books": [
+          {
+            "bookmaker": "1xBet",
+            "key": "onexbet",
+            "line": 5.5,
+            "over": 2.06,
+            "under": 1.65,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:26Z",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400266392-vaasan-sport-jyp-jyvaskyla"
+          },
+          {
+            "bookmaker": "Coolbet",
+            "key": "coolbet",
+            "line": 5.5,
+            "over": 2.03,
+            "under": 1.76,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:35:04Z",
+            "link": "https://www.coolbet.com/en/sports/match/6664378"
+          },
+          {
+            "bookmaker": "William Hill",
+            "key": "williamhill",
+            "line": 5.5,
+            "over": 2.15,
+            "under": 1.7,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:55Z",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132863/vaasan-sport-vs-jyp-jyvaskyla"
+          }
+        ],
+        "edges": [
+          {
+            "line": 5.5,
+            "side": "over",
+            "odds": 2.15,
+            "odds_effective": 2.15,
+            "book": "William Hill",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132863/vaasan-sport-vs-jyp-jyvaskyla",
+            "model_prob": 0.3703,
+            "implied_prob": 0.4501,
+            "edge": -0.2038,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5.5,
+            "side": "under",
+            "odds": 1.76,
+            "odds_effective": 1.76,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6664378",
+            "model_prob": 0.6297,
+            "implied_prob": 0.5499,
+            "edge": 0.1082,
+            "flag": "strong",
+            "kelly_fraction": 0.02,
+            "stake_suggestion": 2
+          }
+        ]
+      },
+      "id": "icehockey_liiga:2026-12-16:SPO-JYP",
+      "league": "Liiga",
+      "kickoff": "2026-12-16T16:30:00.000Z",
+      "home": {
+        "name": "Sport",
+        "short": "SPO",
+        "color": "#8250DF"
+      },
+      "away": {
+        "name": "JYP",
+        "short": "JYP",
+        "color": "#238636"
+      },
+      "odds": [
+        {
+          "bookmaker": "1xBet",
+          "key": "onexbet",
+          "market": "1X2",
+          "home": 3.1,
+          "draw": 4.1,
+          "away": 1.97,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:26Z",
+          "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400266392-vaasan-sport-jyp-jyvaskyla"
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "key": "unibet_se",
+          "market": "1X2",
+          "home": 3.3,
+          "draw": 3.95,
+          "away": 1.95,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:37Z",
+          "link": "https://www.unibet.se/betting/sports/event/1028022261"
+        },
+        {
+          "bookmaker": "Coolbet",
+          "key": "coolbet",
+          "market": "1X2",
+          "home": 3.5,
+          "draw": 4.15,
+          "away": 1.98,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:35:04Z",
+          "link": "https://www.coolbet.com/en/sports/match/6664378"
+        }
+      ],
+      "best": {
+        "home": 3.5,
+        "draw": 4.15,
+        "away": 1.98,
+        "home_effective": 3.5,
+        "draw_effective": 4.15,
+        "away_effective": 1.98,
+        "home_book": "Coolbet",
+        "draw_book": "Coolbet",
+        "away_book": "Coolbet"
+      },
+      "market": {
+        "margin": 0.0317,
+        "implied": {
+          "home": 0.2844,
+          "draw": 0.2343,
+          "away": 0.4813
+        },
+        "sharp": {
+          "home": 0.2844,
+          "draw": 0.2343,
+          "away": 0.4813
+        },
+        "sharp_source": "mediaani (3 toimistoa)"
+      },
+      "model": {
+        "method": "poisson+sharp-blend",
+        "lambda_home": 1.909,
+        "lambda_away": 3.028,
+        "probs": {
+          "home": 0.2617,
+          "draw": 0.227,
+          "away": 0.5114
+        },
+        "poisson_probs": {
+          "home": 0.2156,
+          "draw": 0.2121,
+          "away": 0.5723
+        },
+        "blend_weight": 0.3304347826086957,
+        "over25": 0.8694,
+        "btts": 0.8124,
+        "top_scores": [
+          {
+            "score": "1-3",
+            "p": 0.0637
+          },
+          {
+            "score": "1-2",
+            "p": 0.0631
+          },
+          {
+            "score": "2-3",
+            "p": 0.0608
+          },
+          {
+            "score": "2-2",
+            "p": 0.0602
+          },
+          {
+            "score": "1-4",
+            "p": 0.0482
+          }
+        ],
+        "adjustments": [
+          {
+            "reason": "Voimat: tämä kausi (SPO, 30 ottelua) / tämä kausi (JYP, 30 ottelua)"
+          },
+          {
+            "reason": "Mallin luottamus 83 % → paino markkinaa vastaan 33 % (täysi 40 %). Kausidataa riittävästi."
+          }
+        ],
+        "home_strength": {
+          "attack": 0.73,
+          "defense": 1.09
+        },
+        "away_strength": {
+          "attack": 1.17,
+          "defense": 0.97
+        }
+      },
+      "analysis": {
+        "edges": [
+          {
+            "side": "home",
+            "odds": 3.5,
+            "odds_effective": 3.5,
+            "book": "Coolbet",
+            "model_prob": 0.2617,
+            "implied_prob": 0.2844,
+            "edge": -0.0841,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "draw",
+            "odds": 4.15,
+            "odds_effective": 4.15,
+            "book": "Coolbet",
+            "model_prob": 0.227,
+            "implied_prob": 0.2343,
+            "edge": -0.0579,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "away",
+            "odds": 1.98,
+            "odds_effective": 1.98,
+            "book": "Coolbet",
+            "model_prob": 0.5114,
+            "implied_prob": 0.4813,
+            "edge": 0.0126,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ],
+        "news_window": false,
+        "bankroll_basis": 100
+      },
+      "stats": {
+        "home": {
+          "rank": 15,
+          "played": 30,
+          "form": "LLDLL",
+          "gf_pg": 1.83,
+          "ga_pg": 2.7,
+          "home_gf_pg": 1.82,
+          "away_gf_pg": 1.85,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.17,
+          "elo": 1363,
+          "elo_change": -32,
+          "elo_rank": 16
+        },
+        "away": {
+          "rank": 3,
+          "played": 30,
+          "form": "LDLDD",
+          "gf_pg": 2.97,
+          "ga_pg": 2.4,
+          "home_gf_pg": 3.14,
+          "away_gf_pg": 2.81,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.9,
+          "elo": 1575,
+          "elo_change": -15,
+          "elo_rank": 4
+        },
+        "h2h": []
+      },
+      "news": []
+    },
+    {
+      "totals": {
+        "books": [
+          {
+            "bookmaker": "Coolbet",
+            "key": "coolbet",
+            "line": 5,
+            "over": 1.78,
+            "under": 2,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:35:04Z",
+            "link": "https://www.coolbet.com/en/sports/match/6664374"
+          },
+          {
+            "bookmaker": "1xBet",
+            "key": "onexbet",
+            "line": 5.5,
+            "over": 2.08,
+            "under": 1.64,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:26Z",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400266395-jokerit-lukko"
+          },
+          {
+            "bookmaker": "William Hill",
+            "key": "williamhill",
+            "line": 5.5,
+            "over": 2.15,
+            "under": 1.7,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:55Z",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132864/jokerit-helsinki-vs-rauma-lukko"
+          }
+        ],
+        "edges": [
+          {
+            "line": 5,
+            "side": "over",
+            "odds": 1.78,
+            "odds_effective": 1.78,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6664374",
+            "model_prob": 0.4463,
+            "implied_prob": 0.5291,
+            "edge": -0.2055,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5,
+            "side": "under",
+            "odds": 2,
+            "odds_effective": 2,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6664374",
+            "model_prob": 0.5537,
+            "implied_prob": 0.4709,
+            "edge": 0.1074,
+            "flag": "strong",
+            "kelly_fraction": 0.02,
+            "stake_suggestion": 2
+          },
+          {
+            "line": 5.5,
+            "side": "over",
+            "odds": 2.15,
+            "odds_effective": 2.15,
+            "book": "William Hill",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132864/jokerit-helsinki-vs-rauma-lukko",
+            "model_prob": 0.4463,
+            "implied_prob": 0.4416,
+            "edge": -0.0404,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5.5,
+            "side": "under",
+            "odds": 1.7,
+            "odds_effective": 1.7,
+            "book": "William Hill",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132864/jokerit-helsinki-vs-rauma-lukko",
+            "model_prob": 0.5537,
+            "implied_prob": 0.5584,
+            "edge": -0.0587,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ]
+      },
+      "id": "icehockey_liiga:2026-12-16:JOK-LUK",
+      "league": "Liiga",
+      "kickoff": "2026-12-16T16:30:00.000Z",
+      "home": {
+        "name": "Jokerit",
+        "short": "JOK",
+        "color": "#BF3989"
+      },
+      "away": {
+        "name": "Lukko",
+        "short": "LUK",
+        "color": "#BF3989"
+      },
+      "odds": [
+        {
+          "bookmaker": "1xBet",
+          "key": "onexbet",
+          "market": "1X2",
+          "home": 2.8,
+          "draw": 4.05,
+          "away": 2.13,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:26Z",
+          "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400266395-jokerit-lukko"
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "key": "unibet_se",
+          "market": "1X2",
+          "home": 3.05,
+          "draw": 3.9,
+          "away": 2.1,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:37Z",
+          "link": "https://www.unibet.se/betting/sports/event/1028022260"
+        },
+        {
+          "bookmaker": "Coolbet",
+          "key": "coolbet",
+          "market": "1X2",
+          "home": 3.25,
+          "draw": 4,
+          "away": 2.13,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:35:04Z",
+          "link": "https://www.coolbet.com/en/sports/match/6664374"
+        }
+      ],
+      "best": {
+        "home": 3.25,
+        "draw": 4.05,
+        "away": 2.13,
+        "home_effective": 3.25,
+        "draw_effective": 4.05,
+        "away_effective": 2.13,
+        "home_book": "Coolbet",
+        "draw_book": "1xBet",
+        "away_book": "1xBet"
+      },
+      "market": {
+        "margin": 0.0241,
+        "implied": {
+          "home": 0.3092,
+          "draw": 0.2418,
+          "away": 0.449
+        },
+        "sharp": {
+          "home": 0.3092,
+          "draw": 0.2418,
+          "away": 0.449
+        },
+        "sharp_source": "mediaani (3 toimistoa)"
+      },
+      "model": {
+        "method": "poisson+sharp-blend",
+        "lambda_home": 2.157,
+        "lambda_away": 3.22,
+        "probs": {
+          "home": 0.2842,
+          "draw": 0.2299,
+          "away": 0.486
+        },
+        "poisson_probs": {
+          "home": 0.2338,
+          "draw": 0.206,
+          "away": 0.5603
+        },
+        "blend_weight": 0.3319148936170213,
+        "over25": 0.9031,
+        "btts": 0.8503,
+        "top_scores": [
+          {
+            "score": "2-3",
+            "p": 0.0602
+          },
+          {
+            "score": "2-2",
+            "p": 0.0561
+          },
+          {
+            "score": "1-3",
+            "p": 0.0558
+          },
+          {
+            "score": "1-2",
+            "p": 0.052
+          },
+          {
+            "score": "2-4",
+            "p": 0.0485
+          }
+        ],
+        "adjustments": [
+          {
+            "reason": "Voimat: tämä kausi (JOK, 31 ottelua) / tämä kausi (LUK, 31 ottelua)"
+          },
+          {
+            "reason": "Mallin luottamus 83 % → paino markkinaa vastaan 33 % (täysi 40 %). Kausidataa riittävästi."
+          }
+        ],
+        "home_strength": {
+          "attack": 0.93,
+          "defense": 1.14
+        },
+        "away_strength": {
+          "attack": 1.19,
+          "defense": 0.85
+        }
+      },
+      "analysis": {
+        "edges": [
+          {
+            "side": "home",
+            "odds": 3.25,
+            "odds_effective": 3.25,
+            "book": "Coolbet",
+            "model_prob": 0.2842,
+            "implied_prob": 0.3092,
+            "edge": -0.0763,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "draw",
+            "odds": 4.05,
+            "odds_effective": 4.05,
+            "book": "1xBet",
+            "model_prob": 0.2299,
+            "implied_prob": 0.2418,
+            "edge": -0.0689,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "away",
+            "odds": 2.13,
+            "odds_effective": 2.13,
+            "book": "1xBet",
+            "model_prob": 0.486,
+            "implied_prob": 0.449,
+            "edge": 0.0352,
+            "flag": "candidate",
+            "kelly_fraction": 0.0078,
+            "stake_suggestion": 0.78
+          }
+        ],
+        "news_window": false,
+        "bankroll_basis": 100
+      },
+      "stats": {
+        "home": {
+          "rank": 16,
+          "played": 31,
+          "form": "WLDDD",
+          "gf_pg": 2.35,
+          "ga_pg": 2.97,
+          "home_gf_pg": 2.09,
+          "away_gf_pg": 2.5,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.03,
+          "elo": 1462,
+          "elo_change": -53,
+          "elo_rank": 13
+        },
+        "away": {
+          "rank": 1,
+          "played": 31,
+          "form": "WWLLD",
+          "gf_pg": 3.06,
+          "ga_pg": 2.1,
+          "home_gf_pg": 2.88,
+          "away_gf_pg": 3.27,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 2.13,
+          "elo": 1605,
+          "elo_change": 75,
+          "elo_rank": 2
+        },
+        "h2h": []
+      },
+      "news": [
+        {
+          "title": "SM-liigassa rumaa jälkeä – Jokerit-tähteä uhkaa pelikielto",
+          "url": "https://www.is.fi/sm-liiga/art-2000012476004.html",
+          "source": "IS jääkiekko",
+          "published_at": "2026-12-13T07:16:00.000Z",
+          "event_type": "suspension",
+          "team": "Jokerit",
+          "player": null,
+          "confidence": 0.5,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
+        }
+      ]
+    },
+    {
+      "totals": {
+        "books": [
+          {
+            "bookmaker": "1xBet",
+            "key": "onexbet",
+            "line": 5.5,
+            "over": 2.11,
+            "under": 1.62,
+            "commission": 0,
+            "fetched_at": "2026-12-15T04:34:26Z",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400432479-oulun-karpat-kiekko-espoo"
+          }
+        ],
+        "edges": [
+          {
+            "line": 5.5,
+            "side": "over",
+            "odds": 2.11,
+            "odds_effective": 2.11,
+            "book": "1xBet",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400432479-oulun-karpat-kiekko-espoo",
+            "model_prob": 0.065,
+            "implied_prob": 0.4343,
+            "edge": -0.8628,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5.5,
+            "side": "under",
+            "odds": 1.62,
+            "odds_effective": 1.62,
+            "book": "1xBet",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400432479-oulun-karpat-kiekko-espoo",
+            "model_prob": 0.935,
+            "implied_prob": 0.5657,
+            "edge": 0.5147,
+            "flag": "strong",
+            "kelly_fraction": 0.02,
+            "stake_suggestion": 2
+          }
+        ]
+      },
+      "id": "icehockey_liiga:2026-12-17:KÄR-KIE",
+      "league": "Liiga",
+      "kickoff": "2026-12-17T16:30:00.000Z",
+      "home": {
+        "name": "Kärpät",
+        "short": "KÄR",
+        "color": "#57606A"
+      },
+      "away": {
+        "name": "Kiekko-Espoo",
+        "short": "KIE",
+        "color": "#0E7490"
+      },
+      "odds": [
+        {
+          "bookmaker": "1xBet",
+          "key": "onexbet",
+          "market": "1X2",
+          "home": 2.16,
+          "draw": 4.05,
+          "away": 2.76,
+          "commission": 0,
+          "fetched_at": "2026-12-15T04:34:26Z",
+          "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/400432479-oulun-karpat-kiekko-espoo"
+        }
+      ],
+      "best": {
+        "home": 2.16,
+        "draw": 4.05,
+        "away": 2.76,
+        "home_effective": 2.16,
+        "draw_effective": 4.05,
+        "away_effective": 2.76,
+        "home_book": "1xBet",
+        "draw_book": "1xBet",
+        "away_book": "1xBet"
+      },
+      "market": {
+        "margin": 0.0722,
+        "implied": {
+          "home": 0.4318,
+          "draw": 0.2303,
+          "away": 0.3379
+        },
+        "sharp": {
+          "home": 0.4318,
+          "draw": 0.2303,
+          "away": 0.3379
+        },
+        "sharp_source": "mediaani (1 toimistoa)"
+      },
+      "model": {
+        "method": "poisson+sharp-blend",
+        "lambda_home": 1.856,
+        "lambda_away": 0.945,
+        "probs": {
+          "home": 0.4466,
+          "draw": 0.2392,
+          "away": 0.3142
+        },
+        "poisson_probs": {
+          "home": 0.5376,
+          "draw": 0.2936,
+          "away": 0.1688
+        },
+        "blend_weight": 0.13999999999999999,
+        "over25": 0.5306,
+        "btts": 0.5209,
+        "top_scores": [
+          {
+            "score": "1-1",
+            "p": 0.1119
+          },
+          {
+            "score": "1-0",
+            "p": 0.1075
+          },
+          {
+            "score": "2-0",
+            "p": 0.1047
+          },
+          {
+            "score": "2-1",
+            "p": 0.0989
+          },
+          {
+            "score": "0-0",
+            "p": 0.0661
+          }
+        ],
+        "adjustments": [
+          {
+            "reason": "Kausiennakko (Ristikaksi — Liiga-kausiennakko 2026-27): KÄR #5 vs KIE #15. Ei pelattuja otteluita — luku on ennakon lähtöarvo, ei mittaus."
+          },
+          {
+            "reason": "KÄR — + Hyökkäyspelaaminen, ylivoima, eliittimaalivahti Rubin, joukkuetta rakennettu Karjalaisen näköiseksi  ·  − Puolustuksen pitävyys, suoritustason ailahtelu, valtavat odotukset"
+          },
+          {
+            "reason": "KIE — + Ykkösmaalivahti Rimpinen (eliittiä), useita \"omia poikia\" – tuo sydäntä ja ryhtiä  ·  − Kapeahko rosteri (etenkin hyökkäys), kliinisten viimeistelijöiden puute, ei varaa loukkaantumisille"
+          }
+        ],
+        "home_strength": {
+          "attack": 1.09,
+          "defense": 0.91
+        },
+        "away_strength": {
+          "attack": 0.87,
+          "defense": 1.14
+        }
+      },
+      "analysis": {
+        "edges": [
+          {
+            "side": "home",
+            "odds": 2.16,
+            "odds_effective": 2.16,
+            "book": "1xBet",
+            "model_prob": 0.4466,
+            "implied_prob": 0.4318,
+            "edge": -0.0353,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "draw",
+            "odds": 4.05,
+            "odds_effective": 4.05,
+            "book": "1xBet",
+            "model_prob": 0.2392,
+            "implied_prob": 0.2303,
+            "edge": -0.0312,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "away",
+            "odds": 2.76,
+            "odds_effective": 2.76,
+            "book": "1xBet",
+            "model_prob": 0.3142,
+            "implied_prob": 0.3379,
+            "edge": -0.1328,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ],
+        "news_window": false,
+        "bankroll_basis": 100
+      },
+      "stats": {
+        "home": {
+          "rank": 7,
+          "played": 0,
+          "form": "",
+          "gf_pg": 0,
+          "ga_pg": 0,
+          "home_gf_pg": null,
+          "away_gf_pg": null,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": null,
+          "elo": 1513,
+          "elo_change": -47,
+          "elo_rank": 7,
+          "elo_provisional": true
+        },
+        "away": {
+          "rank": 10,
+          "played": 0,
+          "form": "",
+          "gf_pg": 0,
+          "ga_pg": 0,
+          "home_gf_pg": null,
+          "away_gf_pg": null,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": null,
+          "elo": 1488,
+          "elo_change": 78,
+          "elo_rank": 10,
+          "elo_provisional": true
+        },
+        "h2h": []
+      },
+      "news": [
+        {
+          "title": "Kiekko-Espoo katkaisi tappioputkensa – Miro Keskitalo sai nyrkistä ja jätti pelin kesken",
+          "url": "https://yle.fi/a/74-20262375?origin=rss",
+          "source": "Yle Urheilu",
+          "published_at": "2026-12-14T19:16:10.000Z",
+          "event_type": null,
+          "team": "Kiekko-Espoo",
+          "player": null,
+          "confidence": null,
+          "impact": null
+        },
+        {
+          "title": "Jukureille tyly nollaus",
+          "url": "https://www.iltalehti.fi/smliiga/a/9c69861f-90f1-434f-90a4-4cbf7505a6cf?utm_source=rss",
+          "source": "Iltalehti jääkiekko",
+          "published_at": "2026-12-14T19:02:01.000Z",
+          "event_type": null,
+          "team": "Kiekko-Espoo",
+          "player": null,
+          "confidence": null,
+          "impact": null
+        },
+        {
+          "title": "Nyt tuli suorat sanat Kiekko-Espoon tilanteesta: näille pelaajille ei enää jatko­sopimusta",
+          "url": "https://www.is.fi/sm-liiga/art-2000012479659.html",
+          "source": "IS jääkiekko",
+          "published_at": "2026-12-14T19:00:00.000Z",
+          "event_type": "transfer",
+          "team": "Kiekko-Espoo",
+          "player": null,
+          "confidence": 0.4,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
+        },
+        {
+          "title": "Sebastian Aho jälleen pahanteossa – Veljespari ylsi harvinaiseen temppuun",
+          "url": "https://www.iltalehti.fi/nhl/a/f8904367-8184-4d26-9d77-ce22dfe4c2e2?utm_source=rss",
+          "source": "Iltalehti jääkiekko",
+          "published_at": "2026-12-13T20:59:13.000Z",
+          "event_type": null,
+          "team": "Kiekko-Espoo",
+          "player": null,
+          "confidence": null,
+          "impact": null
+        }
+      ],
+      "preview": {
+        "source": {
+          "name": "Ristikaksi — Liiga-kausiennakko 2026-27",
+          "url": "https://www.ristikaksi.com/urheilusarjat/liiga-kausiennakko-2026-27",
+          "readAt": "2026-09-01"
+        },
+        "home": {
+          "rank": 5,
+          "elo": 1560,
+          "strengths": [
+            "Hyökkäyspelaaminen",
+            "ylivoima",
+            "eliittimaalivahti Rubin",
+            "joukkuetta rakennettu Karjalaisen näköiseksi"
+          ],
+          "weaknesses": [
+            "Puolustuksen pitävyys",
+            "suoritustason ailahtelu",
+            "valtavat odotukset"
+          ],
+          "arrivals": [
+            "Samuli Ratinen"
+          ],
+          "departures": [
+            "Andreas Okany",
+            "Samuel Jung"
+          ]
+        },
+        "away": {
+          "rank": 15,
+          "elo": 1410,
+          "strengths": [
+            "Ykkösmaalivahti Rimpinen (eliittiä)",
+            "useita \"omia poikia\" – tuo sydäntä ja ryhtiä"
+          ],
+          "weaknesses": [
+            "Kapeahko rosteri (etenkin hyökkäys)",
+            "kliinisten viimeistelijöiden puute",
+            "ei varaa loukkaantumisille"
+          ],
+          "arrivals": [
+            "Jere Sallinen",
+            "Ville Lajunen",
+            "Connor Corcoran"
+          ],
+          "departures": [
+            "Cameron Hillis",
+            "Kasper Kulonummi",
+            "Santeri Virtanen"
+          ]
+        }
+      }
+    }
+  ]
+}
