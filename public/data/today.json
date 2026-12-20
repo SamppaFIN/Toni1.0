@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T18:10:09.411Z",
+  "generated_at": "2026-12-20T14:07:48.039Z",
   "sport": "football",
   "source": "live",
   "providers": [
@@ -11,1716 +11,31 @@
     "RSS-uutissyötteet"
   ],
   "leagues": [
-    "Liiga",
-    "Valioliiga"
+    "Valioliiga",
+    "Liiga"
   ],
   "matches": [
     {
       "totals": {
         "books": [
           {
-            "bookmaker": "1xBet",
-            "key": "onexbet",
-            "line": 5.5,
-            "over": 1.98,
-            "under": 1.71,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:49Z",
-            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/401088488-jokerit-saipa"
-          },
-          {
-            "bookmaker": "Coolbet",
-            "key": "coolbet",
-            "line": 5.5,
-            "over": 1.97,
-            "under": 1.81,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:17Z",
-            "link": "https://www.coolbet.com/en/sports/match/6686956"
-          },
-          {
-            "bookmaker": "Unibet (SE)",
-            "key": "unibet_se",
-            "line": 5.5,
-            "over": 1.97,
-            "under": 1.83,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:59Z",
-            "link": "https://www.unibet.se/betting/sports/event/1028022247"
-          },
-          {
-            "bookmaker": "William Hill",
-            "key": "williamhill",
-            "line": 5.5,
-            "over": 2,
-            "under": 1.8,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:39Z",
-            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132861/jokerit-helsinki-vs-sai-pa-lappeenranta"
-          }
-        ],
-        "edges": [
-          {
-            "line": 5.5,
-            "side": "over",
-            "odds": 2,
-            "odds_effective": 2,
-            "book": "William Hill",
-            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132861/jokerit-helsinki-vs-sai-pa-lappeenranta",
-            "model_prob": 0.4831,
-            "implied_prob": 0.4778,
-            "edge": -0.0339,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "line": 5.5,
-            "side": "under",
-            "odds": 1.83,
-            "odds_effective": 1.83,
-            "book": "Unibet (SE)",
-            "link": "https://www.unibet.se/betting/sports/event/1028022247",
-            "model_prob": 0.5169,
-            "implied_prob": 0.5222,
-            "edge": -0.054,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          }
-        ]
-      },
-      "id": "icehockey_liiga:2026-12-20:JOK-SAI",
-      "league": "Liiga",
-      "kickoff": "2026-12-20T13:00:00.000Z",
-      "home": {
-        "name": "Jokerit",
-        "short": "JOK",
-        "color": "#BF3989"
-      },
-      "away": {
-        "name": "SaiPa",
-        "short": "SAI",
-        "color": "#8250DF"
-      },
-      "odds": [
-        {
-          "bookmaker": "1xBet",
-          "key": "onexbet",
-          "market": "1X2",
-          "home": 3.14,
-          "draw": 4.2,
-          "away": 1.94,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:49Z",
-          "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/401088488-jokerit-saipa"
-        },
-        {
-          "bookmaker": "Coolbet",
-          "key": "coolbet",
-          "market": "1X2",
-          "home": 3.4,
-          "draw": 4.15,
-          "away": 2.02,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:17Z",
-          "link": "https://www.coolbet.com/en/sports/match/6686956"
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "key": "unibet_se",
-          "market": "1X2",
-          "home": 3.35,
-          "draw": 4,
-          "away": 1.93,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:59Z",
-          "link": "https://www.unibet.se/betting/sports/event/1028022247"
-        }
-      ],
-      "best": {
-        "home": 3.4,
-        "draw": 4.2,
-        "away": 2.02,
-        "home_effective": 3.4,
-        "draw_effective": 4.2,
-        "away_effective": 2.02,
-        "home_book": "Coolbet",
-        "draw_book": "1xBet",
-        "away_book": "Coolbet"
-      },
-      "market": {
-        "margin": 0.0273,
-        "implied": {
-          "home": 0.2854,
-          "draw": 0.2339,
-          "away": 0.4807
-        },
-        "sharp": {
-          "home": 0.2854,
-          "draw": 0.2339,
-          "away": 0.4807
-        },
-        "sharp_source": "mediaani (3 toimistoa)"
-      },
-      "model": {
-        "method": "poisson+sharp-blend",
-        "lambda_home": 2.203,
-        "lambda_away": 3.394,
-        "probs": {
-          "home": 0.2647,
-          "draw": 0.2219,
-          "away": 0.5134
-        },
-        "poisson_probs": {
-          "home": 0.2227,
-          "draw": 0.1976,
-          "away": 0.5797
-        },
-        "blend_weight": 0.3304347826086957,
-        "over25": 0.9167,
-        "btts": 0.8607,
-        "top_scores": [
-          {
-            "score": "2-3",
-            "p": 0.0592
-          },
-          {
-            "score": "1-3",
-            "p": 0.0537
-          },
-          {
-            "score": "2-2",
-            "p": 0.0523
-          },
-          {
-            "score": "2-4",
-            "p": 0.0502
-          },
-          {
-            "score": "1-2",
-            "p": 0.0475
-          }
-        ],
-        "adjustments": [
-          {
-            "reason": "Voimat: tämä kausi (JOK, 33 ottelua) / tämä kausi (SAI, 30 ottelua)"
-          },
-          {
-            "reason": "Mallin luottamus 83 % → paino markkinaa vastaan 33 % (täysi 40 %). Kausidataa riittävästi."
-          }
-        ],
-        "home_strength": {
-          "attack": 0.95,
-          "defense": 1.16
-        },
-        "away_strength": {
-          "attack": 1.23,
-          "defense": 0.86
-        }
-      },
-      "analysis": {
-        "edges": [
-          {
-            "side": "home",
-            "odds": 3.4,
-            "odds_effective": 3.4,
-            "book": "Coolbet",
-            "model_prob": 0.2647,
-            "implied_prob": 0.2854,
-            "edge": -0.1,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "side": "draw",
-            "odds": 4.2,
-            "odds_effective": 4.2,
-            "book": "1xBet",
-            "model_prob": 0.2219,
-            "implied_prob": 0.2339,
-            "edge": -0.068,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "side": "away",
-            "odds": 2.02,
-            "odds_effective": 2.02,
-            "book": "Coolbet",
-            "model_prob": 0.5134,
-            "implied_prob": 0.4807,
-            "edge": 0.0371,
-            "flag": "candidate",
-            "kelly_fraction": 0.0091,
-            "stake_suggestion": 0.91
-          }
-        ],
-        "news_window": false,
-        "bankroll_basis": 100
-      },
-      "stats": {
-        "home": {
-          "rank": 16,
-          "played": 33,
-          "form": "DDDLW",
-          "gf_pg": 2.39,
-          "ga_pg": 3,
-          "home_gf_pg": 2,
-          "away_gf_pg": 2.62,
-          "xg_pg": null,
-          "rest_days": null,
-          "ppg": 1.06,
-          "elo": 1462,
-          "elo_change": -53,
-          "elo_rank": 13
-        },
-        "away": {
-          "rank": 4,
-          "played": 30,
-          "form": "WDWWW",
-          "gf_pg": 3.13,
-          "ga_pg": 2.1,
-          "home_gf_pg": 3.22,
-          "away_gf_pg": 3,
-          "xg_pg": null,
-          "rest_days": null,
-          "ppg": 1.93,
-          "elo": 1590,
-          "elo_change": 105,
-          "elo_rank": 2
-        },
-        "h2h": []
-      },
-      "news": [
-        {
-          "title": "Tarkka kuvaus härdellin aiheuttaneista Jokerien fanien salatuotteista: ”3,5–4 sentin kokoisia pökäleitä”",
-          "url": "https://www.is.fi/sm-liiga/art-2000012490943.html",
-          "source": "IS jääkiekko",
-          "published_at": "2026-12-19T09:42:00.000Z",
-          "event_type": null,
-          "team": "Jokerit",
-          "player": null,
-          "confidence": null,
-          "impact": null
-        },
-        {
-          "title": "Koko halli tyhjennettiin Mikkelissä – Näin Juuso Hahl kommentoi",
-          "url": "https://www.iltalehti.fi/smliiga/a/431efccb-37df-40a8-a072-e3449c8dc5f1?utm_source=rss",
-          "source": "Iltalehti jääkiekko",
-          "published_at": "2026-12-18T20:36:31.000Z",
-          "event_type": null,
-          "team": "Jokerit",
-          "player": null,
-          "confidence": null,
-          "impact": null
-        },
-        {
-          "title": "Jokerit-fanien törkeä temppu passitti yleisön pakkaseen kesken pelin",
-          "url": "https://www.iltalehti.fi/smliiga/a/d4e34cba-51f7-49a3-bcd9-1797788b6887?utm_source=rss",
-          "source": "Iltalehti jääkiekko",
-          "published_at": "2026-12-18T19:25:12.000Z",
-          "event_type": null,
-          "team": "Jokerit",
-          "player": null,
-          "confidence": null,
-          "impact": null
-        },
-        {
-          "title": "Tampereella nähtiin “anteeksi­antamaton” temppu",
-          "url": "https://www.iltalehti.fi/smliiga/a/e995fea4-8fe2-4f42-a1da-3206977074a0?utm_source=rss",
-          "source": "Iltalehti jääkiekko",
-          "published_at": "2026-12-18T17:12:39.000Z",
-          "event_type": "transfer",
-          "team": "Jokerit",
-          "player": null,
-          "confidence": 0.4,
-          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
-        }
-      ]
-    },
-    {
-      "totals": {
-        "books": [
-          {
-            "bookmaker": "Betsson",
-            "key": "betsson",
-            "line": 2.5,
-            "over": 1.54,
-            "under": 2.52,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:10:09Z",
-            "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-sdbdPCi60Ee6nJSTxRDMtw&eti=0&fs=true"
-          },
-          {
-            "bookmaker": "Nordic Bet",
-            "key": "nordicbet",
-            "line": 2.5,
-            "over": 1.52,
-            "under": 2.5,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:10:01Z",
-            "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/brighton-ipswich"
-          },
-          {
-            "bookmaker": "Coolbet",
-            "key": "coolbet",
-            "line": 3,
-            "over": 1.85,
-            "under": 2.02,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:25Z",
-            "link": "https://www.coolbet.com/en/sports/match/6641070"
-          },
-          {
-            "bookmaker": "Pinnacle",
-            "key": "pinnacle",
-            "line": 3,
-            "over": 1.88,
-            "under": 2.02,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:59Z",
-            "link": "https://www.pinnacle.com/en/soccer/england-premier-league/ipswich-town-vs-brighton/1641791272/"
-          },
-          {
-            "bookmaker": "1xBet",
-            "key": "onexbet",
-            "line": 3.5,
-            "over": 2.42,
-            "under": 1.66,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:51Z",
-            "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932475-brighton-&-hove-albion-ipswich-town"
-          },
-          {
-            "bookmaker": "Marathon Bet",
-            "key": "marathonbet",
-            "line": 3.5,
-            "over": 2.35,
-            "under": 1.61,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:53Z",
-            "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/brighton-vs-ipswich-town"
-          },
-          {
-            "bookmaker": "Unibet (SE)",
-            "key": "unibet_se",
-            "line": 3.5,
-            "over": 2.33,
-            "under": 1.62,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:32Z",
-            "link": "https://www.unibet.se/betting/sports/event/1028072745"
-          }
-        ],
-        "edges": [
-          {
-            "line": 2.5,
-            "side": "over",
-            "odds": 1.54,
-            "odds_effective": 1.54,
-            "book": "Betsson",
-            "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-sdbdPCi60Ee6nJSTxRDMtw&eti=0&fs=true",
-            "model_prob": 0.604,
-            "implied_prob": 0.6207,
-            "edge": -0.0699,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "line": 2.5,
-            "side": "under",
-            "odds": 2.52,
-            "odds_effective": 2.52,
-            "book": "Betsson",
-            "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-sdbdPCi60Ee6nJSTxRDMtw&eti=0&fs=true",
-            "model_prob": 0.396,
-            "implied_prob": 0.3793,
-            "edge": -0.002,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "line": 3,
-            "side": "over",
-            "odds": 1.88,
-            "odds_effective": 1.88,
-            "book": "Pinnacle",
-            "link": "https://www.pinnacle.com/en/soccer/england-premier-league/ipswich-town-vs-brighton/1641791272/",
-            "model_prob": 0.3803,
-            "implied_prob": 0.5179,
-            "edge": -0.285,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "line": 3,
-            "side": "under",
-            "odds": 2.02,
-            "odds_effective": 2.02,
-            "book": "Coolbet",
-            "link": "https://www.coolbet.com/en/sports/match/6641070",
-            "model_prob": 0.6197,
-            "implied_prob": 0.4821,
-            "edge": 0.2518,
-            "flag": "strong",
-            "kelly_fraction": 0.02,
-            "stake_suggestion": 2
-          },
-          {
-            "line": 3.5,
-            "side": "over",
-            "odds": 2.42,
-            "odds_effective": 2.42,
-            "book": "1xBet",
-            "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932475-brighton-&-hove-albion-ipswich-town",
-            "model_prob": 0.3803,
-            "implied_prob": 0.4069,
-            "edge": -0.0797,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "line": 3.5,
-            "side": "under",
-            "odds": 1.66,
-            "odds_effective": 1.66,
-            "book": "1xBet",
-            "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932475-brighton-&-hove-albion-ipswich-town",
-            "model_prob": 0.6197,
-            "implied_prob": 0.5931,
-            "edge": 0.0287,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          }
-        ]
-      },
-      "id": "soccer_epl:2026-12-20:BRI-IPS",
-      "league": "Valioliiga",
-      "kickoff": "2026-12-20T14:00:00.000Z",
-      "home": {
-        "name": "Brighton and Hove Albion",
-        "short": "BRI",
-        "color": "#9E6A03"
-      },
-      "away": {
-        "name": "Ipswich Town",
-        "short": "IPS",
-        "color": "#57606A"
-      },
-      "odds": [
-        {
-          "bookmaker": "Pinnacle",
-          "key": "pinnacle",
-          "market": "1X2",
-          "home": 1.32,
-          "draw": 5.77,
-          "away": 9.47,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:59Z",
-          "link": "https://www.pinnacle.com/en/soccer/england-premier-league/ipswich-town-vs-brighton/1641791272/"
-        },
-        {
-          "bookmaker": "1xBet",
-          "key": "onexbet",
-          "market": "1X2",
-          "home": 1.35,
-          "draw": 5.74,
-          "away": 9.8,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:51Z",
-          "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932475-brighton-&-hove-albion-ipswich-town"
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "key": "marathonbet",
-          "market": "1X2",
-          "home": 1.32,
-          "draw": 5.55,
-          "away": 9.5,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:53Z",
-          "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/brighton-vs-ipswich-town"
-        },
-        {
-          "bookmaker": "Betfair",
-          "key": "betfair_ex_eu",
-          "market": "1X2",
-          "home": 1.35,
-          "draw": 6,
-          "away": 10.5,
-          "commission": 0.05,
-          "fetched_at": "2026-12-19T18:09:58Z",
-          "link": "https://www.betfair.com/exchange/plus/football/market/1.266573569"
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "key": "unibet_se",
-          "market": "1X2",
-          "home": 1.33,
-          "draw": 6,
-          "away": 10,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:32Z",
-          "link": "https://www.unibet.se/betting/sports/event/1028072745"
-        },
-        {
-          "bookmaker": "William Hill",
-          "key": "williamhill",
-          "market": "1X2",
-          "home": 1.3,
-          "draw": 5,
-          "away": 8.5,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:49Z",
-          "link": "https://sports.williamhill.com/betting/en-gb/football/OB_EV42147759/brighton-vs-ipswich"
-        },
-        {
-          "bookmaker": "Betsson",
-          "key": "betsson",
-          "market": "1X2",
-          "home": 1.3,
-          "draw": 5.65,
-          "away": 9.68,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:10:09Z",
-          "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-sdbdPCi60Ee6nJSTxRDMtw&eti=0&fs=true"
-        },
-        {
-          "bookmaker": "Nordic Bet",
-          "key": "nordicbet",
-          "market": "1X2",
-          "home": 1.29,
-          "draw": 5.65,
-          "away": 9.7,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:10:01Z",
-          "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/brighton-ipswich"
-        },
-        {
-          "bookmaker": "Coolbet",
-          "key": "coolbet",
-          "market": "1X2",
-          "home": 1.33,
-          "draw": 5.9,
-          "away": 10,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:25Z",
-          "link": "https://www.coolbet.com/en/sports/match/6641070"
-        },
-        {
-          "bookmaker": "Matchbook",
-          "key": "matchbook",
-          "market": "1X2",
-          "home": 1.35,
-          "draw": 6,
-          "away": 10.5,
-          "commission": 0.015,
-          "fetched_at": "2026-12-19T18:09:59Z",
-          "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053733966700002/"
-        }
-      ],
-      "best": {
-        "home": 1.35,
-        "draw": 6,
-        "away": 10.5,
-        "home_effective": 1.35,
-        "draw_effective": 6,
-        "away_effective": 10.3575,
-        "home_book": "1xBet",
-        "draw_book": "Unibet (SE)",
-        "away_book": "Matchbook"
-      },
-      "market": {
-        "margin": 0.004,
-        "implied": {
-          "home": 0.7341,
-          "draw": 0.1675,
-          "away": 0.0984
-        },
-        "sharp": {
-          "home": 0.7309,
-          "draw": 0.1672,
-          "away": 0.1019
-        },
-        "sharp_source": "Pinnacle"
-      },
-      "model": {
-        "method": "poisson+sharp-blend",
-        "lambda_home": 2.399,
-        "lambda_away": 0.726,
-        "probs": {
-          "home": 0.7337,
-          "draw": 0.1676,
-          "away": 0.0987
-        },
-        "poisson_probs": {
-          "home": 0.7409,
-          "draw": 0.1688,
-          "away": 0.0903
-        },
-        "blend_weight": 0.27692307692307694,
-        "over25": 0.604,
-        "btts": 0.4732,
-        "top_scores": [
-          {
-            "score": "2-0",
-            "p": 0.1265
-          },
-          {
-            "score": "1-0",
-            "p": 0.1016
-          },
-          {
-            "score": "3-0",
-            "p": 0.1012
-          },
-          {
-            "score": "2-1",
-            "p": 0.0919
-          },
-          {
-            "score": "1-1",
-            "p": 0.0804
-          }
-        ],
-        "adjustments": [
-          {
-            "reason": "Voimat: tämä + viime kausi (BRI, 15 ottelua) / sarjan keskitaso (IPS, 15 ottelua)"
-          },
-          {
-            "reason": "Mallin luottamus 69 % → paino markkinaa vastaan 28 % (täysi 40 %). Kohtalaisesti dataa."
-          }
-        ],
-        "home_strength": {
-          "attack": 1.23,
-          "defense": 0.63
-        },
-        "away_strength": {
-          "attack": 0.93,
-          "defense": 1.25
-        }
-      },
-      "analysis": {
-        "edges": [
-          {
-            "side": "home",
-            "odds": 1.35,
-            "odds_effective": 1.35,
-            "book": "1xBet",
-            "model_prob": 0.7337,
-            "implied_prob": 0.7341,
-            "edge": -0.0095,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "side": "draw",
-            "odds": 6,
-            "odds_effective": 6,
-            "book": "Unibet (SE)",
-            "model_prob": 0.1676,
-            "implied_prob": 0.1675,
-            "edge": 0.0056,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "side": "away",
-            "odds": 10.5,
-            "odds_effective": 10.3575,
-            "book": "Matchbook",
-            "model_prob": 0.0987,
-            "implied_prob": 0.0984,
-            "edge": 0.0223,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          }
-        ],
-        "news_window": false,
-        "bankroll_basis": 100
-      },
-      "stats": {
-        "home": {
-          "rank": 3,
-          "played": 15,
-          "form": "WDDLL",
-          "gf_pg": 1.87,
-          "ga_pg": 0.73,
-          "home_gf_pg": 2.43,
-          "away_gf_pg": 1.38,
-          "xg_pg": null,
-          "rest_days": null,
-          "ppg": 1.8,
-          "elo": null,
-          "elo_change": null,
-          "elo_rank": null
-        },
-        "away": {
-          "rank": 18,
-          "played": 15,
-          "form": "LLLDL",
-          "gf_pg": 1.2,
-          "ga_pg": 2.07,
-          "home_gf_pg": 1.14,
-          "away_gf_pg": 1.25,
-          "xg_pg": null,
-          "rest_days": null,
-          "ppg": 0.8,
-          "elo": null,
-          "elo_change": null,
-          "elo_rank": null
-        },
-        "h2h": []
-      },
-      "news": [
-        {
-          "title": "Mary Earps saves another penalty as London City Lionesses beat Aston Villa",
-          "url": "https://www.theguardian.com/football/2026/dec/19/mary-earps-saves-another-penalty-as-london-city-lionesses-beat-aston-villa",
-          "source": "The Guardian",
-          "published_at": "2026-12-19T15:36:58.000Z",
-          "event_type": "lineup_change",
-          "team": "Brighton and Hove Albion",
-          "player": null,
-          "confidence": 0.4,
-          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
-        }
-      ]
-    },
-    {
-      "totals": {
-        "books": [
-          {
-            "bookmaker": "1xBet",
-            "key": "onexbet",
-            "line": 2.5,
-            "over": 2.07,
-            "under": 1.88,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:51Z",
-            "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932472-sunderland-crystal-palace"
-          },
-          {
-            "bookmaker": "Betsson",
-            "key": "betsson",
-            "line": 2.5,
-            "over": 1.99,
-            "under": 1.84,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:10:09Z",
-            "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-T-SAGv6yw0KL5Z8zSpIx3A&eti=0&fs=true"
-          },
-          {
-            "bookmaker": "Coolbet",
-            "key": "coolbet",
-            "line": 2.5,
-            "over": 2.03,
-            "under": 1.84,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:25Z",
-            "link": "https://www.coolbet.com/en/sports/match/6640960"
-          },
-          {
-            "bookmaker": "Marathon Bet",
-            "key": "marathonbet",
-            "line": 2.5,
-            "over": 2.01,
-            "under": 1.82,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:53Z",
-            "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/sunderland-vs-crystal-palace"
-          },
-          {
-            "bookmaker": "Matchbook",
-            "key": "matchbook",
-            "line": 2.5,
-            "over": 2.16,
-            "under": 1.85,
-            "commission": 0.015,
-            "fetched_at": "2026-12-19T18:09:59Z",
-            "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053589078600002/"
-          },
-          {
-            "bookmaker": "Nordic Bet",
-            "key": "nordicbet",
-            "line": 2.5,
-            "over": 1.98,
-            "under": 1.82,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:10:01Z",
-            "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/sunderland-crystal-palace"
-          },
-          {
-            "bookmaker": "Pinnacle",
-            "key": "pinnacle",
-            "line": 2.5,
-            "over": 2.05,
-            "under": 1.85,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:59Z",
-            "link": "https://www.pinnacle.com/en/soccer/england-premier-league/crystal-palace-vs-sunderland/1641791271/"
-          },
-          {
-            "bookmaker": "Unibet (SE)",
-            "key": "unibet_se",
-            "line": 2.5,
-            "over": 1.96,
-            "under": 1.85,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:32Z",
-            "link": "https://www.unibet.se/betting/sports/event/1028072749"
-          }
-        ],
-        "edges": [
-          {
-            "line": 2.5,
-            "side": "over",
-            "odds": 2.16,
-            "odds_effective": 2.1426,
-            "book": "Matchbook",
-            "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053589078600002/",
-            "model_prob": 0.509,
-            "implied_prob": 0.4653,
-            "edge": 0.0906,
-            "flag": "strong",
-            "kelly_fraction": 0.0198,
-            "stake_suggestion": 1.98
-          },
-          {
-            "line": 2.5,
-            "side": "under",
-            "odds": 1.88,
-            "odds_effective": 1.88,
-            "book": "1xBet",
-            "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932472-sunderland-crystal-palace",
-            "model_prob": 0.491,
-            "implied_prob": 0.5347,
-            "edge": -0.0769,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          }
-        ]
-      },
-      "id": "soccer_epl:2026-12-20:SUN-CRY",
-      "league": "Valioliiga",
-      "kickoff": "2026-12-20T14:00:00.000Z",
-      "home": {
-        "name": "Sunderland",
-        "short": "SUN",
-        "color": "#1F6FEB"
-      },
-      "away": {
-        "name": "Crystal Palace",
-        "short": "CRY",
-        "color": "#DA3633"
-      },
-      "odds": [
-        {
-          "bookmaker": "Pinnacle",
-          "key": "pinnacle",
-          "market": "1X2",
-          "home": 2.45,
-          "draw": 3.37,
-          "away": 3.08,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:59Z",
-          "link": "https://www.pinnacle.com/en/soccer/england-premier-league/crystal-palace-vs-sunderland/1641791271/"
-        },
-        {
-          "bookmaker": "1xBet",
-          "key": "onexbet",
-          "market": "1X2",
-          "home": 2.45,
-          "draw": 3.47,
-          "away": 3.13,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:51Z",
-          "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932472-sunderland-crystal-palace"
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "key": "marathonbet",
-          "market": "1X2",
-          "home": 2.39,
-          "draw": 3.38,
-          "away": 3.05,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:53Z",
-          "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/sunderland-vs-crystal-palace"
-        },
-        {
-          "bookmaker": "Betfair",
-          "key": "betfair_ex_eu",
-          "market": "1X2",
-          "home": 2.52,
-          "draw": 3.4,
-          "away": 3.2,
-          "commission": 0.05,
-          "fetched_at": "2026-12-19T18:09:58Z",
-          "link": "https://www.betfair.com/exchange/plus/football/market/1.266573289"
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "key": "unibet_se",
-          "market": "1X2",
-          "home": 2.35,
-          "draw": 3.55,
-          "away": 3.2,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:32Z",
-          "link": "https://www.unibet.se/betting/sports/event/1028072749"
-        },
-        {
-          "bookmaker": "William Hill",
-          "key": "williamhill",
-          "market": "1X2",
-          "home": 2.38,
-          "draw": 3.25,
-          "away": 2.9,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:49Z",
-          "link": "https://sports.williamhill.com/betting/en-gb/football/OB_EV42147757/sunderland-vs-crystal-palace"
-        },
-        {
-          "bookmaker": "Nordic Bet",
-          "key": "nordicbet",
-          "market": "1X2",
-          "home": 2.38,
-          "draw": 3.3,
-          "away": 3.05,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:10:01Z",
-          "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/sunderland-crystal-palace"
-        },
-        {
-          "bookmaker": "Betsson",
-          "key": "betsson",
-          "market": "1X2",
-          "home": 2.38,
-          "draw": 3.28,
-          "away": 3.05,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:10:09Z",
-          "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-T-SAGv6yw0KL5Z8zSpIx3A&eti=0&fs=true"
-        },
-        {
-          "bookmaker": "Coolbet",
-          "key": "coolbet",
-          "market": "1X2",
-          "home": 2.43,
-          "draw": 3.38,
-          "away": 3.19,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:25Z",
-          "link": "https://www.coolbet.com/en/sports/match/6640960"
-        },
-        {
-          "bookmaker": "Matchbook",
-          "key": "matchbook",
-          "market": "1X2",
-          "home": 2.52,
-          "draw": 3.4,
-          "away": 3.2,
-          "commission": 0.015,
-          "fetched_at": "2026-12-19T18:09:59Z",
-          "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053589078600002/"
-        }
-      ],
-      "best": {
-        "home": 2.52,
-        "draw": 3.55,
-        "away": 3.2,
-        "home_effective": 2.4972000000000003,
-        "draw_effective": 3.55,
-        "away_effective": 3.2,
-        "home_book": "Matchbook",
-        "draw_book": "Unibet (SE)",
-        "away_book": "Unibet (SE)"
-      },
-      "market": {
-        "margin": -0.0054,
-        "implied": {
-          "home": 0.3997,
-          "draw": 0.2884,
-          "away": 0.3119
-        },
-        "sharp": {
-          "home": 0.3964,
-          "draw": 0.2882,
-          "away": 0.3153
-        },
-        "sharp_source": "Pinnacle"
-      },
-      "model": {
-        "method": "poisson+sharp-blend",
-        "lambda_home": 1.516,
-        "lambda_away": 1.195,
-        "probs": {
-          "home": 0.4095,
-          "draw": 0.2816,
-          "away": 0.3089
-        },
-        "poisson_probs": {
-          "home": 0.4405,
-          "draw": 0.2658,
-          "away": 0.2937
-        },
-        "blend_weight": 0.29677419354838713,
-        "over25": 0.509,
-        "btts": 0.5502,
-        "top_scores": [
-          {
-            "score": "1-1",
-            "p": 0.1265
-          },
-          {
-            "score": "1-0",
-            "p": 0.0947
-          },
-          {
-            "score": "2-1",
-            "p": 0.0913
-          },
-          {
-            "score": "2-0",
-            "p": 0.0764
-          },
-          {
-            "score": "0-1",
-            "p": 0.0734
-          }
-        ],
-        "adjustments": [
-          {
-            "reason": "Voimat: tämä + viime kausi (SUN, 15 ottelua) / tämä + viime kausi (CRY, 15 ottelua)"
-          },
-          {
-            "reason": "Mallin luottamus 74 % → paino markkinaa vastaan 30 % (täysi 40 %). Kausidataa riittävästi."
-          }
-        ],
-        "home_strength": {
-          "attack": 0.65,
-          "defense": 1.05
-        },
-        "away_strength": {
-          "attack": 0.92,
-          "defense": 1.5
-        }
-      },
-      "analysis": {
-        "edges": [
-          {
-            "side": "home",
-            "odds": 2.52,
-            "odds_effective": 2.4972,
-            "book": "Matchbook",
-            "model_prob": 0.4095,
-            "implied_prob": 0.3997,
-            "edge": 0.0226,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "side": "draw",
-            "odds": 3.55,
-            "odds_effective": 3.55,
-            "book": "Unibet (SE)",
-            "model_prob": 0.2816,
-            "implied_prob": 0.2884,
-            "edge": -0.0003,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "side": "away",
-            "odds": 3.2,
-            "odds_effective": 3.2,
-            "book": "Unibet (SE)",
-            "model_prob": 0.3089,
-            "implied_prob": 0.3119,
-            "edge": -0.0115,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          }
-        ],
-        "news_window": false,
-        "bankroll_basis": 100
-      },
-      "stats": {
-        "home": {
-          "rank": 17,
-          "played": 15,
-          "form": "DWLLD",
-          "gf_pg": 0.8,
-          "ga_pg": 1.53,
-          "home_gf_pg": 0.57,
-          "away_gf_pg": 1,
-          "xg_pg": null,
-          "rest_days": null,
-          "ppg": 0.87,
-          "elo": null,
-          "elo_change": null,
-          "elo_rank": null
-        },
-        "away": {
-          "rank": 20,
-          "played": 15,
-          "form": "WDLLL",
-          "gf_pg": 1.33,
-          "ga_pg": 2.4,
-          "home_gf_pg": 1.57,
-          "away_gf_pg": 1.13,
-          "xg_pg": null,
-          "rest_days": null,
-          "ppg": 0.73,
-          "elo": null,
-          "elo_change": null,
-          "elo_rank": null
-        },
-        "h2h": []
-      },
-      "news": [
-        {
-          "title": "Jaissle's improving Newcastle are Premier League's best away team",
-          "url": "https://www.bbc.co.uk/sport/football/articles/cwx2e23g8zvxo?at_medium=RSS&at_campaign=rss",
-          "source": "BBC Sport",
-          "published_at": "2026-12-19T17:35:14.000Z",
-          "event_type": null,
-          "team": "Sunderland",
-          "player": null,
-          "confidence": null,
-          "impact": null
-        },
-        {
-          "title": "'Irritated and angry' -  Frank's notes reveal player welfare worries",
-          "url": "https://www.bbc.co.uk/sport/football/videos/cmlydy6k1512o?at_medium=RSS&at_campaign=rss",
-          "source": "BBC Sport",
-          "published_at": "2026-12-18T16:35:49.000Z",
-          "event_type": "manager_change",
-          "team": "Crystal Palace",
-          "player": null,
-          "confidence": 0.4,
-          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
-        },
-        {
-          "title": "Surkeaa, KuPS! Jälleen murskatappio",
-          "url": "https://www.iltalehti.fi/jalkapallo/a/873a24a5-4a54-43e4-8833-b16d712fef9b?utm_source=rss",
-          "source": "Iltalehti jalkapallo",
-          "published_at": "2026-12-17T18:22:51.000Z",
-          "event_type": null,
-          "team": "Crystal Palace",
-          "player": null,
-          "confidence": null,
-          "impact": null
-        },
-        {
-          "title": "Manchester United playing the right tune to be the Premier League’s Christmas No 20 | Max Rushden",
-          "url": "https://www.theguardian.com/football/2026/dec/17/manchester-united-premier-league-christmas-bottom-table-mauricio-pochettino",
-          "source": "The Guardian",
-          "published_at": "2026-12-17T13:00:38.000Z",
-          "event_type": "manager_change",
-          "team": "Crystal Palace",
-          "player": null,
-          "confidence": 0.4,
-          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
-        }
-      ]
-    },
-    {
-      "totals": {
-        "books": [
-          {
-            "bookmaker": "Pinnacle",
-            "key": "pinnacle",
-            "line": 2.25,
-            "over": 1.85,
-            "under": 2.04,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:59Z",
-            "link": "https://www.pinnacle.com/en/soccer/england-premier-league/everton-vs-nottingham-forest/1641782016/"
-          },
-          {
-            "bookmaker": "1xBet",
-            "key": "onexbet",
-            "line": 2.5,
-            "over": 2.12,
-            "under": 1.84,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:51Z",
-            "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932481-nottingham-forest-everton"
-          },
-          {
-            "bookmaker": "Betsson",
-            "key": "betsson",
-            "line": 2.5,
-            "over": 2.08,
-            "under": 1.77,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:10:09Z",
-            "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-oDVD-1VkR0mc_usBfVnM2g&eti=0&fs=true"
-          },
-          {
-            "bookmaker": "Coolbet",
-            "key": "coolbet",
-            "line": 2.5,
-            "over": 2.04,
-            "under": 1.84,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:25Z",
-            "link": "https://www.coolbet.com/en/sports/match/6641106"
-          },
-          {
-            "bookmaker": "Marathon Bet",
-            "key": "marathonbet",
-            "line": 2.5,
-            "over": 2.06,
-            "under": 1.78,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:53Z",
-            "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/nottingham-forest-vs-everton"
-          },
-          {
-            "bookmaker": "Matchbook",
-            "key": "matchbook",
-            "line": 2.5,
-            "over": 2.16,
-            "under": 1.83,
-            "commission": 0.015,
-            "fetched_at": "2026-12-19T18:09:59Z",
-            "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053815162800002/"
-          },
-          {
-            "bookmaker": "Nordic Bet",
-            "key": "nordicbet",
-            "line": 2.5,
-            "over": 2.08,
-            "under": 1.75,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:10:01Z",
-            "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/nottingham-forest-everton"
-          },
-          {
-            "bookmaker": "Unibet (SE)",
-            "key": "unibet_se",
-            "line": 2.5,
-            "over": 2.06,
-            "under": 1.78,
-            "commission": 0,
-            "fetched_at": "2026-12-19T18:09:32Z",
-            "link": "https://www.unibet.se/betting/sports/event/1028072750"
-          }
-        ],
-        "edges": [
-          {
-            "line": 2.25,
-            "side": "over",
-            "odds": 1.85,
-            "odds_effective": 1.85,
-            "book": "Pinnacle",
-            "link": "https://www.pinnacle.com/en/soccer/england-premier-league/everton-vs-nottingham-forest/1641782016/",
-            "model_prob": 0.3746,
-            "implied_prob": 0.5244,
-            "edge": -0.307,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "line": 2.25,
-            "side": "under",
-            "odds": 2.04,
-            "odds_effective": 2.04,
-            "book": "Pinnacle",
-            "link": "https://www.pinnacle.com/en/soccer/england-premier-league/everton-vs-nottingham-forest/1641782016/",
-            "model_prob": 0.6254,
-            "implied_prob": 0.4756,
-            "edge": 0.2758,
-            "flag": "strong",
-            "kelly_fraction": 0.02,
-            "stake_suggestion": 2
-          },
-          {
-            "line": 2.5,
-            "side": "over",
-            "odds": 2.16,
-            "odds_effective": 2.1426,
-            "book": "Matchbook",
-            "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053815162800002/",
-            "model_prob": 0.3746,
-            "implied_prob": 0.46,
-            "edge": -0.1973,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "line": 2.5,
-            "side": "under",
-            "odds": 1.84,
-            "odds_effective": 1.84,
-            "book": "1xBet",
-            "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932481-nottingham-forest-everton",
-            "model_prob": 0.6254,
-            "implied_prob": 0.54,
-            "edge": 0.1507,
-            "flag": "strong",
-            "kelly_fraction": 0.02,
-            "stake_suggestion": 2
-          }
-        ]
-      },
-      "id": "soccer_epl:2026-12-20:NOT-EVE",
-      "league": "Valioliiga",
-      "kickoff": "2026-12-20T14:00:00.000Z",
-      "home": {
-        "name": "Nottingham Forest",
-        "short": "NOT",
-        "color": "#DA3633"
-      },
-      "away": {
-        "name": "Everton",
-        "short": "EVE",
-        "color": "#0E7490"
-      },
-      "odds": [
-        {
-          "bookmaker": "Pinnacle",
-          "key": "pinnacle",
-          "market": "1X2",
-          "home": 2.16,
-          "draw": 3.36,
-          "away": 3.7,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:59Z",
-          "link": "https://www.pinnacle.com/en/soccer/england-premier-league/everton-vs-nottingham-forest/1641782016/"
-        },
-        {
-          "bookmaker": "1xBet",
-          "key": "onexbet",
-          "market": "1X2",
-          "home": 2.22,
-          "draw": 3.49,
-          "away": 3.6,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:51Z",
-          "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932481-nottingham-forest-everton"
-        },
-        {
-          "bookmaker": "Betfair",
-          "key": "betfair_ex_eu",
-          "market": "1X2",
-          "home": 2.24,
-          "draw": 3.45,
-          "away": 3.75,
-          "commission": 0.05,
-          "fetched_at": "2026-12-19T18:09:58Z",
-          "link": "https://www.betfair.com/exchange/plus/football/market/1.266574129"
-        },
-        {
-          "bookmaker": "Unibet (SE)",
-          "key": "unibet_se",
-          "market": "1X2",
-          "home": 2.1,
-          "draw": 3.45,
-          "away": 3.9,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:32Z",
-          "link": "https://www.unibet.se/betting/sports/event/1028072750"
-        },
-        {
-          "bookmaker": "William Hill",
-          "key": "williamhill",
-          "market": "1X2",
-          "home": 2.15,
-          "draw": 3.25,
-          "away": 3.4,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:49Z",
-          "link": "https://sports.williamhill.com/betting/en-gb/football/OB_EV42147756/nottingham-forest-vs-everton"
-        },
-        {
-          "bookmaker": "Betsson",
-          "key": "betsson",
-          "market": "1X2",
-          "home": 2.15,
-          "draw": 3.29,
-          "away": 3.54,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:10:09Z",
-          "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-oDVD-1VkR0mc_usBfVnM2g&eti=0&fs=true"
-        },
-        {
-          "bookmaker": "Nordic Bet",
-          "key": "nordicbet",
-          "market": "1X2",
-          "home": 2.15,
-          "draw": 3.3,
-          "away": 3.55,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:10:01Z",
-          "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/nottingham-forest-everton"
-        },
-        {
-          "bookmaker": "Coolbet",
-          "key": "coolbet",
-          "market": "1X2",
-          "home": 2.15,
-          "draw": 3.5,
-          "away": 3.7,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:25Z",
-          "link": "https://www.coolbet.com/en/sports/match/6641106"
-        },
-        {
-          "bookmaker": "Matchbook",
-          "key": "matchbook",
-          "market": "1X2",
-          "home": 2.24,
-          "draw": 3.45,
-          "away": 3.7,
-          "commission": 0.015,
-          "fetched_at": "2026-12-19T18:09:59Z",
-          "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053815162800002/"
-        },
-        {
-          "bookmaker": "Marathon Bet",
-          "key": "marathonbet",
-          "market": "1X2",
-          "home": 2.16,
-          "draw": 3.4,
-          "away": 3.5,
-          "commission": 0,
-          "fetched_at": "2026-12-19T18:09:53Z",
-          "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/nottingham-forest-vs-everton"
-        }
-      ],
-      "best": {
-        "home": 2.24,
-        "draw": 3.5,
-        "away": 3.9,
-        "home_effective": 2.2214,
-        "draw_effective": 3.5,
-        "away_effective": 3.9,
-        "home_book": "Matchbook",
-        "draw_book": "Coolbet",
-        "away_book": "Unibet (SE)"
-      },
-      "market": {
-        "margin": -0.0077,
-        "implied": {
-          "home": 0.4437,
-          "draw": 0.288,
-          "away": 0.2683
-        },
-        "sharp": {
-          "home": 0.4491,
-          "draw": 0.2887,
-          "away": 0.2622
-        },
-        "sharp_source": "Pinnacle"
-      },
-      "model": {
-        "method": "poisson+sharp-blend",
-        "lambda_home": 1.19,
-        "lambda_away": 1,
-        "probs": {
-          "home": 0.4334,
-          "draw": 0.2931,
-          "away": 0.2734
-        },
-        "poisson_probs": {
-          "home": 0.3962,
-          "draw": 0.3037,
-          "away": 0.3001
-        },
-        "blend_weight": 0.29677419354838713,
-        "over25": 0.3746,
-        "btts": 0.4465,
-        "top_scores": [
-          {
-            "score": "1-1",
-            "p": 0.1398
-          },
-          {
-            "score": "1-0",
-            "p": 0.1266
-          },
-          {
-            "score": "0-0",
-            "p": 0.1186
-          },
-          {
-            "score": "0-1",
-            "p": 0.1052
-          },
-          {
-            "score": "2-0",
-            "p": 0.0793
-          }
-        ],
-        "adjustments": [
-          {
-            "reason": "Voimat: tämä + viime kausi (NOT, 15 ottelua) / tämä + viime kausi (EVE, 15 ottelua)"
-          },
-          {
-            "reason": "Mallin luottamus 74 % → paino markkinaa vastaan 30 % (täysi 40 %). Kausidataa riittävästi."
-          }
-        ],
-        "home_strength": {
-          "attack": 0.78,
-          "defense": 0.96
-        },
-        "away_strength": {
-          "attack": 0.84,
-          "defense": 0.99
-        }
-      },
-      "analysis": {
-        "edges": [
-          {
-            "side": "home",
-            "odds": 2.24,
-            "odds_effective": 2.2214,
-            "book": "Matchbook",
-            "model_prob": 0.4334,
-            "implied_prob": 0.4437,
-            "edge": -0.0372,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "side": "draw",
-            "odds": 3.5,
-            "odds_effective": 3.5,
-            "book": "Coolbet",
-            "model_prob": 0.2931,
-            "implied_prob": 0.288,
-            "edge": 0.0259,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          },
-          {
-            "side": "away",
-            "odds": 3.9,
-            "odds_effective": 3.9,
-            "book": "Unibet (SE)",
-            "model_prob": 0.2734,
-            "implied_prob": 0.2683,
-            "edge": 0.0663,
-            "flag": "none",
-            "kelly_fraction": 0,
-            "stake_suggestion": 0
-          }
-        ],
-        "news_window": false,
-        "bankroll_basis": 100
-      },
-      "stats": {
-        "home": {
-          "rank": 15,
-          "played": 15,
-          "form": "DDDWL",
-          "gf_pg": 1,
-          "ga_pg": 1.33,
-          "home_gf_pg": 0.86,
-          "away_gf_pg": 1.13,
-          "xg_pg": null,
-          "rest_days": null,
-          "ppg": 1,
-          "elo": null,
-          "elo_change": null,
-          "elo_rank": null
-        },
-        "away": {
-          "rank": 13,
-          "played": 15,
-          "form": "LDLDL",
-          "gf_pg": 1.13,
-          "ga_pg": 1.4,
-          "home_gf_pg": 1.57,
-          "away_gf_pg": 0.75,
-          "xg_pg": null,
-          "rest_days": null,
-          "ppg": 1.2,
-          "elo": null,
-          "elo_change": null,
-          "elo_rank": null
-        },
-        "h2h": []
-      },
-      "news": [
-        {
-          "title": "Xaver Schlager: ‘We train our body every day but we should also train our mind’",
-          "url": "https://www.theguardian.com/football/2026/dec/19/xaver-schlager-interview-nottingham-forest-football",
-          "source": "The Guardian",
-          "published_at": "2026-12-19T08:00:32.000Z",
-          "event_type": "manager_change",
-          "team": "Nottingham Forest",
-          "player": null,
-          "confidence": 0.4,
-          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
-        },
-        {
-          "title": "Roberto Martínez is polite, pleasant and an uninspiring choice to lead the USMNT",
-          "url": "https://www.theguardian.com/football/2026/dec/18/roberto-martinez-usmnt-coaching-job",
-          "source": "The Guardian",
-          "published_at": "2026-12-18T19:45:27.000Z",
-          "event_type": null,
-          "team": "Everton",
-          "player": null,
-          "confidence": null,
-          "impact": null
-        },
-        {
-          "title": "Barry at the double as dominant Everton end Fleetwood’s Carabao Cup adventure",
-          "url": "https://www.theguardian.com/football/2026/dec/17/fleetwood-everton-carabao-cup-quarter-final-match-report",
-          "source": "The Guardian",
-          "published_at": "2026-12-17T21:57:43.000Z",
-          "event_type": "manager_change",
-          "team": "Everton",
-          "player": null,
-          "confidence": 0.4,
-          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
-        }
-      ]
-    },
-    {
-      "totals": {
-        "books": [
-          {
             "bookmaker": "Betsson",
             "key": "betsson",
             "line": 2.5,
             "over": 1.45,
-            "under": 2.78,
+            "under": 2.8,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:10:09Z",
+            "fetched_at": "2026-12-20T14:07:09Z",
             "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-j2TkzUrvEkWN9MMu91eJOA&eti=0&fs=true"
           },
           {
             "bookmaker": "Nordic Bet",
             "key": "nordicbet",
             "line": 2.5,
-            "over": 1.45,
-            "under": 2.75,
+            "over": 1.44,
+            "under": 2.78,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:10:01Z",
+            "fetched_at": "2026-12-20T14:07:38Z",
             "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/arsenal-manchester-united"
           },
           {
@@ -1728,9 +43,9 @@
             "key": "pinnacle",
             "line": 3.25,
             "over": 1.98,
-            "under": 1.91,
+            "under": 1.93,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:59Z",
+            "fetched_at": "2026-12-20T14:07:38Z",
             "link": "https://www.pinnacle.com/en/soccer/england-premier-league/manchester-united-vs-arsenal/1641783672/"
           },
           {
@@ -1740,17 +55,17 @@
             "over": 2.22,
             "under": 1.77,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:51Z",
+            "fetched_at": "2026-12-20T14:07:45Z",
             "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932473-arsenal-manchester-united"
           },
           {
             "bookmaker": "Coolbet",
             "key": "coolbet",
             "line": 3.5,
-            "over": 2.17,
+            "over": 2.18,
             "under": 1.74,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:25Z",
+            "fetched_at": "2026-12-20T14:07:31Z",
             "link": "https://www.coolbet.com/en/sports/match/6640962"
           },
           {
@@ -1760,17 +75,17 @@
             "over": 2.16,
             "under": 1.72,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:53Z",
+            "fetched_at": "2026-12-20T14:07:22Z",
             "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/arsenal-vs-manchester-united"
           },
           {
             "bookmaker": "Unibet (SE)",
             "key": "unibet_se",
             "line": 3.5,
-            "over": 2.18,
-            "under": 1.7,
+            "over": 2.25,
+            "under": 1.66,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:32Z",
+            "fetched_at": "2026-12-20T14:07:30Z",
             "link": "https://www.unibet.se/betting/sports/event/1028072845"
           }
         ],
@@ -1782,9 +97,9 @@
             "odds_effective": 1.45,
             "book": "Betsson",
             "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-j2TkzUrvEkWN9MMu91eJOA&eti=0&fs=true",
-            "model_prob": 0.6376,
-            "implied_prob": 0.6572,
-            "edge": -0.0755,
+            "model_prob": 0.6377,
+            "implied_prob": 0.6588,
+            "edge": -0.0753,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
@@ -1792,13 +107,13 @@
           {
             "line": 2.5,
             "side": "under",
-            "odds": 2.78,
-            "odds_effective": 2.78,
+            "odds": 2.8,
+            "odds_effective": 2.8,
             "book": "Betsson",
             "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-j2TkzUrvEkWN9MMu91eJOA&eti=0&fs=true",
-            "model_prob": 0.3624,
-            "implied_prob": 0.3428,
-            "edge": 0.0075,
+            "model_prob": 0.3623,
+            "implied_prob": 0.3412,
+            "edge": 0.0144,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
@@ -1810,9 +125,9 @@
             "odds_effective": 1.98,
             "book": "Pinnacle",
             "link": "https://www.pinnacle.com/en/soccer/england-premier-league/manchester-united-vs-arsenal/1641783672/",
-            "model_prob": 0.4161,
-            "implied_prob": 0.491,
-            "edge": -0.176,
+            "model_prob": 0.4163,
+            "implied_prob": 0.4936,
+            "edge": -0.1758,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
@@ -1820,13 +135,13 @@
           {
             "line": 3.25,
             "side": "under",
-            "odds": 1.91,
-            "odds_effective": 1.91,
+            "odds": 1.93,
+            "odds_effective": 1.93,
             "book": "Pinnacle",
             "link": "https://www.pinnacle.com/en/soccer/england-premier-league/manchester-united-vs-arsenal/1641783672/",
-            "model_prob": 0.5839,
-            "implied_prob": 0.509,
-            "edge": 0.1152,
+            "model_prob": 0.5837,
+            "implied_prob": 0.5064,
+            "edge": 0.1266,
             "flag": "strong",
             "kelly_fraction": 0.02,
             "stake_suggestion": 2
@@ -1834,13 +149,13 @@
           {
             "line": 3.5,
             "side": "over",
-            "odds": 2.22,
-            "odds_effective": 2.22,
-            "book": "1xBet",
-            "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932473-arsenal-manchester-united",
-            "model_prob": 0.4161,
-            "implied_prob": 0.4436,
-            "edge": -0.0761,
+            "odds": 2.25,
+            "odds_effective": 2.25,
+            "book": "Unibet (SE)",
+            "link": "https://www.unibet.se/betting/sports/event/1028072845",
+            "model_prob": 0.4163,
+            "implied_prob": 0.4403,
+            "edge": -0.0634,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
@@ -1852,9 +167,9 @@
             "odds_effective": 1.77,
             "book": "1xBet",
             "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932473-arsenal-manchester-united",
-            "model_prob": 0.5839,
-            "implied_prob": 0.5564,
-            "edge": 0.0334,
+            "model_prob": 0.5837,
+            "implied_prob": 0.5597,
+            "edge": 0.0332,
             "flag": "candidate",
             "kelly_fraction": 0.0108,
             "stake_suggestion": 1.08
@@ -1879,55 +194,55 @@
           "bookmaker": "Pinnacle",
           "key": "pinnacle",
           "market": "1X2",
-          "home": 1.4,
-          "draw": 5.45,
-          "away": 7.33,
+          "home": 1.39,
+          "draw": 5.54,
+          "away": 7.56,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:59Z",
+          "fetched_at": "2026-12-20T14:07:38Z",
           "link": "https://www.pinnacle.com/en/soccer/england-premier-league/manchester-united-vs-arsenal/1641783672/"
         },
         {
           "bookmaker": "1xBet",
           "key": "onexbet",
           "market": "1X2",
-          "home": 1.41,
-          "draw": 5.58,
-          "away": 7.8,
+          "home": 1.39,
+          "draw": 5.74,
+          "away": 8.1,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:51Z",
+          "fetched_at": "2026-12-20T14:07:45Z",
           "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932473-arsenal-manchester-united"
         },
         {
           "bookmaker": "Marathon Bet",
           "key": "marathonbet",
           "market": "1X2",
-          "home": 1.39,
-          "draw": 5.5,
-          "away": 7.7,
+          "home": 1.37,
+          "draw": 5.65,
+          "away": 8,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:53Z",
+          "fetched_at": "2026-12-20T14:07:22Z",
           "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/arsenal-vs-manchester-united"
         },
         {
           "bookmaker": "Betfair",
           "key": "betfair_ex_eu",
           "market": "1X2",
-          "home": 1.43,
-          "draw": 5.7,
-          "away": 7.8,
+          "home": 1.41,
+          "draw": 5.9,
+          "away": 8,
           "commission": 0.05,
-          "fetched_at": "2026-12-19T18:09:58Z",
+          "fetched_at": "2026-12-20T14:07:45Z",
           "link": "https://www.betfair.com/exchange/plus/football/market/1.266574409"
         },
         {
           "bookmaker": "Unibet (SE)",
           "key": "unibet_se",
           "market": "1X2",
-          "home": 1.36,
+          "home": 1.38,
           "draw": 5.8,
-          "away": 8,
+          "away": 7.5,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:32Z",
+          "fetched_at": "2026-12-20T14:07:30Z",
           "link": "https://www.unibet.se/betting/sports/event/1028072845"
         },
         {
@@ -1938,29 +253,29 @@
           "draw": 5,
           "away": 7,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:49Z",
+          "fetched_at": "2026-12-20T14:07:29Z",
           "link": "https://sports.williamhill.com/betting/en-gb/football/OB_EV42178353/arsenal-vs-man-utd"
         },
         {
           "bookmaker": "Nordic Bet",
           "key": "nordicbet",
           "market": "1X2",
-          "home": 1.36,
-          "draw": 5.3,
-          "away": 7.8,
+          "home": 1.35,
+          "draw": 5.6,
+          "away": 7.5,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:10:01Z",
+          "fetched_at": "2026-12-20T14:07:38Z",
           "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/arsenal-manchester-united"
         },
         {
           "bookmaker": "Betsson",
           "key": "betsson",
           "market": "1X2",
-          "home": 1.36,
-          "draw": 5.28,
-          "away": 7.76,
+          "home": 1.35,
+          "draw": 5.56,
+          "away": 7.49,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:10:09Z",
+          "fetched_at": "2026-12-20T14:07:09Z",
           "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-j2TkzUrvEkWN9MMu91eJOA&eti=0&fs=true"
         },
         {
@@ -1968,74 +283,74 @@
           "key": "coolbet",
           "market": "1X2",
           "home": 1.4,
-          "draw": 5.75,
+          "draw": 5.8,
           "away": 7.5,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:25Z",
+          "fetched_at": "2026-12-20T14:07:31Z",
           "link": "https://www.coolbet.com/en/sports/match/6640962"
         },
         {
           "bookmaker": "Matchbook",
           "key": "matchbook",
           "market": "1X2",
-          "home": 1.43,
-          "draw": 5.7,
-          "away": 7.8,
+          "home": 1.41,
+          "draw": 5.9,
+          "away": 8,
           "commission": 0.015,
-          "fetched_at": "2026-12-19T18:09:59Z",
+          "fetched_at": "2026-12-20T14:07:39Z",
           "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053592565400002/"
         }
       ],
       "best": {
-        "home": 1.43,
-        "draw": 5.8,
-        "away": 8,
-        "home_effective": 1.4235499999999999,
-        "draw_effective": 5.8,
-        "away_effective": 8,
+        "home": 1.41,
+        "draw": 5.9,
+        "away": 8.1,
+        "home_effective": 1.4038499999999998,
+        "draw_effective": 5.8265,
+        "away_effective": 8.1,
         "home_book": "Matchbook",
-        "draw_book": "Unibet (SE)",
-        "away_book": "Unibet (SE)"
+        "draw_book": "Matchbook",
+        "away_book": "1xBet"
       },
       "market": {
-        "margin": -0.0001,
+        "margin": 0.0074,
         "implied": {
-          "home": 0.697,
-          "draw": 0.1761,
-          "away": 0.1268
+          "home": 0.7033,
+          "draw": 0.1701,
+          "away": 0.1266
         },
         "sharp": {
-          "home": 0.6907,
-          "draw": 0.1774,
-          "away": 0.1319
+          "home": 0.697,
+          "draw": 0.1749,
+          "away": 0.1281
         },
         "sharp_source": "Pinnacle"
       },
       "model": {
         "method": "poisson+sharp-blend",
-        "lambda_home": 2.558,
-        "lambda_away": 0.729,
+        "lambda_home": 2.56,
+        "lambda_away": 0.728,
         "probs": {
-          "home": 0.7127,
-          "draw": 0.1705,
-          "away": 0.1167
+          "home": 0.7173,
+          "draw": 0.1687,
+          "away": 0.114
         },
         "poisson_probs": {
-          "home": 0.765,
-          "draw": 0.1543,
-          "away": 0.0807
+          "home": 0.7656,
+          "draw": 0.154,
+          "away": 0.0804
         },
         "blend_weight": 0.29677419354838713,
-        "over25": 0.6376,
-        "btts": 0.4811,
+        "over25": 0.6377,
+        "btts": 0.4806,
         "top_scores": [
           {
             "score": "2-0",
-            "p": 0.1224
+            "p": 0.1225
           },
           {
             "score": "3-0",
-            "p": 0.1044
+            "p": 0.1045
           },
           {
             "score": "1-0",
@@ -2071,36 +386,36 @@
         "edges": [
           {
             "side": "home",
-            "odds": 1.43,
-            "odds_effective": 1.4235,
+            "odds": 1.41,
+            "odds_effective": 1.4038,
             "book": "Matchbook",
-            "model_prob": 0.7127,
-            "implied_prob": 0.697,
-            "edge": 0.0146,
+            "model_prob": 0.7173,
+            "implied_prob": 0.7033,
+            "edge": 0.007,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
           },
           {
             "side": "draw",
-            "odds": 5.8,
-            "odds_effective": 5.8,
-            "book": "Unibet (SE)",
-            "model_prob": 0.1705,
-            "implied_prob": 0.1761,
-            "edge": -0.0111,
+            "odds": 5.9,
+            "odds_effective": 5.8265,
+            "book": "Matchbook",
+            "model_prob": 0.1687,
+            "implied_prob": 0.1701,
+            "edge": -0.0171,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
           },
           {
             "side": "away",
-            "odds": 8,
-            "odds_effective": 8,
-            "book": "Unibet (SE)",
-            "model_prob": 0.1167,
-            "implied_prob": 0.1268,
-            "edge": -0.0664,
+            "odds": 8.1,
+            "odds_effective": 8.1,
+            "book": "1xBet",
+            "model_prob": 0.114,
+            "implied_prob": 0.1266,
+            "edge": -0.0766,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
@@ -2144,21 +459,10 @@
       },
       "news": [
         {
-          "title": "”Aivan järkyttävä munaus” Valioliigassa – Viaplayn selostaja ei uskonut silmiä",
-          "url": "https://www.is.fi/valioliiga/art-2000012491401.html",
-          "source": "Ilta-Sanomat",
-          "published_at": "2026-12-19T17:33:00.000Z",
-          "event_type": null,
-          "team": "Manchester United",
-          "player": null,
-          "confidence": null,
-          "impact": null
-        },
-        {
-          "title": "Haaland double earns Manchester City win over Hull despite late Donnarumma howler",
-          "url": "https://www.theguardian.com/football/2026/dec/19/manchester-city-hull-premier-league-match-report",
+          "title": "Charlton v Arsenal, Manchester City v Everton: Women’s Super League – live",
+          "url": "https://www.theguardian.com/football/live/2026/dec/20/charlton-v-arsenal-manchester-city-v-everton-womens-super-league-live",
           "source": "The Guardian",
-          "published_at": "2026-12-19T17:07:16.000Z",
+          "published_at": "2026-12-20T13:50:15.000Z",
           "event_type": null,
           "team": "Arsenal",
           "player": null,
@@ -2166,37 +470,706 @@
           "impact": null
         },
         {
-          "title": "City-veskarilta uskomaton imurointi – Mitä Gigi Donnarumma oikein ajatteli?",
-          "url": "https://www.iltalehti.fi/valioliiga/a/3e336034-491f-4e46-a606-ede46edf9dc7?utm_source=rss",
-          "source": "Iltalehti jalkapallo",
-          "published_at": "2026-12-19T17:01:54.000Z",
+          "title": "Sunderland v Crystal Palace, Brighton v Ipswich, Nottingham Forest v Everton: Premier League – live",
+          "url": "https://www.theguardian.com/football/live/2026/dec/20/brighton-ipswich-nottingham-forest-everton-sunderland-crystal-palace-premier-league-live-updates",
+          "source": "The Guardian",
+          "published_at": "2026-12-20T13:49:51.000Z",
           "event_type": null,
-          "team": "Manchester United",
+          "team": "Arsenal",
           "player": null,
           "confidence": null,
           "impact": null
         },
         {
-          "title": "Mary Earps saves another penalty as London City Lionesses beat Aston Villa",
-          "url": "https://www.theguardian.com/football/2026/dec/19/mary-earps-saves-another-penalty-as-london-city-lionesses-beat-aston-villa",
-          "source": "The Guardian",
-          "published_at": "2026-12-19T15:36:58.000Z",
-          "event_type": "lineup_change",
+          "title": "Manchester Unitedin kriisistä varoitettiin jo vuosia sitten – Yksi asia jäi tekemättä",
+          "url": "https://www.iltalehti.fi/valioliiga/a/de48da61-5ee6-4b35-9025-850cf9ff0b04?utm_source=rss",
+          "source": "Iltalehti jalkapallo",
+          "published_at": "2026-12-20T12:09:31.000Z",
+          "event_type": null,
+          "team": "Arsenal",
+          "player": null,
+          "confidence": null,
+          "impact": null
+        },
+        {
+          "title": "Man Utd's January signings need 'mentality for a relegation battle'",
+          "url": "https://www.bbc.co.uk/sport/football/articles/c60md3zxl27do?at_medium=RSS&at_campaign=rss",
+          "source": "BBC Sport",
+          "published_at": "2026-12-20T06:37:35.000Z",
+          "event_type": "transfer",
           "team": "Manchester United",
           "player": null,
           "confidence": 0.4,
           "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
         },
         {
-          "title": "49-vuotias legenda poseeraa ilman paitaa – Hurjassa kunnossa",
-          "url": "https://www.iltalehti.fi/jalkapallo/a/140e6e6c-bcc2-4177-a355-c7a5453a63ff?utm_source=rss",
-          "source": "Iltalehti jalkapallo",
-          "published_at": "2026-12-19T11:00:48.000Z",
+          "title": "'He's forcing it' - What went wrong with Donnarumma blunder?",
+          "url": "https://www.bbc.co.uk/sport/football/videos/cq3dgd7x4epno?at_medium=RSS&at_campaign=rss",
+          "source": "BBC Sport",
+          "published_at": "2026-12-20T00:01:47.000Z",
           "event_type": null,
-          "team": "Arsenal",
+          "team": "Manchester United",
           "player": null,
           "confidence": null,
           "impact": null
+        }
+      ]
+    },
+    {
+      "totals": {
+        "books": [
+          {
+            "bookmaker": "Coolbet",
+            "key": "coolbet",
+            "line": 5,
+            "over": 1.75,
+            "under": 2.04,
+            "commission": 0,
+            "fetched_at": "2026-12-20T14:07:06Z",
+            "link": "https://www.coolbet.com/en/sports/match/6693647"
+          },
+          {
+            "bookmaker": "1xBet",
+            "key": "onexbet",
+            "line": 5.5,
+            "over": 2.12,
+            "under": 1.61,
+            "commission": 0,
+            "fetched_at": "2026-12-20T14:07:36Z",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/401241543-tps-oulun-karpat"
+          },
+          {
+            "bookmaker": "Unibet (SE)",
+            "key": "unibet_se",
+            "line": 5.5,
+            "over": 2.15,
+            "under": 1.7,
+            "commission": 0,
+            "fetched_at": "2026-12-20T14:07:37Z",
+            "link": "https://www.unibet.se/betting/sports/event/1029587992"
+          },
+          {
+            "bookmaker": "William Hill",
+            "key": "williamhill",
+            "line": 5.5,
+            "over": 2.15,
+            "under": 1.7,
+            "commission": 0,
+            "fetched_at": "2026-12-20T14:07:13Z",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV41856973/tps-turku-vs-karpat-oulu"
+          }
+        ],
+        "edges": [
+          {
+            "line": 5,
+            "side": "over",
+            "odds": 1.75,
+            "odds_effective": 1.75,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6693647",
+            "model_prob": 0.5022,
+            "implied_prob": 0.5383,
+            "edge": -0.1212,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5,
+            "side": "under",
+            "odds": 2.04,
+            "odds_effective": 2.04,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6693647",
+            "model_prob": 0.4978,
+            "implied_prob": 0.4617,
+            "edge": 0.0156,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5.5,
+            "side": "over",
+            "odds": 2.15,
+            "odds_effective": 2.15,
+            "book": "Unibet (SE)",
+            "link": "https://www.unibet.se/betting/sports/event/1029587992",
+            "model_prob": 0.5022,
+            "implied_prob": 0.4416,
+            "edge": 0.0796,
+            "flag": "strong",
+            "kelly_fraction": 0.0173,
+            "stake_suggestion": 1.73
+          },
+          {
+            "line": 5.5,
+            "side": "under",
+            "odds": 1.7,
+            "odds_effective": 1.7,
+            "book": "Unibet (SE)",
+            "link": "https://www.unibet.se/betting/sports/event/1029587992",
+            "model_prob": 0.4978,
+            "implied_prob": 0.5584,
+            "edge": -0.1537,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ]
+      },
+      "id": "icehockey_liiga:2026-12-21:TPS-KÄR",
+      "league": "Liiga",
+      "kickoff": "2026-12-21T16:00:00.000Z",
+      "home": {
+        "name": "TPS",
+        "short": "TPS",
+        "color": "#57606A"
+      },
+      "away": {
+        "name": "Kärpät",
+        "short": "KÄR",
+        "color": "#57606A"
+      },
+      "odds": [
+        {
+          "bookmaker": "1xBet",
+          "key": "onexbet",
+          "market": "1X2",
+          "home": 2.02,
+          "draw": 4.1,
+          "away": 3,
+          "commission": 0,
+          "fetched_at": "2026-12-20T14:07:36Z",
+          "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/401241543-tps-oulun-karpat"
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "key": "unibet_se",
+          "market": "1X2",
+          "home": 2.04,
+          "draw": 4,
+          "away": 3,
+          "commission": 0,
+          "fetched_at": "2026-12-20T14:07:37Z",
+          "link": "https://www.unibet.se/betting/sports/event/1029587992"
+        },
+        {
+          "bookmaker": "Coolbet",
+          "key": "coolbet",
+          "market": "1X2",
+          "home": 2.18,
+          "draw": 4,
+          "away": 3.1,
+          "commission": 0,
+          "fetched_at": "2026-12-20T14:07:06Z",
+          "link": "https://www.coolbet.com/en/sports/match/6693647"
+        }
+      ],
+      "best": {
+        "home": 2.18,
+        "draw": 4.1,
+        "away": 3.1,
+        "home_effective": 2.18,
+        "draw_effective": 4.1,
+        "away_effective": 3.1,
+        "home_book": "Coolbet",
+        "draw_book": "1xBet",
+        "away_book": "Coolbet"
+      },
+      "market": {
+        "margin": 0.0252,
+        "implied": {
+          "home": 0.4565,
+          "draw": 0.2328,
+          "away": 0.3108
+        },
+        "sharp": {
+          "home": 0.4565,
+          "draw": 0.2328,
+          "away": 0.3108
+        },
+        "sharp_source": "mediaani (3 toimistoa)"
+      },
+      "model": {
+        "method": "poisson+sharp-blend",
+        "lambda_home": 3.088,
+        "lambda_away": 2.613,
+        "probs": {
+          "home": 0.4592,
+          "draw": 0.2268,
+          "away": 0.314
+        },
+        "poisson_probs": {
+          "home": 0.4647,
+          "draw": 0.2149,
+          "away": 0.3204
+        },
+        "blend_weight": 0.3346938775510204,
+        "over25": 0.9228,
+        "btts": 0.8855,
+        "top_scores": [
+          {
+            "score": "3-2",
+            "p": 0.0563
+          },
+          {
+            "score": "2-2",
+            "p": 0.0547
+          },
+          {
+            "score": "3-3",
+            "p": 0.0491
+          },
+          {
+            "score": "2-3",
+            "p": 0.0477
+          },
+          {
+            "score": "4-2",
+            "p": 0.0435
+          }
+        ],
+        "adjustments": [
+          {
+            "reason": "Voimat: tämä kausi (TPS, 33 ottelua) / tämä kausi (KÄR, 34 ottelua)"
+          },
+          {
+            "reason": "Mallin luottamus 84 % → paino markkinaa vastaan 33 % (täysi 40 %). Kausidataa riittävästi."
+          }
+        ],
+        "home_strength": {
+          "attack": 1.02,
+          "defense": 1.09
+        },
+        "away_strength": {
+          "attack": 1.01,
+          "defense": 1.13
+        }
+      },
+      "analysis": {
+        "edges": [
+          {
+            "side": "home",
+            "odds": 2.18,
+            "odds_effective": 2.18,
+            "book": "Coolbet",
+            "model_prob": 0.4592,
+            "implied_prob": 0.4565,
+            "edge": 0.0011,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "draw",
+            "odds": 4.1,
+            "odds_effective": 4.1,
+            "book": "1xBet",
+            "model_prob": 0.2268,
+            "implied_prob": 0.2328,
+            "edge": -0.0701,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "away",
+            "odds": 3.1,
+            "odds_effective": 3.1,
+            "book": "Coolbet",
+            "model_prob": 0.314,
+            "implied_prob": 0.3108,
+            "edge": -0.0266,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ],
+        "news_window": false,
+        "bankroll_basis": 100
+      },
+      "stats": {
+        "home": {
+          "rank": 8,
+          "played": 33,
+          "form": "WWLLL",
+          "gf_pg": 2.64,
+          "ga_pg": 2.76,
+          "home_gf_pg": 3.06,
+          "away_gf_pg": 2.24,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.58,
+          "elo": 1473,
+          "elo_change": 48,
+          "elo_rank": 11
+        },
+        "away": {
+          "rank": 9,
+          "played": 34,
+          "form": "WDWDD",
+          "gf_pg": 2.53,
+          "ga_pg": 2.82,
+          "home_gf_pg": 3.13,
+          "away_gf_pg": 2,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.47,
+          "elo": 1509,
+          "elo_change": -51,
+          "elo_rank": 7
+        },
+        "h2h": []
+      },
+      "news": []
+    },
+    {
+      "totals": {
+        "books": [
+          {
+            "bookmaker": "1xBet",
+            "key": "onexbet",
+            "line": 4.5,
+            "over": 1.64,
+            "under": 2.08,
+            "commission": 0,
+            "fetched_at": "2026-12-20T14:07:36Z",
+            "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/401241541-vaasan-sport-tappara"
+          },
+          {
+            "bookmaker": "Unibet (SE)",
+            "key": "unibet_se",
+            "line": 4.5,
+            "over": 1.67,
+            "under": 2.2,
+            "commission": 0,
+            "fetched_at": "2026-12-20T14:07:37Z",
+            "link": "https://www.unibet.se/betting/sports/event/1028022248"
+          },
+          {
+            "bookmaker": "Coolbet",
+            "key": "coolbet",
+            "line": 5,
+            "over": 2.01,
+            "under": 1.78,
+            "commission": 0,
+            "fetched_at": "2026-12-20T14:07:06Z",
+            "link": "https://www.coolbet.com/en/sports/match/6693735"
+          },
+          {
+            "bookmaker": "William Hill",
+            "key": "williamhill",
+            "line": 5.5,
+            "over": 2.38,
+            "under": 1.57,
+            "commission": 0,
+            "fetched_at": "2026-12-20T14:07:13Z",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132860/vaasan-sport-vs-tappara-tampere"
+          }
+        ],
+        "edges": [
+          {
+            "line": 4.5,
+            "side": "over",
+            "odds": 1.67,
+            "odds_effective": 1.67,
+            "book": "Unibet (SE)",
+            "link": "https://www.unibet.se/betting/sports/event/1028022248",
+            "model_prob": 0.4426,
+            "implied_prob": 0.5685,
+            "edge": -0.2609,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 4.5,
+            "side": "under",
+            "odds": 2.2,
+            "odds_effective": 2.2,
+            "book": "Unibet (SE)",
+            "link": "https://www.unibet.se/betting/sports/event/1028022248",
+            "model_prob": 0.5574,
+            "implied_prob": 0.4315,
+            "edge": 0.2264,
+            "flag": "strong",
+            "kelly_fraction": 0.02,
+            "stake_suggestion": 2
+          },
+          {
+            "line": 5,
+            "side": "over",
+            "odds": 2.01,
+            "odds_effective": 2.01,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6693735",
+            "model_prob": 0.2742,
+            "implied_prob": 0.4697,
+            "edge": -0.4488,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5,
+            "side": "under",
+            "odds": 1.78,
+            "odds_effective": 1.78,
+            "book": "Coolbet",
+            "link": "https://www.coolbet.com/en/sports/match/6693735",
+            "model_prob": 0.7258,
+            "implied_prob": 0.5303,
+            "edge": 0.2919,
+            "flag": "strong",
+            "kelly_fraction": 0.02,
+            "stake_suggestion": 2
+          },
+          {
+            "line": 5.5,
+            "side": "over",
+            "odds": 2.38,
+            "odds_effective": 2.38,
+            "book": "William Hill",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132860/vaasan-sport-vs-tappara-tampere",
+            "model_prob": 0.2742,
+            "implied_prob": 0.3975,
+            "edge": -0.3473,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "line": 5.5,
+            "side": "under",
+            "odds": 1.57,
+            "odds_effective": 1.57,
+            "book": "William Hill",
+            "link": "https://sports.williamhill.com/betting/en-gb/ice-hockey/OB_EV40132860/vaasan-sport-vs-tappara-tampere",
+            "model_prob": 0.7258,
+            "implied_prob": 0.6025,
+            "edge": 0.1395,
+            "flag": "strong",
+            "kelly_fraction": 0.02,
+            "stake_suggestion": 2
+          }
+        ]
+      },
+      "id": "icehockey_liiga:2026-12-21:SPO-TAP",
+      "league": "Liiga",
+      "kickoff": "2026-12-21T16:30:00.000Z",
+      "home": {
+        "name": "Sport",
+        "short": "SPO",
+        "color": "#8250DF"
+      },
+      "away": {
+        "name": "Tappara",
+        "short": "TAP",
+        "color": "#9E6A03"
+      },
+      "odds": [
+        {
+          "bookmaker": "1xBet",
+          "key": "onexbet",
+          "market": "1X2",
+          "home": 3.61,
+          "draw": 4.2,
+          "away": 1.79,
+          "commission": 0,
+          "fetched_at": "2026-12-20T14:07:36Z",
+          "link": "https://1xbet.com/en/line/football/7082-finland-elite-league/401241541-vaasan-sport-tappara"
+        },
+        {
+          "bookmaker": "Unibet (SE)",
+          "key": "unibet_se",
+          "market": "1X2",
+          "home": 3.8,
+          "draw": 4,
+          "away": 1.82,
+          "commission": 0,
+          "fetched_at": "2026-12-20T14:07:37Z",
+          "link": "https://www.unibet.se/betting/sports/event/1028022248"
+        },
+        {
+          "bookmaker": "Coolbet",
+          "key": "coolbet",
+          "market": "1X2",
+          "home": 3.75,
+          "draw": 4.05,
+          "away": 1.94,
+          "commission": 0,
+          "fetched_at": "2026-12-20T14:07:06Z",
+          "link": "https://www.coolbet.com/en/sports/match/6693735"
+        }
+      ],
+      "best": {
+        "home": 3.8,
+        "draw": 4.2,
+        "away": 1.94,
+        "home_effective": 3.8,
+        "draw_effective": 4.2,
+        "away_effective": 1.94,
+        "home_book": "Unibet (SE)",
+        "draw_book": "1xBet",
+        "away_book": "Coolbet"
+      },
+      "market": {
+        "margin": 0.0167,
+        "implied": {
+          "home": 0.2553,
+          "draw": 0.2329,
+          "away": 0.5118
+        },
+        "sharp": {
+          "home": 0.2553,
+          "draw": 0.2329,
+          "away": 0.5118
+        },
+        "sharp_source": "mediaani (3 toimistoa)"
+      },
+      "model": {
+        "method": "poisson+sharp-blend",
+        "lambda_home": 1.772,
+        "lambda_away": 2.601,
+        "probs": {
+          "home": 0.2503,
+          "draw": 0.2345,
+          "away": 0.5153
+        },
+        "poisson_probs": {
+          "home": 0.2401,
+          "draw": 0.2377,
+          "away": 0.5222
+        },
+        "blend_weight": 0.33333333333333337,
+        "over25": 0.8112,
+        "btts": 0.7711,
+        "top_scores": [
+          {
+            "score": "1-2",
+            "p": 0.0757
+          },
+          {
+            "score": "2-2",
+            "p": 0.0671
+          },
+          {
+            "score": "1-3",
+            "p": 0.0657
+          },
+          {
+            "score": "1-1",
+            "p": 0.0612
+          },
+          {
+            "score": "2-3",
+            "p": 0.0582
+          }
+        ],
+        "adjustments": [
+          {
+            "reason": "Voimat: tämä kausi (SPO, 32 ottelua) / tämä kausi (TAP, 32 ottelua)"
+          },
+          {
+            "reason": "Mallin luottamus 83 % → paino markkinaa vastaan 33 % (täysi 40 %). Kausidataa riittävästi."
+          }
+        ],
+        "home_strength": {
+          "attack": 0.72,
+          "defense": 1.06
+        },
+        "away_strength": {
+          "attack": 1.03,
+          "defense": 0.91
+        }
+      },
+      "analysis": {
+        "edges": [
+          {
+            "side": "home",
+            "odds": 3.8,
+            "odds_effective": 3.8,
+            "book": "Unibet (SE)",
+            "model_prob": 0.2503,
+            "implied_prob": 0.2553,
+            "edge": -0.0489,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "draw",
+            "odds": 4.2,
+            "odds_effective": 4.2,
+            "book": "1xBet",
+            "model_prob": 0.2345,
+            "implied_prob": 0.2329,
+            "edge": -0.0151,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          },
+          {
+            "side": "away",
+            "odds": 1.94,
+            "odds_effective": 1.94,
+            "book": "Coolbet",
+            "model_prob": 0.5153,
+            "implied_prob": 0.5118,
+            "edge": -0.0003,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
+          }
+        ],
+        "news_window": false,
+        "bankroll_basis": 100
+      },
+      "stats": {
+        "home": {
+          "rank": 15,
+          "played": 32,
+          "form": "DLLWD",
+          "gf_pg": 1.81,
+          "ga_pg": 2.59,
+          "home_gf_pg": 1.79,
+          "away_gf_pg": 1.85,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.22,
+          "elo": 1379,
+          "elo_change": -16,
+          "elo_rank": 17
+        },
+        "away": {
+          "rank": 10,
+          "played": 32,
+          "form": "WWWDW",
+          "gf_pg": 2.47,
+          "ga_pg": 2.28,
+          "home_gf_pg": 2,
+          "away_gf_pg": 2.94,
+          "xg_pg": null,
+          "rest_days": null,
+          "ppg": 1.53,
+          "elo": 1569,
+          "elo_change": -51,
+          "elo_rank": 5
+        },
+        "h2h": []
+      },
+      "news": [
+        {
+          "title": "Tapparan hallituksessa yllättävä muutos – MTV: Syynä arvot",
+          "url": "https://www.iltalehti.fi/smliiga/a/098932d2-fc4a-41cc-a1b9-c0a9416ab715?utm_source=rss",
+          "source": "Iltalehti jääkiekko",
+          "published_at": "2026-12-19T19:50:39.000Z",
+          "event_type": "manager_change",
+          "team": "Tappara",
+          "player": null,
+          "confidence": 0.4,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
         }
       ]
     },
@@ -2208,9 +1181,9 @@
             "key": "betsson",
             "line": 2.5,
             "over": 1.51,
-            "under": 2.6,
+            "under": 2.59,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:10:09Z",
+            "fetched_at": "2026-12-20T14:07:09Z",
             "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-YaodLqbWyEKfMakR8j846g&eti=0&fs=true"
           },
           {
@@ -2220,7 +1193,7 @@
             "over": 1.5,
             "under": 2.58,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:10:01Z",
+            "fetched_at": "2026-12-20T14:07:38Z",
             "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/chelsea-aston-villa"
           },
           {
@@ -2230,17 +1203,17 @@
             "over": 1.86,
             "under": 2.02,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:25Z",
+            "fetched_at": "2026-12-20T14:07:31Z",
             "link": "https://www.coolbet.com/en/sports/match/6641157"
           },
           {
             "bookmaker": "Pinnacle",
             "key": "pinnacle",
             "line": 3,
-            "over": 1.86,
-            "under": 2.04,
+            "over": 1.85,
+            "under": 2.05,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:59Z",
+            "fetched_at": "2026-12-20T14:07:38Z",
             "link": "https://www.pinnacle.com/en/soccer/england-premier-league/aston-villa-vs-chelsea/1641782015/"
           },
           {
@@ -2250,7 +1223,7 @@
             "over": 2.45,
             "under": 1.65,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:51Z",
+            "fetched_at": "2026-12-20T14:07:45Z",
             "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932474-chelsea-aston-villa"
           },
           {
@@ -2260,18 +1233,8 @@
             "over": 2.38,
             "under": 1.6,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:53Z",
+            "fetched_at": "2026-12-20T14:07:22Z",
             "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/chelsea-vs-aston-villa"
-          },
-          {
-            "bookmaker": "Matchbook",
-            "key": "matchbook",
-            "line": 3.5,
-            "over": 2.42,
-            "under": 1.7,
-            "commission": 0.015,
-            "fetched_at": "2026-12-19T18:09:59Z",
-            "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053900546200002/"
           },
           {
             "bookmaker": "Unibet (SE)",
@@ -2280,7 +1243,7 @@
             "over": 2.38,
             "under": 1.6,
             "commission": 0,
-            "fetched_at": "2026-12-19T18:09:32Z",
+            "fetched_at": "2026-12-20T14:07:30Z",
             "link": "https://www.unibet.se/betting/sports/event/1029562260"
           }
         ],
@@ -2292,9 +1255,9 @@
             "odds_effective": 1.51,
             "book": "Betsson",
             "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-YaodLqbWyEKfMakR8j846g&eti=0&fs=true",
-            "model_prob": 0.7592,
-            "implied_prob": 0.6326,
-            "edge": 0.1464,
+            "model_prob": 0.759,
+            "implied_prob": 0.6317,
+            "edge": 0.146,
             "flag": "strong",
             "kelly_fraction": 0.02,
             "stake_suggestion": 2
@@ -2302,13 +1265,13 @@
           {
             "line": 2.5,
             "side": "under",
-            "odds": 2.6,
-            "odds_effective": 2.6,
+            "odds": 2.59,
+            "odds_effective": 2.59,
             "book": "Betsson",
             "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-YaodLqbWyEKfMakR8j846g&eti=0&fs=true",
-            "model_prob": 0.2408,
-            "implied_prob": 0.3674,
-            "edge": -0.3739,
+            "model_prob": 0.241,
+            "implied_prob": 0.3683,
+            "edge": -0.3757,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
@@ -2320,23 +1283,23 @@
             "odds_effective": 1.86,
             "book": "Coolbet",
             "link": "https://www.coolbet.com/en/sports/match/6641157",
-            "model_prob": 0.5629,
-            "implied_prob": 0.5231,
-            "edge": 0.0469,
+            "model_prob": 0.5626,
+            "implied_prob": 0.5243,
+            "edge": 0.0463,
             "flag": "candidate",
-            "kelly_fraction": 0.0136,
-            "stake_suggestion": 1.36
+            "kelly_fraction": 0.0135,
+            "stake_suggestion": 1.35
           },
           {
             "line": 3,
             "side": "under",
-            "odds": 2.04,
-            "odds_effective": 2.04,
+            "odds": 2.05,
+            "odds_effective": 2.05,
             "book": "Pinnacle",
             "link": "https://www.pinnacle.com/en/soccer/england-premier-league/aston-villa-vs-chelsea/1641782015/",
-            "model_prob": 0.4371,
-            "implied_prob": 0.4769,
-            "edge": -0.1083,
+            "model_prob": 0.4374,
+            "implied_prob": 0.4757,
+            "edge": -0.1032,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
@@ -2348,9 +1311,9 @@
             "odds_effective": 2.45,
             "book": "1xBet",
             "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932474-chelsea-aston-villa",
-            "model_prob": 0.5629,
-            "implied_prob": 0.4096,
-            "edge": 0.379,
+            "model_prob": 0.5626,
+            "implied_prob": 0.4024,
+            "edge": 0.3783,
             "flag": "strong",
             "kelly_fraction": 0.02,
             "stake_suggestion": 2
@@ -2358,13 +1321,13 @@
           {
             "line": 3.5,
             "side": "under",
-            "odds": 1.7,
-            "odds_effective": 1.6895,
-            "book": "Matchbook",
-            "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053900546200002/",
-            "model_prob": 0.4371,
-            "implied_prob": 0.5904,
-            "edge": -0.2615,
+            "odds": 1.65,
+            "odds_effective": 1.65,
+            "book": "1xBet",
+            "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932474-chelsea-aston-villa",
+            "model_prob": 0.4374,
+            "implied_prob": 0.5976,
+            "edge": -0.2782,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
@@ -2390,43 +1353,43 @@
           "key": "pinnacle",
           "market": "1X2",
           "home": 2.1,
-          "draw": 3.87,
+          "draw": 3.88,
           "away": 3.37,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:59Z",
+          "fetched_at": "2026-12-20T14:07:38Z",
           "link": "https://www.pinnacle.com/en/soccer/england-premier-league/aston-villa-vs-chelsea/1641782015/"
         },
         {
           "bookmaker": "1xBet",
           "key": "onexbet",
           "market": "1X2",
-          "home": 2.04,
-          "draw": 4.03,
-          "away": 3.6,
+          "home": 2.05,
+          "draw": 3.96,
+          "away": 3.62,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:51Z",
+          "fetched_at": "2026-12-20T14:07:45Z",
           "link": "https://1xbet.com/en/line/football/88637-england-premier-league/398932474-chelsea-aston-villa"
         },
         {
           "bookmaker": "Marathon Bet",
           "key": "marathonbet",
           "market": "1X2",
-          "home": 2,
-          "draw": 3.94,
-          "away": 3.52,
+          "home": 2.02,
+          "draw": 3.9,
+          "away": 3.56,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:53Z",
+          "fetched_at": "2026-12-20T14:07:22Z",
           "link": "https://www.marathonbet.com/en/betting/event/football/england-premier-league/chelsea-vs-aston-villa"
         },
         {
           "bookmaker": "Betfair",
           "key": "betfair_ex_eu",
           "market": "1X2",
-          "home": 2.14,
+          "home": 2.12,
           "draw": 3.95,
           "away": 3.55,
           "commission": 0.05,
-          "fetched_at": "2026-12-19T18:09:58Z",
+          "fetched_at": "2026-12-20T14:07:45Z",
           "link": "https://www.betfair.com/exchange/plus/football/market/1.266574549"
         },
         {
@@ -2437,7 +1400,7 @@
           "draw": 3.95,
           "away": 3.65,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:32Z",
+          "fetched_at": "2026-12-20T14:07:30Z",
           "link": "https://www.unibet.se/betting/sports/event/1029562260"
         },
         {
@@ -2448,29 +1411,29 @@
           "draw": 3.75,
           "away": 3.4,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:49Z",
+          "fetched_at": "2026-12-20T14:07:29Z",
           "link": "https://sports.williamhill.com/betting/en-gb/football/OB_EV42178354/chelsea-vs-aston-villa"
         },
         {
           "bookmaker": "Nordic Bet",
           "key": "nordicbet",
           "market": "1X2",
-          "home": 2.02,
-          "draw": 3.8,
-          "away": 3.4,
+          "home": 2.08,
+          "draw": 3.7,
+          "away": 3.35,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:10:01Z",
+          "fetched_at": "2026-12-20T14:07:38Z",
           "link": "https://www.nordicbet.com/en/sportsbook/football/england/england-premier-league/chelsea-aston-villa"
         },
         {
           "bookmaker": "Betsson",
           "key": "betsson",
           "market": "1X2",
-          "home": 2.02,
-          "draw": 3.8,
-          "away": 3.39,
+          "home": 2.07,
+          "draw": 3.71,
+          "away": 3.34,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:10:09Z",
+          "fetched_at": "2026-12-20T14:07:09Z",
           "link": "https://www.betsson.com/en/sportsbook/football/england/england-premier-league?tab=liveAndUpcoming&eventId=f-YaodLqbWyEKfMakR8j846g&eti=0&fs=true"
         },
         {
@@ -2481,71 +1444,71 @@
           "draw": 3.92,
           "away": 3.52,
           "commission": 0,
-          "fetched_at": "2026-12-19T18:09:25Z",
+          "fetched_at": "2026-12-20T14:07:31Z",
           "link": "https://www.coolbet.com/en/sports/match/6641157"
         },
         {
           "bookmaker": "Matchbook",
           "key": "matchbook",
           "market": "1X2",
-          "home": 2.14,
-          "draw": 3.95,
+          "home": 2.12,
+          "draw": 4,
           "away": 3.55,
           "commission": 0.015,
-          "fetched_at": "2026-12-19T18:09:59Z",
+          "fetched_at": "2026-12-20T14:07:39Z",
           "link": "https://www.matchbook.com/events/soccer/england/english-premier-league/35053900546200002/"
         }
       ],
       "best": {
-        "home": 2.14,
-        "draw": 4.03,
+        "home": 2.12,
+        "draw": 3.96,
         "away": 3.65,
-        "home_effective": 2.1229,
-        "draw_effective": 4.03,
+        "home_effective": 2.1032,
+        "draw_effective": 3.96,
         "away_effective": 3.65,
         "home_book": "Matchbook",
         "draw_book": "1xBet",
         "away_book": "Unibet (SE)"
       },
       "market": {
-        "margin": -0.0068,
+        "margin": 0.002,
         "implied": {
           "home": 0.4715,
-          "draw": 0.2497,
-          "away": 0.2787
+          "draw": 0.2495,
+          "away": 0.279
         },
         "sharp": {
-          "home": 0.4617,
-          "draw": 0.2505,
-          "away": 0.2877
+          "home": 0.462,
+          "draw": 0.2501,
+          "away": 0.2879
         },
         "sharp_source": "Pinnacle"
       },
       "model": {
         "method": "poisson+sharp-blend",
-        "lambda_home": 2.168,
-        "lambda_away": 1.814,
+        "lambda_home": 2.17,
+        "lambda_away": 1.811,
         "probs": {
-          "home": 0.4618,
-          "draw": 0.2392,
-          "away": 0.2991
+          "home": 0.4623,
+          "draw": 0.2388,
+          "away": 0.2989
         },
         "poisson_probs": {
-          "home": 0.4619,
+          "home": 0.4628,
           "draw": 0.2121,
-          "away": 0.326
+          "away": 0.3251
         },
         "blend_weight": 0.29677419354838713,
-        "over25": 0.7592,
-        "btts": 0.7449,
+        "over25": 0.759,
+        "btts": 0.7446,
         "top_scores": [
           {
             "score": "2-1",
-            "p": 0.0795
+            "p": 0.0796
           },
           {
             "score": "1-1",
-            "p": 0.077
+            "p": 0.0771
           },
           {
             "score": "2-2",
@@ -2553,11 +1516,11 @@
           },
           {
             "score": "1-2",
-            "p": 0.0666
+            "p": 0.0665
           },
           {
             "score": "3-1",
-            "p": 0.0575
+            "p": 0.0576
           }
         ],
         "adjustments": [
@@ -2581,24 +1544,24 @@
         "edges": [
           {
             "side": "home",
-            "odds": 2.14,
-            "odds_effective": 2.1229,
+            "odds": 2.12,
+            "odds_effective": 2.1032,
             "book": "Matchbook",
-            "model_prob": 0.4618,
+            "model_prob": 0.4623,
             "implied_prob": 0.4715,
-            "edge": -0.0196,
+            "edge": -0.0277,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
           },
           {
             "side": "draw",
-            "odds": 4.03,
-            "odds_effective": 4.03,
+            "odds": 3.96,
+            "odds_effective": 3.96,
             "book": "1xBet",
-            "model_prob": 0.2392,
-            "implied_prob": 0.2497,
-            "edge": -0.036,
+            "model_prob": 0.2388,
+            "implied_prob": 0.2495,
+            "edge": -0.0544,
             "flag": "none",
             "kelly_fraction": 0,
             "stake_suggestion": 0
@@ -2608,12 +1571,12 @@
             "odds": 3.65,
             "odds_effective": 3.65,
             "book": "Unibet (SE)",
-            "model_prob": 0.2991,
-            "implied_prob": 0.2787,
-            "edge": 0.0917,
-            "flag": "strong",
-            "kelly_fraction": 0.0087,
-            "stake_suggestion": 0.87
+            "model_prob": 0.2989,
+            "implied_prob": 0.279,
+            "edge": 0.091,
+            "flag": "none",
+            "kelly_fraction": 0,
+            "stake_suggestion": 0
           }
         ],
         "news_window": false,
@@ -2654,6 +1617,28 @@
       },
       "news": [
         {
+          "title": "Earps saves penalty on WSL return in narrow London City win over Villa",
+          "url": "https://www.bbc.co.uk/sport/football/videos/cqn4e4803eewo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC Sport",
+          "published_at": "2026-12-19T18:37:52.000Z",
+          "event_type": "lineup_change",
+          "team": "Aston Villa",
+          "player": null,
+          "confidence": 0.4,
+          "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
+        },
+        {
+          "title": "WSL leaders Chelsea beat gutsy Brighton to extend unbeaten run",
+          "url": "https://www.bbc.co.uk/sport/football/videos/c6wy0kk7epjvo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC Sport",
+          "published_at": "2026-12-19T18:37:44.000Z",
+          "event_type": null,
+          "team": "Chelsea",
+          "player": null,
+          "confidence": null,
+          "impact": null
+        },
+        {
           "title": "Mary Earps saves another penalty as London City Lionesses beat Aston Villa",
           "url": "https://www.theguardian.com/football/2026/dec/19/mary-earps-saves-another-penalty-as-london-city-lionesses-beat-aston-villa",
           "source": "The Guardian",
@@ -2663,17 +1648,6 @@
           "player": null,
           "confidence": 0.4,
           "impact": "Tunnistettu avainsanoista — ei LLM-erittelyä, ei vaikuta malliin"
-        },
-        {
-          "title": "Chelsea ease past OH Leuven to reach Champions League quarter-finals",
-          "url": "https://www.bbc.co.uk/sport/football/videos/crn800443g1yo?at_medium=RSS&at_campaign=rss",
-          "source": "BBC Sport",
-          "published_at": "2026-12-17T09:49:31.000Z",
-          "event_type": null,
-          "team": "Chelsea",
-          "player": null,
-          "confidence": null,
-          "impact": null
         }
       ]
     }
