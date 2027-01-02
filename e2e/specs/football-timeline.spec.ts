@@ -104,7 +104,7 @@ async function useCalendar(page: Page, body: unknown = calendar()) {
 
 const nav = (page: Page) => page.locator('.day-nav');
 const buttons = (page: Page) => page.locator('.day-nav .day-btn');
-const selectedDay = (page: Page) => page.evaluate(() => localStorage.getItem('bt_timeline_day'));
+const selectedDay = (page: Page) => page.evaluate(() => (window as any).BTL2.getSelectedDay());
 
 test.describe('Päivänavigointi', () => {
   test.beforeEach(async ({ page }) => {
@@ -112,9 +112,6 @@ test.describe('Päivänavigointi', () => {
     await resetState(page);
     await useFixtureSnapshot(page);
     await useCalendar(page);
-    // HUOM: bt_timeline_day EI nollata addInitScriptilla. Se ajetaan myos
-    // reloadissa, jolloin sailyvyystesti ei voisi menna lapi. Playwright
-    // antaa joka testille tuoreen kontekstin, joten localStorage on tyhja.
   });
 
   test('KOLME elementtia, ei enempaa', async ({ page }) => {
@@ -163,13 +160,13 @@ test.describe('Päivänavigointi', () => {
     await expect(buttons(page).nth(1)).toContainText('2 ottelua');
   });
 
-  // Nuolet eivat vie tyhjaan paivaan, mutta sailytetty valinta voi osua
-  // sellaiseen. Silloin nakyman on sanottava suoraan ettei pelata -- tyhja
+  // Nuolet eivat vie tyhjaan paivaan, mutta lajin vaihdossa sailytetty valinta
+  // voi osua sellaiseen. Silloin nakyman on sanottava suoraan ettei pelata -- tyhja
   // lista ilman selitysta nayttaa virheelta.
   test('tyhja paiva sanotaan suoraan eika jateta arvattavaksi', async ({ page }) => {
-    await page.addInitScript((day: string) => localStorage.setItem('bt_timeline_day', day), ymd(1));
     await page.goto('/demo.html');
     await expect(nav(page)).toBeVisible({ timeout: 10000 });
+    await page.evaluate((day: string) => (window as any).BTL2.select(day), ymd(1));
 
     await expect(buttons(page).nth(1)).toContainText('Huomenna');
     await expect(buttons(page).nth(1)).toContainText('0 ottelua');
@@ -240,17 +237,45 @@ test.describe('Päivänavigointi', () => {
     await expect(buttons(page).nth(1)).toContainText(dayMonth(2), { timeout: 10000 });
   });
 
-  test('valinta sailyy sivun paivityksen yli', async ({ page }) => {
+  test('sivu avautuu AINA tahan paivaan, ei viimeksi katsottuun', async ({ page }) => {
+    await page.addInitScript((day: string) => localStorage.setItem('bt_timeline_day', day), ymd(-1)); // vanhan version jaljilta
     await page.goto('/demo.html');
-    await expect(nav(page)).toBeVisible({ timeout: 10000 });
+    await expect(buttons(page).nth(1)).toContainText('Tänään', { timeout: 10000 });
 
     await buttons(page).nth(0).click();
-    const selected = await selectedDay(page);
-    expect(selected).toBeTruthy();
+    await expect(buttons(page).nth(1)).not.toContainText('Tänään');
 
     await page.reload();
+    await expect(buttons(page).nth(1)).toContainText('Tänään', { timeout: 10000 });
+  });
+
+  test('lajin vaihto pitaa katsotun paivan, seuraava avaus ei', async ({ page }) => {
+    await page.goto('/demo.html');
     await expect(nav(page)).toBeVisible({ timeout: 10000 });
-    expect(await selectedDay(page)).toBe(selected);
+    await page.evaluate((day: string) => (window as any).BTL2.select(day), ymd(2));
+    const loaded = page.waitForEvent('load');
+    await page.click('#round-games .seg button:has-text("Molemmat")');
+    await loaded;
+    await expect(nav(page)).toBeVisible({ timeout: 10000 });
+    expect(await selectedDay(page)).toBe(ymd(2));
+    await expect(buttons(page).nth(1)).not.toContainText('Tänään');
+
+    await page.reload();
+    await expect(buttons(page).nth(1)).toContainText('Tänään', { timeout: 10000 });
+  });
+
+  test('yon yli auki jaanyt sivu siirtyy uuteen paivaan kun siihen palataan', async ({ page }) => {
+    await page.clock.install({ time: new Date() });
+    await page.goto('/demo.html');
+    await expect(nav(page)).toBeVisible({ timeout: 10000 });
+    await page.evaluate((day: string) => (window as any).BTL2.select(day), ymd(2));
+
+    const loaded = page.waitForEvent('load');
+    await page.clock.setSystemTime(new Date(Date.now() + 24 * 3600_000));
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await loaded;
+    await expect(nav(page)).toBeVisible({ timeout: 10000 });
+    expect(await selectedDay(page)).toBeNull();
   });
 
   test('KERTOIMETON OTTELU NAKYY otteluohjelmana, ei piiloteta', async ({ page }) => {

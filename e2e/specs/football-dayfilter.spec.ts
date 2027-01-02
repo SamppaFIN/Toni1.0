@@ -3,7 +3,7 @@
 // Jaottelulogiikka on yksikkotestattu injektoidulla kellolla
 // (football-dayfilter.test.ts), joten taalla ei tarkisteta otteluiden
 // lukumaaria -- ne riippuisivat ajopaivasta ja testi lakastuisi hiljaa.
-// Taalla todennetaan etta navigointi on kytketty renderointiin ja tila sailyy.
+// Taalla todennetaan etta navigointi on kytketty renderointiin.
 
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -38,17 +38,14 @@ test.describe('Paivanavigointi', () => {
     expect(Number(weight)).toBeGreaterThanOrEqual(700);
   });
 
-  test('paivan vaihto sailyy sivun paivityksen yli', async ({ page }) => {
+  test('paivan vaihto ei jaa muistiin: sivu avautuu tahan paivaan', async ({ page }) => {
     const nav = page.locator('#round-games .day-nav .day-btn');
+    const opened = await nav.nth(1).innerText();
     await nav.nth(2).click(); // seuraava ottelupaiva
-    await expect(page.locator('#round-games')).not.toBeEmpty();
-
-    const chosen = await page.evaluate(() => localStorage.getItem('bt_timeline_day'));
-    expect(chosen, 'valinnan pitaa tallentua').toBeTruthy();
+    await expect(nav.nth(1)).not.toHaveText(opened);
 
     await page.reload();
-    await expect(page.locator('#round-games')).not.toBeEmpty({ timeout: 10000 });
-    expect(await page.evaluate(() => localStorage.getItem('bt_timeline_day')), 'valinnan pitaa sailya').toBe(chosen);
+    await expect(nav.nth(1)).toHaveText(opened, { timeout: 10000, useInnerText: true });
   });
 
   test('eiliseen voi siirtya ja nakyma pysyy ehjana', async ({ page }) => {

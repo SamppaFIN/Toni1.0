@@ -1824,6 +1824,7 @@ function applySportVisibility(){
 function setSport(sport){
   if(sport===SPORT)return;
   localStorage.setItem('bt_sport',sport);
+  window.BTL2?.keepDay();
   location.reload();
 }
 // Teeman vaihto on pelkkää CSS-muuttujien uudelleenmäärittelyä — ei tarvitse

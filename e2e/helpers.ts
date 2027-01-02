@@ -279,7 +279,7 @@ export async function useIsolatedArchives(page: Page): Promise<void> {
   await page.route('**/data/fixtures.json', (route) => route.fulfill({ status: 404 }));
   await page.route('**/data/odds-history.json', (route) => route.fulfill({ status: 404 }));
   await page.addInitScript(() => {
-    for (const key of ['bt_timeline_day', 'bt_odds_archive', 'bt_football_day_filter']) {
+    for (const key of ['bt_odds_archive', 'bt_football_day_filter']) {
       localStorage.removeItem(key);
     }
   });
