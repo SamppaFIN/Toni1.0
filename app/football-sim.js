@@ -260,11 +260,11 @@ export function minuteLabel(minute, sim) {
 
 // ─── Renderöinti ──────────────────────────────────────────────────────────
 
-const EVENT_ICONS = { goal: '⚽', yellow: '🟨', red: '🟥' };
+const EVENT_ICONS = { goal: '', yellow: '', red: '' };
 
 function eventList(sim, state) {
   if (!state.events.length) return '';
-  return `<div style="font-size:.62rem;color:var(--c-text-muted);margin-top:5px;line-height:1.7">${state.events
+  return `<div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:5px;line-height:1.7">${state.events
     .map((e) => `${EVENT_ICONS[e.type]} ${e.minute}' ${esc(e.side === 'home' ? sim.home.short : sim.away.short)}`)
     .join(' · ')}</div>`;
 }
@@ -272,24 +272,24 @@ function eventList(sim, state) {
 /** Yksi ottelukortti simulaation aikana tai sen jälkeen */
 export function renderSimCard(sim, state, minute, live) {
   const period = !live ? 'Päättyi' : minute <= 45 ? '1. puoliaika' : minute >= 90 ? 'Lisäaika' : '2. puoliaika';
-  const clock = live ? `<span style="color:var(--c-accent);font-weight:600">⏱️ ${minuteLabel(minute, sim)} · ${period}</span>` : `<span style="color:var(--c-text-muted)">${period}</span>`;
+  const clock = live ? `<span style="color:var(--c-accent);font-weight:600">${minuteLabel(minute, sim)} · ${period}</span>` : `<span style="color:var(--c-text-muted)">${period}</span>`;
 
   const cards = [];
-  if (state.yellows.home + state.yellows.away > 0) cards.push(`🟨 ${state.yellows.home}–${state.yellows.away}`);
-  if (state.reds.home + state.reds.away > 0) cards.push(`🟥 ${state.reds.home}–${state.reds.away}`);
+  if (state.yellows.home + state.yellows.away > 0) cards.push(`${state.yellows.home}–${state.yellows.away}`);
+  if (state.reds.home + state.reds.away > 0) cards.push(`${state.reds.home}–${state.reds.away}`);
 
   return `<div class="card">
-    <div class="row" style="font-size:.6rem;color:var(--c-text-muted)">
+    <div class="row" style="font-size:var(--t-xs);color:var(--c-text-muted)">
       <span>${esc(sim.league)}</span>
-      <span>${clock} <span class="badge badge-yellow" style="font-size:.5rem">SIMULOITU</span></span>
+      <span>${clock} <span class="badge badge-yellow" style="font-size:var(--t-xs)">SIMULOITU</span></span>
     </div>
     <div class="row" style="margin-top:4px">
-      <span style="font-size:.8rem;font-weight:600">${esc(sim.home.name)}</span>
-      <span style="font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums">${state.home} – ${state.away}</span>
-      <span style="font-size:.8rem;font-weight:600">${esc(sim.away.name)}</span>
+      <span style="font-size:var(--t-md);font-weight:600">${esc(sim.home.name)}</span>
+      <span style="font-size:var(--t-xl);font-weight:800;font-variant-numeric:tabular-nums">${state.home} – ${state.away}</span>
+      <span style="font-size:var(--t-md);font-weight:600">${esc(sim.away.name)}</span>
     </div>
     ${eventList(sim, state)}
-    <div style="font-size:.6rem;color:var(--c-text-muted);margin-top:4px">
+    <div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:4px">
       kulmat ${sim.corners.home}–${sim.corners.away} · xG ${num(sim.xg.home, 1)}–${num(sim.xg.away, 1)}${cards.length ? ` · ${cards.join(' ')}` : ''}
     </div>
     <div id="fsim-bets-${esc(sim.matchId)}"></div>
@@ -303,25 +303,25 @@ export function renderReport(sims, settled) {
   const profit = settled.reduce((sum, b) => sum + (b.won ? b.stake * b.odds - b.stake : -b.stake), 0);
 
   const betRows = settled.length
-    ? `<div style="margin-top:8px;padding-top:6px;border-top:1px solid oklch(1 1 0/0.1)">
-        <div style="font-size:.72rem;font-weight:700;margin-bottom:4px">🎫 Vetojen tulokset</div>
+    ? `<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--c-line)">
+        <div style="font-size:var(--t-sm);font-weight:700;margin-bottom:4px">Vetojen tulokset</div>
         ${settled
           .map(
-            (b) => `<div style="padding:4px 0;border-bottom:1px dashed oklch(1 1 0/0.08)">
-              <div class="row" style="font-size:.68rem">
+            (b) => `<div style="padding:4px 0;border-bottom:1px solid var(--c-line)">
+              <div class="row" style="font-size:var(--t-sm)">
                 <span><b>Odotus:</b> ${esc(b.sideLabel)} (${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)})</span>
-                <span style="font-weight:700;color:${b.won ? 'var(--c-success)' : 'var(--c-danger)'}">${b.won ? `✅ +${(b.stake * b.odds - b.stake).toFixed(2)} €` : '❌ 0 €'}</span>
+                <span style="font-weight:700;color:${b.won ? 'var(--c-success)' : 'var(--c-danger)'}">${b.won ? `+${(b.stake * b.odds - b.stake).toFixed(2)} €` : '0 €'}</span>
               </div>
-              <div style="font-size:.6rem;color:var(--c-text-muted)"><b>Toteuma:</b> ${esc(b.resultLabel)}</div>
+              <div style="font-size:var(--t-xs);color:var(--c-text-muted)"><b>Toteuma:</b> ${esc(b.resultLabel)}</div>
             </div>`
           )
           .join('')}
-        <div class="row" style="margin-top:6px;font-weight:700;font-size:.72rem">
+        <div class="row" style="margin-top:6px;font-weight:700;font-size:var(--t-sm)">
           <span>${won}/${total} osumaa (${total ? ((won / total) * 100).toFixed(0) : 0} %)</span>
           <span style="color:${profit >= 0 ? 'var(--c-success)' : 'var(--c-danger)'}">${profit >= 0 ? '+' : ''}${profit.toFixed(2)} €</span>
         </div>
       </div>`
-    : `<div style="font-size:.65rem;color:var(--c-text-muted);margin-top:6px">Et asettanut vetoja tälle kierrokselle.</div>`;
+    : `<div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:6px">Et asettanut vetoja tälle kierrokselle.</div>`;
 
   // Mallin osumatarkkuus tässä kierroksessa — huom: simuloitua, ei oikeaa
   const modelHits = sims.filter((s) => s.outcome === s.predicted).length;
@@ -331,7 +331,7 @@ export function renderReport(sims, settled) {
       const predicted = s.predicted;
       const hit = predicted === s.outcome;
       const label = (side) => (side === 'home' ? s.home.short : side === 'away' ? s.away.short : 'tasapeli');
-      return `<div class="row" style="font-size:.66rem;padding:3px 0;border-bottom:1px dashed oklch(1 1 0/0.07)">
+      return `<div class="row" style="font-size:var(--t-sm);padding:3px 0;border-bottom:1px solid var(--c-line)">
         <span>${esc(s.home.short)} ${s.finalScore.home}–${s.finalScore.away} ${esc(s.away.short)}</span>
         <span style="color:var(--c-text-muted)">malli: ${esc(label(predicted))} ${hit ? '✓' : '✗'} · O2.5 ${s.over25 ? 'yli' : 'alle'} · BTTS ${s.btts ? 'kyllä' : 'ei'}</span>
       </div>`;
@@ -339,12 +339,12 @@ export function renderReport(sims, settled) {
     .join('');
 
   return `<div class="card" style="border:2px solid var(--c-accent)">
-    <div class="row"><strong style="font-size:.85rem">📋 Kierrosraportti</strong><span class="badge badge-yellow" style="font-size:.5rem">SIMULOITU</span></div>
-    <div style="font-size:.62rem;color:var(--c-text-muted);margin-top:3px">
+    <div class="row"><strong style="font-size:var(--t-md)">Kierrosraportti</strong><span class="badge badge-yellow" style="font-size:var(--t-xs)">SIMULOITU</span></div>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:3px">
       Nämä ovat arvottuja tuloksia, eivät oikeita. Ne eivät kirjaudu mallin tarkkuustilastoon.
     </div>
     <div style="margin-top:8px">${results}</div>
-    <div style="font-size:.66rem;margin-top:6px">Malli osui ${modelHits}/${sims.length} ottelussa <span style="color:var(--c-text-muted)">(simuloitua — yhden kierroksen otos ei kerro mallin laadusta mitään)</span></div>
+    <div style="font-size:var(--t-sm);margin-top:6px">Malli osui ${modelHits}/${sims.length} ottelussa <span style="color:var(--c-text-muted)">(simuloitua — yhden kierroksen otos ei kerro mallin laadusta mitään)</span></div>
     ${betRows}
   </div>`;
 }

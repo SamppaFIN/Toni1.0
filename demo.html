@@ -2,373 +2,89 @@
 <html lang="fi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>BetTracker — Demo</title>
-<!-- Cinzel: kaiverrettu, kasinokylttien näköinen serif. Ladataan aina (pieni
-     woff2), mutta näkyy vain kasino-teemassa — oletusteema ei viittaa siihen. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
-<style>
-/* === BetTracker Design System — OKLCH + Fluid + Glass === */
-:root{
-  --c-bg: oklch(0.12 0.02 260);
-  --c-surface: oklch(0.17 0.02 260);
-  --c-surface-hover: oklch(0.22 0.03 260);
-  --c-text: oklch(0.92 0.01 260);
-  --c-text-muted: oklch(0.55 0.02 260);
-  --c-accent: oklch(0.62 0.18 240);
-  --c-success: oklch(0.62 0.20 145);
-  --c-danger: oklch(0.52 0.22 25);
-  --c-warning: oklch(0.72 0.16 85);
-  --c-orange: oklch(0.58 0.18 50);
-  --radius-sm: 8px; --radius-md: clamp(10px, 2vw, 16px); --radius-pill: 20px;
-  --shadow-card: 0 1px 3px rgba(0,0,0,.4);
-  --shadow-elevated: 0 4px 16px rgba(0,0,0,.5);
-  --touch-target: 44px;
-  --body-bg-image: none;
-  --font-display: inherit;
-}
-/* === Vaihtoehtoinen teema: "Kasino" ===
-   Sama token-rajapinta kuin oletusteemalla (system) — vain arvot vaihtuvat.
-   Yksikään komponentti ei tiedä kummasta teemasta on kyse; ne lukevat aina
-   samoja --c-*-muuttujia. Aihe: pelipöydän vihreä huopa, messinkiset reunat
-   ja pelimerkin kulta — kaiverrettu Cinzel-otsikkofontti antaa kylttimäisen
-   tunnun ilman että yksikään numero (kertoimet, Elo, kassa) siirtyy siihen,
-   koska luettavuus dataile menee tyylin edelle.
-   Valinta tallentuu bt_ui_theme-avaimeen, oletus 'system' koskematta. */
-:root[data-ui-theme="casino"]{
-  --c-bg: oklch(0.15 0.045 155);
-  --c-surface: oklch(0.205 0.05 155);
-  --c-surface-hover: oklch(0.27 0.055 155);
-  --c-text: oklch(0.95 0.02 85);
-  --c-text-muted: oklch(0.66 0.03 100);
-  --c-accent: oklch(0.76 0.14 85);
-  --c-success: oklch(0.68 0.16 150);
-  --c-danger: oklch(0.58 0.20 25);
-  --c-warning: oklch(0.74 0.15 70);
-  --c-orange: oklch(0.63 0.18 45);
-  --shadow-card: 0 1px 3px rgba(0,0,0,.5);
-  --shadow-elevated: 0 4px 20px rgba(0,0,0,.55), 0 0 0 1px oklch(0.76 0.14 85 / 0.10);
-  --font-display: 'Cinzel', Georgia, serif;
-  --body-bg-image:
-    radial-gradient(1100px 700px at 12% -8%, oklch(0.30 0.06 155 / 0.6), transparent 58%),
-    radial-gradient(800px 650px at 108% 15%, oklch(0.76 0.14 85 / 0.07), transparent 55%),
-    radial-gradient(1400px 900px at 50% 110%, oklch(0.05 0.02 155 / 0.55), transparent 60%),
-    repeating-linear-gradient(135deg, oklch(1 0 0 / 0.022) 0 2px, transparent 2px 30px),
-    repeating-linear-gradient(45deg, oklch(1 0 0 / 0.022) 0 2px, transparent 2px 30px);
-}
-:root[data-ui-theme="casino"] .glass-header{
-  background:oklch(0.15 0.045 155 / 0.9);
-  border-bottom:2px solid transparent;
-  border-image:linear-gradient(90deg, transparent, oklch(0.76 0.14 85 / 0.7) 20%, oklch(0.76 0.14 85 / 0.7) 80%, transparent) 1;
-  box-shadow:0 1px 0 oklch(0.76 0.14 85 / 0.15);
-}
-:root[data-ui-theme="casino"] .glass-header h1{
-  font-family:var(--font-display);letter-spacing:.03em;text-transform:uppercase;font-size:clamp(0.95rem,2.6vw,1.15rem);
-}
-:root[data-ui-theme="casino"] h3{font-family:var(--font-display);letter-spacing:.02em}
-/* Otteluportti näyttää kirjaimellisesti kortilta: hienovarainen maila-vesileima
-   nurkassa ja kullan sävyinen reunaviiva. Rajattu #round-games:iin, jotta
-   Admin- ja modaalikortit pysyvät rauhallisina eikä koristelu leviä joka paikkaan. */
-:root[data-ui-theme="casino"] #round-games .card{
-  position:relative;
-  border-color:oklch(0.76 0.14 85 / 0.16);
-  background:linear-gradient(165deg, oklch(0.225 0.05 155), oklch(0.185 0.046 155));
-}
-:root[data-ui-theme="casino"] #round-games .card::before{
-  content:'♠';position:absolute;top:8px;right:12px;
-  font-family:var(--font-display);font-size:1.05rem;color:oklch(0.76 0.14 85 / 0.16);
-  pointer-events:none;line-height:1;
-}
-:root[data-ui-theme="casino"] .card{border-color:oklch(0.76 0.14 85 / 0.12)}
-:root[data-ui-theme="casino"] .matchup strong{font-family:var(--font-display);font-weight:700;letter-spacing:.01em}
-/* Elo-luku pysyy järjestelmäfontissa vaikka periytyisi Cinzelin alta —
-   numerot eivät saa muuttua tyylin takia */
-:root[data-ui-theme="casino"] .matchup strong span{font-family:system-ui,sans-serif}
-:root[data-ui-theme="casino"] .btn-primary{
-  background:linear-gradient(180deg, oklch(0.82 0.13 85), oklch(0.68 0.15 78));
-  color:oklch(0.16 0.03 85);font-weight:700;letter-spacing:.01em;
-  box-shadow:0 0 0 1px oklch(0.86 0.11 85 / 0.55), inset 0 1px 0 oklch(1 0.02 85 / 0.4), var(--shadow-card);
-}
-:root[data-ui-theme="casino"] .btn:hover{box-shadow:0 0 0 1px oklch(0.76 0.14 85 / 0.4), var(--shadow-elevated)}
-:root[data-ui-theme="casino"] .tabs{background:oklch(0.12 0.04 155 / 0.4);border-radius:var(--radius-md)}
-:root[data-ui-theme="casino"] .tab{font-family:var(--font-display);letter-spacing:.02em}
-:root[data-ui-theme="casino"] .tab.active{
-  background:linear-gradient(180deg, oklch(0.82 0.13 85), oklch(0.68 0.15 78));color:oklch(0.16 0.03 85);
-  box-shadow:inset 0 1px 0 oklch(1 0.02 85 / 0.5), 0 2px 6px oklch(0.76 0.14 85 / 0.35);
-}
-:root[data-ui-theme="casino"] .badge{border:1px solid oklch(1 0 0 / 0.18)}
-:root[data-ui-theme="casino"] .badge-green{background:linear-gradient(180deg, oklch(0.72 0.17 150), oklch(0.60 0.18 145))}
-:root[data-ui-theme="casino"] .badge-yellow{background:linear-gradient(180deg, oklch(0.80 0.14 85), oklch(0.68 0.16 78))}
-:root[data-ui-theme="casino"] .bk-odds{border-color:oklch(0.76 0.14 85 / 0.22)}
-:root[data-ui-theme="casino"] .bk-odds.best{box-shadow:0 0 0 2px oklch(0.76 0.14 85 / 0.55), inset 0 0 10px oklch(0.76 0.14 85 / 0.12);border-color:transparent}
-:root[data-ui-theme="casino"] ::selection{background:oklch(0.76 0.14 85 / 0.35)}
-:root[data-ui-theme="casino"] :focus-visible{outline-color:oklch(0.76 0.14 85)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{font-size:100%;-webkit-text-size-adjust:100%}
-body{
-  font-family:system-ui,-apple-system,sans-serif;
-  background:var(--c-bg) var(--body-bg-image);background-attachment:fixed;color:var(--c-text);
-  padding:0;max-width:500px;margin:0 auto;padding-bottom:80px;
-  line-height:1.5;font-size:clamp(0.875rem, 1.5vw, 1rem);
-}
-/* Glass header */
-.glass-header{
-  position:sticky;top:0;z-index:100;
-  background:oklch(0.12 0.02 260 / 0.85);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  padding:clamp(8px,2vw,12px) clamp(12px,3vw,16px);
-  border-bottom:1px solid oklch(1 0 0 / 0.06);
-  text-align:center;
-}
-.glass-header h1{font-size:clamp(1rem,3vw,1.3rem);font-weight:800;letter-spacing:-0.02em}
-.demo-badge{display:inline-block;background:var(--c-warning);color:#000;font-size:clamp(0.55rem,1vw,0.65rem);padding:1px 8px;border-radius:var(--radius-pill);font-weight:700;margin-left:6px;vertical-align:middle}
-/* Bankroll bar */
-.bankroll-bar{
-  position:sticky;top:clamp(48px,8vw,56px);z-index:99;
-  background:var(--c-surface);padding:clamp(6px,1.5vw,10px) clamp(10px,2vw,14px);
-  display:flex;justify-content:space-between;align-items:center;
-  border-bottom:1px solid oklch(1 0 0 / 0.04);
-}
-.bankroll-amount{font-weight:800;font-size:clamp(1rem,2.5vw,1.2rem)}
-.bankroll-amount.positive{color:var(--c-success)}.bankroll-amount.negative{color:var(--c-danger)}
-/* Tabs — rivittyvät, eivät vieri
-   Aiemmin palkki oli overflow-x:auto piilotetulla vierityspalkilla. Kapealla
-   ruudulla Admin jäi reunan taakse ilman mitään vihjettä siitä että sinne
-   pääsee — asetukset ja teemanvaihto olivat käytännössä löytymättömissä.
-   Rivitys näyttää kaikki välilehdet kerralla eikä vaadi arvaamaan. */
-.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:clamp(6px,1.5vw,10px)}
-.tab{
-  flex:1 1 auto;min-height:var(--touch-target);
-  padding:6px clamp(6px,1.6vw,14px);
-  background:var(--c-surface);border:none;color:var(--c-text-muted);
-  border-radius:var(--radius-sm);cursor:pointer;
-  font-size:clamp(0.65rem,1.2vw,0.75rem);font-weight:500;white-space:nowrap;
-  transition:all .2s ease;
-}
-.tab:hover{background:var(--c-surface-hover);color:var(--c-text)}
-.tab.active{background:var(--c-accent);color:#000;font-weight:600}
-/* Views */
-.view{display:none;padding:clamp(8px,2vw,12px);animation:fadeIn .25s ease}
-.view.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-/* Cards */
-.card{
-  background:var(--c-surface);border-radius:var(--radius-md);
-  padding:clamp(10px,2.5vw,14px);margin-bottom:clamp(6px,1.5vw,10px);
-  box-shadow:var(--shadow-card);
-  border:1px solid oklch(1 0 0 / 0.04);
-  transition:transform .15s ease,box-shadow .15s ease;
-}
-.card:hover{transform:translateY(-1px);box-shadow:var(--shadow-elevated)}
-.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
-/* Badges */
-.badge{font-size:clamp(0.55rem,1vw,0.65rem);padding:2px 8px;border-radius:var(--radius-pill);font-weight:600}
-.badge-green{background:var(--c-success);color:#000}.badge-yellow{background:var(--c-warning);color:#000}.badge-red{background:var(--c-danger);color:#fff}.badge-muted{background:var(--c-text-muted);color:#fff}.badge-orange{background:var(--c-orange);color:#fff}
-/* Metrics */
-.metric{font-size:clamp(1.1rem,3vw,1.4rem);font-weight:800;font-variant-numeric:tabular-nums}
-.metric-label{font-size:clamp(0.6rem,1vw,0.7rem);color:var(--c-text-muted)}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.5vw,8px)}
-/* Team logo */
-.team-logo{width:clamp(24px,6vw,32px);height:clamp(24px,6vw,32px);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(0.55rem,1.5vw,0.7rem);color:#fff;flex-shrink:0}
-/* Elo-luku suluissa kasvattaa nimeä — rivittyminen estää sen että
-   pitkä nimipari työntäisi value-merkin kortin reunan yli */
-.matchup{display:flex;align-items:center;gap:6px;font-size:clamp(0.8rem,1.5vw,0.9rem);flex-wrap:wrap}
-.matchup .vs{margin:0 2px;color:var(--c-text-muted);font-size:0.7em}
-/* Tekijäpillerit (tiketti #39-jatko): kaikki analyysiin vaikuttava tieto
-   näkyviin kortin otsakkeessa ilman että pitää avata mitään osiota. */
-.factor-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.factor-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:.58rem;font-weight:600;white-space:nowrap;border:1px solid oklch(1 0 0 / 0.14);background:oklch(1 0 0 / 0.06);color:var(--c-text)}
-.factor-pill.tone-success{background:oklch(0.62 0.20 145 / 0.16);border-color:oklch(0.62 0.20 145 / 0.5)}
-.factor-pill.tone-warning{background:oklch(0.72 0.16 85 / 0.16);border-color:oklch(0.72 0.16 85 / 0.5)}
-.factor-pill.tone-danger{background:oklch(0.52 0.22 25 / 0.16);border-color:oklch(0.52 0.22 25 / 0.5)}
-/* Bookmaker odds list (kierroskortti) */
-.odds-list{display:flex;flex-direction:column;gap:3px;margin-top:6px}
-.odds-row{display:grid;grid-template-columns:minmax(0,1fr) 1fr 1fr 1fr;gap:4px;align-items:center}
-.odds-head span{font-size:.6rem;color:var(--c-text-muted);text-align:center}
-.odds-head span:first-child{text-align:left}
-/* Tiketti #66: paivanavigoinnin napit.
-   Aiemmin taustana oli kovakoodattu oklch(1 1 0/0.08) eli 8 % valkoista.
-   Oletusteemassa se nakyi juuri ja juuri, mutta kasino-teeman vihertavalla
-   gradienttitaustalla se katosi kokonaan -- nappi oli olemassa muttei
-   nakynyt. Nyt varit tulevat teemamuuttujista ja pillerilla on reuna,
-   joten se erottuu kummassakin teemassa. */
-.day-btn{
-  font-size:.6rem;padding:4px 10px;min-height:28px;border-radius:var(--radius-pill);
-  background:var(--c-surface-hover);color:var(--c-text);
-  border:1px solid var(--c-text-muted);font-weight:500;cursor:pointer;
-  transition:border-color .12s ease,background .12s ease;
-}
-.day-btn:hover,.day-btn:focus-visible{border-color:var(--c-accent);background:var(--c-surface)}
-/* Tiketti #82: paivanavigointi viitena nappina.
-   Vieritettava nauha (#79/#81) poistettiin: viisi nappia mahtuu ruudulle,
-   joten scrollbaria, raahausta, rullaohjausta ja reunahaivytysta ei
-   tarvita. Napit rivittyvat kapealla ruudulla. */
-.day-nav .day-btn:disabled{pointer-events:none}
-/* Nuolinapit kapeammiksi kuin nimetyt paivat -- ne ovat yksi merkki */
-.day-nav .day-btn{min-width:0}
-
-.day-btn.active{
-  background:var(--c-accent);color:#000;border-color:var(--c-accent);font-weight:700;
-}
-.bk-name{font-size:.65rem;color:var(--c-text-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Tiketti #47: toimiston nimi linkkinä toimiston sivulle */
-a.bk-link{text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
-a.bk-link:hover,a.bk-link:focus-visible{color:var(--c-accent)}
-.bk-odds{min-height:34px;padding:4px;border-radius:var(--radius-sm);border:1.5px solid oklch(1 0 0 / 0.12);background:transparent;color:var(--c-text);cursor:pointer;font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;transition:all .15s ease}
-.bk-odds:hover{border-color:var(--c-accent);color:var(--c-accent)}
-/* Paras hinta on pelkkä hintavertailun tulos, ei arvolöytö: se saa vain
-   vahvemman reunan ja tähden. Väritäyttö on varattu ylikertoimille, jotta
-   vihreä ruutu tarkoittaa aina positiivista odotusarvoa eikä koskaan
-   "halvin kolmesta huonosta". */
-.bk-odds.best{border-color:oklch(1 0 0 / 0.42);font-weight:800}
-/* Kerroinruudun taustaväri = vetosuositus, neljä tasoa. Musta (ei luokkaa) on
-   oletus: ei suositusta. Keltainen kandidaatti (>3 %), vihreä vahva (>5 %),
-   kultainen poikkeuksellinen (>8 %). Kultainen on tarkoituksella
-   metallisempi kuin keltainen — hehku ja kirkkaampi reuna erottavat ne
-   toisistaan myös nopeasti silmäiltynä. */
-.bk-odds.value-candidate{background:oklch(0.72 0.16 85 / 0.20);border-color:oklch(0.72 0.16 85 / 0.65)}
-.bk-odds.value-strong{background:oklch(0.62 0.20 145 / 0.22);border-color:oklch(0.62 0.20 145 / 0.7)}
-.bk-odds.value-elite{
-  background:linear-gradient(160deg,oklch(0.84 0.14 92 / 0.34),oklch(0.68 0.13 78 / 0.26));
-  border-color:oklch(0.86 0.13 90 / 0.85);
-  box-shadow:0 0 0 1px oklch(0.86 0.13 90 / 0.35), 0 0 12px oklch(0.82 0.14 88 / 0.3), inset 0 1px 0 oklch(1 0.03 90 / 0.35);
-  font-weight:800;
-}
-/* Odotusarvo kertoimen alla, hyvin pienellä. Neljä tasoa:
-   punainen = negatiivinen odotusarvo, harmaa = nolla-alue (0-3 %, mallin
-   virherajojen sisällä), keltainen = kandidaatti (>3 %), vihreä = vahva
-   (>5 %), sateenkaari = poikkeuksellinen (>8 %) jota kannattaa epäillä
-   ennen kuin siihen luottaa. */
-.bk-odds{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1}
-.ev{font-size:.5rem;font-weight:600;font-variant-numeric:tabular-nums;opacity:.95}
-.ev-bad{color:var(--c-danger)}
-.ev-flat{color:var(--c-text-muted)}
-.ev-ok{color:var(--c-warning)}
-.ev-good{color:var(--c-success)}
-.ev-wow{
-  background:linear-gradient(90deg,oklch(0.72 0.2 25),oklch(0.8 0.18 85),oklch(0.75 0.19 145),oklch(0.7 0.18 250),oklch(0.68 0.2 310));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  font-weight:800;
-}
-@media (prefers-reduced-motion:no-preference){
-  .ev-wow{background-size:200% 100%;animation:evShimmer 3s linear infinite}
-  @keyframes evShimmer{to{background-position:200% 0}}
-}
-.pk-odds{min-height:44px;padding:4px;border-radius:var(--radius-sm);border:1.5px solid oklch(1 0 0 / 0.12);background:oklch(0.62 0.20 145 / 0.12);color:var(--c-text);cursor:pointer;font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;transition:all .15s ease}
-.pk-odds:hover{border-color:var(--c-accent);color:var(--c-accent)}
-/* Buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:var(--touch-target);padding:10px clamp(14px,3vw,20px);
-  border-radius:var(--radius-sm);border:none;font-weight:600;cursor:pointer;
-  font-size:clamp(0.75rem,1.5vw,0.85rem);
-  transition:all .15s ease;
-}
-.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-elevated)}
-.btn:active{transform:scale(0.97)}
-.btn-primary{background:var(--c-accent);color:#000}.btn-danger{background:var(--c-danger);color:#fff}.btn-success{background:var(--c-success);color:#000}.btn-block{display:flex;width:100%}
-/* Input */
-.input-group{margin:8px 0}.input-group label{display:block;font-size:clamp(0.65rem,1vw,0.75rem);color:var(--c-text-muted);margin-bottom:4px}
-.input-group input{width:100%;min-height:var(--touch-target);padding:8px 12px;border-radius:var(--radius-sm);border:1.5px solid oklch(1 0 0 / 0.12);background:var(--c-bg);color:var(--c-text);font-size:clamp(0.8rem,1.2vw,0.9rem);transition:border-color .15s ease}
-.input-group input:focus{outline:none;border-color:var(--c-accent);box-shadow:0 0 0 3px oklch(0.62 0.18 240 / 0.2)}
-/* Progress bar */
-.progress-bar{height:clamp(3px,1vw,5px);background:oklch(1 0 0 / 0.08);border-radius:3px;margin-top:4px;overflow:hidden;display:flex}.progress-fill{height:100%;transition:width .3s ease}
-.fill-home{background:var(--c-accent)}.fill-draw{background:var(--c-warning)}.fill-away{background:var(--c-danger)}
-/* Sim game details */
-.goal-list{font-size:clamp(0.65rem,1vw,0.75rem);color:var(--c-text-muted);margin-top:6px;line-height:1.6}
-.penalty-row{font-size:clamp(0.6rem,1vw,0.7rem);color:var(--c-orange);margin-top:4px}
-/* Toast */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--c-surface);border:1px solid oklch(1 0 0 / 0.1);color:var(--c-text);padding:12px 24px;border-radius:var(--radius-pill);font-weight:600;font-size:clamp(0.75rem,1.2vw,0.85rem);z-index:9999;box-shadow:var(--shadow-elevated);animation:slideUp .3s ease}
-@keyframes slideUp{from{transform:translateX(-50%) translateY(16px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
-.empty{text-align:center;padding:32px 16px;color:var(--c-text-muted);font-style:italic;font-size:clamp(0.8rem,1.2vw,0.9rem)}
-/* Pressure toggle */
-.pressure-toggle{
-  min-height:var(--touch-target);padding:6px 14px;border-radius:var(--radius-pill);
-  border:1.5px dashed oklch(1 0 0 / 0.15);background:transparent;
-  color:var(--c-text-muted);cursor:pointer;font-size:clamp(0.6rem,1vw,0.7rem);
-  transition:all .2s ease;margin:2px;
-}
-.pressure-toggle:hover{border-color:var(--c-orange);color:var(--c-text)}
-.pressure-toggle.active{background:var(--c-orange);color:#fff;border-color:var(--c-orange);font-weight:700;box-shadow:0 0 12px oklch(0.58 0.18 50 / 0.3)}
-/* Modal */
-.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:oklch(0 0 0 / 0.7);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;animation:fadeIn .2s ease}
-/* a11y */
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BetTracker</title>
+<meta name="description" content="Liigan ja Valioliigan kertoimet vastakkain oman mallin kanssa.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14243a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f6fbff'/%3E%3Cpath d='M16 0v32' stroke='%23cf2435' stroke-width='3'/%3E%3Cpath d='M7 0v32M25 0v32' stroke='%231f5fc4' stroke-width='2'/%3E%3Ccircle cx='21' cy='16' r='6' fill='%230e1826'/%3E%3C/svg%3E">
+<link rel="preload" href="app/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/ui.css">
 </head>
 <body>
-<header class="glass-header"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1 style="text-align:left">🏒 BetTracker <span class="demo-badge">DEMO</span></h1><button class="btn btn-danger" id="reset-header-btn" onclick="resetSimulation()" style="font-size:.6rem;padding:4px 10px;min-height:32px;white-space:nowrap" title="Nollaa kaikki — aloita alusta">🔄 Aloita alusta</button></div></header>
-<div class="bankroll-bar">
-  <span>💰 Kassa</span>
-  <span class="bankroll-amount" id="bankroll-display">100.00 €</span>
-  <button class="btn btn-primary" style="font-size:clamp(0.6rem,1vw,0.7rem);padding:4px 10px;min-height:32px" onclick="showBankrollModal()">➕</button>
-</div>
-<div class="tabs" id="tab-bar">
-  <button class="tab active" data-tab="round">📅 Kierros</button>
-  <button class="tab" data-tab="slip">🎫 Vetolappu <span id="slip-count"></span></button>
-  <button class="tab" data-tab="tracker">🏒 Seuranta</button>
-  <button class="tab" data-tab="history">📜 Historia</button>
-  <button class="tab" data-tab="chase">🔥 Jahti</button>
-  <button class="tab" data-tab="teams" data-sport="hockey">📊 Joukkueet</button>
-  <button class="tab" data-tab="teams-fb" data-sport="football">📊 Joukkueet</button>
-  <button class="tab" data-tab="info">ℹ️ Info</button>
-  <button class="tab" data-tab="admin">⚙️ Admin</button>
-</div>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-round" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.5h16M4 14.8h16M9.3 4v16M14.7 4v16"/></symbol>
+  <symbol id="i-slip" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+  <symbol id="i-tracker" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM12 6v12M7.5 10v4M16.5 10v4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6M4 4v4.6h4.6M12 8v4.3l3 1.9"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-chase" viewBox="0 0 24 24"><path d="M3 20h4.5v-5H12v-5h4.5V5H21"/></symbol>
+  <symbol id="i-teams" viewBox="0 0 24 24"><path d="M4 20v-7h5v7M9 20V5h6v15M15 20v-9h5v9M2.5 20h19"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></symbol>
+  <symbol id="i-admin" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</svg>
+<header class="glass-header">
+  <h1>BetTracker</h1>
+  <button class="bankroll" onclick="showBankrollModal()" aria-haspopup="dialog"><small>Kassa</small><span class="bankroll-amount" id="bankroll-display">100.00 €</span></button>
+</header>
+<nav class="tabs" id="tab-bar" aria-label="Näkymät">
+  <button class="tab active" data-tab="round"><svg class="i" aria-hidden="true"><use href="#i-round"/></svg>Kierros</button>
+  <button class="tab" data-tab="slip"><svg class="i" aria-hidden="true"><use href="#i-slip"/></svg>Vetolappu<span id="slip-count"></span></button>
+  <button class="tab" data-tab="tracker"><svg class="i" aria-hidden="true"><use href="#i-tracker"/></svg>Seuranta</button>
+  <button class="tab" data-tab="history"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg>Historia</button>
+  <button class="tab-more" id="tab-more" aria-expanded="false" aria-controls="tab-extra" onclick="toggleMore()"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg>Lisää</button>
+  <div class="tab-extra" id="tab-extra">
+    <button class="tab" data-tab="teams"><svg class="i" aria-hidden="true"><use href="#i-teams"/></svg>Joukkueet</button>
+    <button class="tab" data-tab="chase"><svg class="i" aria-hidden="true"><use href="#i-chase"/></svg>Jahti</button>
+    <button class="tab" data-tab="info"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>Opas</button>
+    <button class="tab" data-tab="admin"><svg class="i" aria-hidden="true"><use href="#i-admin"/></svg>Asetukset</button>
+  </div>
+</nav>
+
+<main>
 <div id="round" class="view active">
-  <div id="round-games" style="margin-top:2px"></div>
-  <!-- Tiketti #59: tanaan pelatut ottelut tuloksineen. Vastinpari
-       paivasuodattimelle: suodatin piilottaa alkaneet toimintalistalta,
-       tama nayttaa ne arvioitavaksi. -->
+  <div id="round-games"></div>
+  <!-- Tiketti #59: tänään pelatut ottelut tuloksineen. -->
   <div id="round-played" data-sport="football"></div>
 </div>
 <div id="tracker" class="view">
-  <!-- Tiketti #55: oikea live-tilanne ENNEN simulaatiota. Simulaatio on
-       harjoittelua, tama on totta - jarjestys kertoo kumpi on kumpi.
-       Sama kontti molemmille lajeille: window.BTV (jalkapallo, ESPN) ja
-       window.BTHV (jaakiekko, Liiga.fi) kirjoittavat siihen SPORT-lipun
-       mukaan (ks. switchTab), ei molempia yhta aikaa. -->
-  <div id="live-content" style="margin-bottom:10px"></div>
-  <!-- Tiketti #78: piilossa oletuksena. Nakyvyys tulee Admin-valilehden
-       Simulaatio-togglesta (bt_display_prefs.sim). Nappi on DOM:issa aina,
-       jotta jaakiekon oma logiikka ja testit loytavat sen -- vain
-       nakyvyys muuttuu. -->
-  <button class="btn btn-success btn-block" onclick="runSimulation()" id="sim-btn" style="display:none">▶️ Simuloi kierros</button>
+  <h2 class="view-title">Seuranta</h2>
+  <!-- Tiketti #55: oikea live-tilanne ENNEN simulaatiota. Kummallakin lajilla on
+       oma kontti: window.BTHV (Liiga.fi) ja window.BTV (ESPN). -->
+  <div id="live-content" class="cols"><div id="live-hockey"></div><div id="live-football"></div></div>
+  <!-- Tiketti #78: piilossa oletuksena, näkyvyys Asetusten Simulaatio-valinnasta. -->
+  <button class="btn btn-success btn-block" onclick="runSimulation()" id="sim-btn" style="display:none">Simuloi kierros</button>
   <div id="tracker-list" style="margin-top:8px"></div>
-  <!-- Tiketti #33: mittarit. Vain jalkapallomoduuli kirjoittaa tähän, joten
-       jääkiekkotilassa kontti jää tyhjäksi. -->
+  <!-- Tiketti #33: mittarit -->
   <div id="metrics-content" style="margin-top:12px"></div>
 </div>
-<div id="slip" class="view"><div class="grid-2" id="slip-metrics"></div><div id="slip-list"></div><button class="btn btn-danger btn-block" style="margin-top:8px" onclick="clearSlip()">🗑️ Tyhjennä lappu</button><div id="llm-content" data-sport="football" style="margin-top:10px"></div></div>
+<div id="slip" class="view"><h2 class="view-title">Vetolappu</h2><div class="grid-2" id="slip-metrics"></div><div id="slip-list"></div><div id="llm-content" style="margin-top:10px"></div></div>
 <div id="history" class="view">
+  <h2 class="view-title">Historia</h2>
   <div class="grid-2" id="history-metrics"></div>
   <div id="history-list"></div>
-  <!-- Tiketti #70: mita malli sanoi vs. mita tapahtui. Historia on oikea
-       paikka: sama valilehti kertoo miten omat vedot ja malli parjasivat. -->
+  <!-- Tiketti #80: kierros kerrallaan mitä malli sanoi ja mitä tapahtui -->
+  <div id="rounds-content" style="margin-top:12px"></div>
+  <!-- Tiketti #70: tämän selaimen oma arkisto tuloksia vasten -->
   <div id="review-content" data-sport="football" style="margin-top:12px"></div>
-  <!-- Tiketti #80: kierros kerrallaan mita malli sanoi ja mita tapahtui -->
-  <div id="rounds-content" data-sport="football" style="margin-top:12px"></div>
 </div>
-<!-- Tiketti #35: tappioketju. Toimii molemmilla lajeilla — football-chase.js
-     lukee kohteet ja kertoimet window.BT.getChaseMatches()-sillan kautta,
-     joka valitsee oikean lähteen SPORT-lipun mukaan (ks. window.BT alempana). -->
-<div id="chase" class="view"><div id="chase-content"></div></div>
-<div id="teams" class="view"><div id="teams-list"></div></div>
-<!-- Tiketti #45: Valioliigan joukkuetaulukko. Jalkapallo-ominaisuus, piilossa
-     jääkiekkotilassa (data-sport="football" tabissa, ks. applySportVisibility). -->
-<div id="teams-fb" class="view"><div id="teams-fb-list"></div></div>
-<div id="info" class="view"><div id="info-content"></div></div>
-<div id="admin" class="view"><div id="admin-content"></div></div>
+<!-- Tiketti #35: tappioketju, kohteet window.BT.getChaseMatches()-sillan kautta -->
+<div id="chase" class="view"><h2 class="view-title">Jahti</h2><div id="chase-content"></div></div>
+<div id="teams" class="view"><h2 class="view-title">Joukkueet</h2><div id="teams-list"></div></div>
+<div id="info" class="view"><h2 class="view-title">Opas</h2><div id="info-content"></div></div>
+<div id="admin" class="view"><h2 class="view-title">Asetukset</h2><div id="admin-content"></div></div>
+</main>
 
-<!-- Bankroll modal -->
-<div class="modal-overlay" id="bankroll-modal">
-  <div class="card" style="width:90%;max-width:360px;margin:0">
-    <h3 style="margin-bottom:8px;font-size:clamp(1rem,2vw,1.2rem);font-weight:700">💰 Hallitse kassaa</h3>
-    <div class="input-group"><label>Summa (€)</label><input type="number" id="deposit-amount" value="20" min="1" max="1000"></div>
-    <div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-success" style="flex:1" onclick="deposit()">➕ Talleta</button><button class="btn btn-danger" style="flex:1" onclick="withdraw()">➖ Nosta</button></div>
-    <button class="btn btn-block" style="margin-top:6px;background:var(--muted)" onclick="closeBankrollModal()">Sulje</button>
+<!-- Kassa -->
+<div class="modal-overlay" id="bankroll-modal" role="dialog" aria-modal="true" aria-labelledby="bankroll-title">
+  <div class="card">
+    <h3 id="bankroll-title">Harjoituskassa</h3>
+    <p class="lead">Kassa on leikkirahaa ja tallentuu vain tähän selaimeen.</p>
+    <div class="input-group"><label for="deposit-amount">Summa euroina</label><input type="number" inputmode="decimal" id="deposit-amount" value="20" min="1" max="1000"></div>
+    <div class="btn-row"><button class="btn btn-success" onclick="deposit()">Lisää</button><button class="btn" onclick="withdraw()">Vähennä</button></div>
+    <button class="btn btn-block" style="margin-top:8px" onclick="closeBankrollModal()">Sulje</button>
   </div>
 </div>
 
@@ -394,7 +110,13 @@ const API='/rest/v1';
  */
 let SPORT=localStorage.getItem('bt_sport')||'both'; // oletus: molemmat lajit, ks. snapshot.js:sportMode()
 /** Vain jaakiekko - jaakiekkodemon oma koodi kayttaa tata */
-function isHockey(){return SPORT==='hockey'}
+/**
+ * Viime kauden demokierrokset (data/liiga-rounds.json) ovat pois käytöstä:
+ * jääkiekkotila näytti niistä vanhoja otteluita Seurannassa, Jahdissa ja
+ * Joukkueissa, vaikka Kierros oli jo siirtynyt oikeaan Liigaan. Kaikki lajit
+ * käyttävät nyt samoja moduuleja. Demon koodi on alla yhä tallella.
+ */
+function isHockey(){return false}
 /** Nakyyko jaakiekko lainkaan (myos molemmat-tilassa) */
 function showHockey(){return SPORT!=='football'}
 /** Nakyyko jalkapallo lainkaan (myos molemmat-tilassa) */
@@ -458,9 +180,9 @@ function save(){
     try{localStorage.setItem(key,value())}
     catch(err){if(!failed)failed=key}
   }
-  if(failed)toast('⚠️ Tilaa ei voitu tallentaa ('+failed+') — selaimen tallennustila voi olla täynnä');
+  if(failed)toast('Tilaa ei voitu tallentaa ('+failed+') — selaimen tallennustila voi olla täynnä');
 }
-function updateBankroll(){const e=document.getElementById('bankroll-display');e.textContent=bankroll.toFixed(2)+' €';e.className='bankroll-amount '+(bankroll>=100?'positive':'negative')}
+function updateBankroll(){const e=document.getElementById('bankroll-display');e.textContent=bankroll.toFixed(2)+' €';e.className='bankroll-amount'+(bankroll<100?' negative':'')}
 const teamColors={'Tappara':'#005B9F','Ilves':'#006400','Kärpät':'#DEB906','HIFK':'#E31E26','TPS':'#000000','Lukko':'#003D7C','KalPa':'#FFCC00','Pelicans':'#00A9A5','HPK':'#E87722','Jukurit':'#B9975B','Sport':'#C41230','Ässät':'#D41B2C','SaiPa':'#FFD700','JYP':'#C8102E','KooKoo':'#000000'};
 const teamAbbr={'Tappara':'Ta','Ilves':'Il','Kärpät':'Kä','HIFK':'HF','TPS':'TP','Lukko':'Lu','KalPa':'Ka','Pelicans':'Pe','HPK':'HP','Jukurit':'Ju','Sport':'Sp','Ässät':'Äs','SaiPa':'Sa','JYP':'JY','KooKoo':'Ko'};
 const newsSources=['Ilta-Sanomat (is.fi/jaakiekko)','Jatkoaika.com','Yle Urheilu (yle.fi/urheilu)','MTV Urheilu (mtvuutiset.fi)','Liiga.fi','Jääkiekon SM-liiga ry','EliteProspects.com'];
@@ -589,11 +311,11 @@ function evClass(ev){
   return'ev-flat';
 }
 function evLabel(ev){
-  if(ev>EV_WOW)return'🌈 poikkeuksellinen — epäile mallia ennen markkinaa';
-  if(ev>0.05)return'🟢 vahva signaali';
-  if(ev>0.03)return'🟡 kandidaatti';
-  if(ev<0)return'🔴 negatiivinen odotusarvo';
-  return'⚪ nolla-alue (alle 3 % on mallin virherajojen sisällä)';
+  if(ev>EV_WOW)return'poikkeuksellinen — epäile mallia ennen markkinaa';
+  if(ev>0.05)return'vahva signaali';
+  if(ev>0.03)return'kandidaatti';
+  if(ev<0)return'negatiivinen odotusarvo';
+  return'nolla-alue (alle 3 % on mallin virherajojen sisällä)';
 }
 /** Kerroinruudun TAUSTAVÄRI-luokka: '' = musta (ei suositusta) */
 function evBgClass(ev){
@@ -620,7 +342,7 @@ function evForOdds(gameId,side,oddsValue){
 /** Yhden kerroinruudun sisältö — sama sekä ensirenderöinnissä että live-päivityksessä */
 function oddsCellInner(oddsValue,isBest,ev){
   const evHtml=ev==null?'':`<span class="ev ${evClass(ev)}">${ev>0?'+':''}${(ev*100).toFixed(1)}%</span>`;
-  return`<span>${oddsValue.toFixed(2)}${isBest?' ⭐':''}</span>${evHtml}`;
+  return`<span>${oddsValue.toFixed(2)}${isBest?' ':''}</span>${evHtml}`;
 }
 
 /**
@@ -704,20 +426,20 @@ function addHockeyFactor(gameId){
   const label=document.getElementById(`factor-label-${gameId}`)?.value.trim();
   const team=document.getElementById(`factor-team-${gameId}`)?.value;
   const delta=parseFloat(document.getElementById(`factor-delta-${gameId}`)?.value||'0');
-  if(!label){toast('⚠️ Anna tekijälle kuvaus');return}
-  if(!delta){toast('⚠️ Anna Elo-vaikutus (ei nolla)');return}
+  if(!label){toast('Anna tekijälle kuvaus');return}
+  if(!delta){toast('Anna Elo-vaikutus (ei nolla)');return}
   if(!hockeyFactors[gameId])hockeyFactors[gameId]=[];
   hockeyFactors[gameId].push({id:Date.now(),label,team,delta});
   saveHockeyFactors();
   recomputeGameModel(gameId);
-  toast(`⚙️ Tekijä lisätty: ${label} (${delta>0?'+':''}${delta} Elo)`);
+  toast(`Tekijä lisätty: ${label} (${delta>0?'+':''}${delta} Elo)`);
   renderRound();
 }
 function removeHockeyFactor(gameId,factorId){
   hockeyFactors[gameId]=(hockeyFactors[gameId]||[]).filter(f=>f.id!==factorId);
   saveHockeyFactors();
   recomputeGameModel(gameId);
-  toast('🗑️ Tekijä poistettu');
+  toast('Tekijä poistettu');
   renderRound();
 }
 
@@ -872,7 +594,7 @@ function setHockeyOddsMode(mode){
     applyHockeyRound(hockeyRoundIndex,!!ratings.length);
     save();renderAll();switchTab('round');
   }else renderAdmin();
-  toast(HOCKEY_ODDS_MODE==='soft'?'🎯 Pehmeä bookkeri käytössä':'🏦 Veikkaus-tyyli käytössä');
+  toast(HOCKEY_ODDS_MODE==='soft'?'Pehmeä bookkeri käytössä':'Veikkaus-tyyli käytössä');
 }
 function buildDynamicRoundState(round){
   const nextGames=round.games.map(g=>({...g}));
@@ -931,8 +653,8 @@ function hockeyRoundNav(){
   const round=currentHockeyRound();
   if(!round)return'';
   const atEnd=hockeyRoundIndex>=hockeyRounds.length-1;
-  const oddsModeLabel=hockeyOddsMode()==='soft'?'🎯 Pehmeä bookkeri':'🏦 Veikkaus-tyyli';
-  return `<div class="card" style="border:1.5px solid var(--c-accent)"><div class="row"><strong style="font-size:.82rem">🏒 Kausisimulaatio ${hockeyRoundIndex+1} / ${hockeyRounds.length}</strong><span style="display:flex;gap:6px;align-items:center"><span class="badge badge-muted">${esc(oddsModeLabel)}</span><span class="badge badge-yellow">${esc(round.label)}</span></span></div><div style="font-size:.66rem;color:var(--c-text-muted);margin-top:5px;line-height:1.5">Otteluohjelma tulee oikeasta Liiga-kaudesta. Kertoimet, ennusteet ja Elo-luvut elavat dynaamisesti simuloitujen kierrosten mukana.</div><div style="display:flex;gap:6px;margin-top:8px">${atEnd?`<button class="btn btn-block" style="background:oklch(1 1 0/0.1);color:var(--c-text);font-size:.7rem" onclick="resetSimulation()">🔄 Aloita kausi alusta</button>`:`<button class="btn btn-primary btn-block" style="font-size:.72rem" onclick="runSimulation()">▶️ Simuloi kierros</button>`}</div></div>`;
+  const oddsModeLabel=hockeyOddsMode()==='soft'?'Pehmeä bookkeri':'Veikkaus-tyyli';
+  return `<div class="card" style="border:1.5px solid var(--c-accent)"><div class="row"><strong style="font-size:var(--t-md)">Kausisimulaatio ${hockeyRoundIndex+1} / ${hockeyRounds.length}</strong><span style="display:flex;gap:6px;align-items:center"><span class="badge badge-muted">${esc(oddsModeLabel)}</span><span class="badge badge-yellow">${esc(round.label)}</span></span></div><div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:5px;line-height:1.5">Otteluohjelma tulee oikeasta Liiga-kaudesta. Kertoimet, ennusteet ja Elo-luvut elavat dynaamisesti simuloitujen kierrosten mukana.</div><div style="display:flex;gap:6px;margin-top:8px">${atEnd?`<button class="btn btn-sm btn-block" onclick="resetSimulation()">Aloita kausi alusta</button>`:`<button class="btn btn-sm btn-primary btn-block" onclick="runSimulation()">▶ Simuloi kierros</button>`}</div></div>`;
 }
 function updateEloAfterSim(){
   if(!simResults||!simResults.length)return;
@@ -991,11 +713,11 @@ function updateEloAfterSim(){
   localStorage.setItem('bt_ratings',JSON.stringify(ratings));
 }
 function quickBetNextGoal(gid,side){
-  if(!simResults||bankroll<10){toast('⚠️ Vaatii 10€ kassan');return}
+  if(!simResults||bankroll<10){toast('Vaatii 10€ kassan');return}
   const odds=1.85;
   bankroll-=10;bets.push({id:Date.now(),game_id:gid,side,odds,stake:10,type:'next_goal'});
   save();updateBankroll();renderSlip();updateSlipBadge();
-  toast('⚡ Pikaveto: '+((side==='home'?teamName(getGame(gid)?.home_team_id):teamName(getGame(gid)?.away_team_id)))+' tekee seuraavan maalin 10€ @ 1.85');
+  toast('Pikaveto: '+((side==='home'?teamName(getGame(gid)?.home_team_id):teamName(getGame(gid)?.away_team_id)))+' tekee seuraavan maalin 10€ @ 1.85');
 }
 function renderRoundReport(){
   // Collect bets resolved this round
@@ -1003,17 +725,17 @@ function renderRoundReport(){
   const total=roundBets.length;const won=roundBets.filter(b=>b.won).length;
   const tp=roundBets.reduce((s,b)=>s+(b.won?b.stake*b.odds-b.stake:-b.stake),0);
   const hasNextRound=hasHockeyRounds()&&hockeyRoundIndex<hockeyRounds.length-1;
-  let html='<div class="card" style="border:2px solid var(--c-accent);margin-bottom:12px"><h3 style="font-size:.9rem;margin-bottom:8px">📋 Kierrosraportti</h3>';
+  let html='<div class="card" style="border:2px solid var(--c-accent);margin-bottom:12px"><h3 style="font-size:var(--t-lg);margin-bottom:8px">Kierrosraportti</h3>';
   // Game results grid
-  html+='<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:4px 8px;font-size:.75rem;align-items:center">';
+  html+='<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:4px 8px;font-size:var(--t-md);align-items:center">';
   simResults.forEach(r=>{
     const h=teamNameElo(r.home_team_id),a=teamNameElo(r.away_team_id);
-    html+=`<span style="text-align:right">${h}</span><span style="font-weight:800;text-align:center;font-size:.85rem">${r.home_score} - ${r.away_score}</span><span>${a}</span>`;
+    html+=`<span style="text-align:right">${h}</span><span style="font-weight:800;text-align:center;font-size:var(--t-md)">${r.home_score} - ${r.away_score}</span><span>${a}</span>`;
   });
   html+='</div>';
   // Per-bet detailed results: odotus → toteuma → tulos
   if(roundBets.length){
-    html+='<div style="margin-top:10px;padding-top:8px;border-top:1px solid oklch(1 1 0/0.1)"><h4 style="font-size:.8rem;margin-bottom:4px">🎫 Vedonlyöntitulokset</h4>';
+    html+='<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--c-line)"><h4 style="font-size:var(--t-md);margin-bottom:4px">Vedonlyöntitulokset</h4>';
     html+=roundBets.map(b=>{
       const r=simResults.find(x=>x.game_id===b.game_id);
       const g=getGame(b.game_id);
@@ -1024,25 +746,25 @@ function renderRoundReport(){
       const winnerLabel=r.winner==='home'?`${home} voitti`:r.winner==='away'?`${away} voitti`:'Tasapeli varsinaisella peliajalla';
       const net=b.won?b.stake*b.odds-b.stake:0;
       const returnAmt=b.won?b.stake*b.odds:0;
-      const resIcon=b.won?'✅':'❌';
+      const resIcon=b.won?'':'';
       const resClr=b.won?'var(--c-success)':'var(--c-danger)';
-      return`<div style="padding:6px 0;border-bottom:1px dashed oklch(1 1 0/0.1)">
-        <div class="row"><span style="font-size:.75rem"><b>Odotus:</b> ${sideLabel} voittaa (${b.stake.toFixed(0)}€ @ ${b.odds.toFixed(2)})</span><span style="font-size:.8rem;font-weight:700;color:${resClr}">${resIcon} ${b.won?'+'+net.toFixed(2)+'€':'0€'}</span></div>
-        <div style="font-size:.65rem;color:var(--c-text-muted);margin-top:2px"><b>Toteuma:</b> ${actual} — ${winnerLabel}${b.won?' · palautus '+(returnAmt).toFixed(2)+'€':''}</div>
+      return`<div style="padding:6px 0;border-bottom:1px solid var(--c-line)">
+        <div class="row"><span style="font-size:var(--t-md)"><b>Odotus:</b> ${sideLabel} voittaa (${b.stake.toFixed(0)}€ @ ${b.odds.toFixed(2)})</span><span style="font-size:var(--t-md);font-weight:700;color:${resClr}">${resIcon} ${b.won?'+'+net.toFixed(2)+'€':'0€'}</span></div>
+        <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:2px"><b>Toteuma:</b> ${actual} — ${winnerLabel}${b.won?' · palautus '+(returnAmt).toFixed(2)+'€':''}</div>
       </div>`;
     }).join('');
     html+=`<div class="row" style="margin-top:8px;font-weight:700"><span>Yhteensä: ${won}/${total} osumaa (${total?(won/total*100).toFixed(0):0}%)</span><span style="color:${tp>=0?'var(--c-success)':'var(--c-danger)'}">${tp>=0?'+':''}${tp.toFixed(2)}€</span></div></div>`;
   }
-  html+=hasHockeyRounds()?`<div style="font-size:.65rem;color:var(--c-text-muted);margin-top:6px">📊 Taman kierroksen simulaatio paivittaa Elo-luvut heti. Seuraavan ottelupaivan kertoimet ja ennusteet lasketaan naista paivittyneista Eloista.</div><div style="display:flex;gap:6px;margin-top:8px">${hasNextRound?`<button class="btn btn-primary btn-block" style="font-size:.72rem" onclick="advanceRound()">Seuraava ottelupäivä →</button>`:`<button class="btn btn-block" style="background:oklch(1 1 0/0.1);color:var(--c-text);font-size:.7rem" onclick="resetSimulation()">🔄 Aloita kausi alusta</button>`}</div></div>`:'</div>';
+  html+=hasHockeyRounds()?`<div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:6px">Taman kierroksen simulaatio paivittaa Elo-luvut heti. Seuraavan ottelupaivan kertoimet ja ennusteet lasketaan naista paivittyneista Eloista.</div><div style="display:flex;gap:6px;margin-top:8px">${hasNextRound?`<button class="btn btn-sm btn-primary btn-block" onclick="advanceRound()">Seuraava ottelupäivä →</button>`:`<button class="btn btn-sm btn-block" onclick="resetSimulation()">Aloita kausi alusta</button>`}</div></div>`:'</div>';
   // Render each game card with its bet result injected
   html+=simResults.map(r=>{
     let card=renderSimGame(r);
     const gb=roundBets.filter(b=>b.game_id===r.game_id);
     if(gb.length){
-      let betHtml='<div style="margin-top:6px;padding-top:4px;border-top:1px dashed oklch(1 1 0/0.15);font-size:.7rem">';
+      let betHtml='<div style="margin-top:6px;padding-top:4px;border-top:1px solid var(--c-line);font-size:var(--t-sm)">';
       betHtml+=gb.map(b=>{
         const sl=b.side==='home'?teamName(getGame(b.game_id)?.home_team_id):b.side==='away'?teamName(getGame(b.game_id)?.away_team_id):'Tasapeli';
-        const icon=b.won?'✅':'❌';const clr=b.won?'var(--c-success)':'var(--c-danger)';
+        const icon=b.won?'':'';const clr=b.won?'var(--c-success)':'var(--c-danger)';
         const profit=b.won?b.stake*b.odds-b.stake:-b.stake;
         return`<div class="row"><span>${icon} ${sl} ${b.stake.toFixed(0)}€ @ ${b.odds.toFixed(2)}</span><span style="color:${clr};font-weight:600">${profit>=0?'+':''}${profit.toFixed(2)}€</span></div>`;
       }).join('');
@@ -1127,14 +849,14 @@ function renderTracker(){
   if(!simResults){
     let html=isHockey()?'<div class="empty" style="margin-bottom:12px">Simuloi kierros nähdäksesi viime kauden oikeat tulokset ja raportin heti.</div>':'<div class="empty" style="margin-bottom:12px">Aseta vetoja Kierros-välilehdellä, sitten käynnistä simulaatio tästä</div>';
     if(bets.length){
-      html+='<div class="card"><h3 style="font-size:.85rem;margin-bottom:6px">🎫 Avoimet vedot</h3>';
+      html+='<div class="card"><h3 style="font-size:var(--t-md);margin-bottom:6px">Avoimet vedot</h3>';
       const totalStake=bets.reduce((s,b)=>s+b.stake,0);
       const potentialWin=bets.reduce((s,b)=>s+b.stake*b.odds,0);
       html+=bets.map(b=>{
         const sideLabel=betSideLabel(b);
-        return`<div class="row" style="font-size:.75rem;margin:4px 0"><span>${sideLabel}${b.practice?' ⚽':''}</span><span>${b.stake.toFixed(2)}€ @ ${b.odds.toFixed(2)} → <b style="color:var(--c-success)">${(b.stake*b.odds).toFixed(2)}€</b></span></div>`;
+        return`<div class="row" style="font-size:var(--t-md);margin:4px 0"><span>${sideLabel}${b.practice?' ':''}</span><span>${b.stake.toFixed(2)}€ @ ${b.odds.toFixed(2)} → <b style="color:var(--c-success)">${(b.stake*b.odds).toFixed(2)}€</b></span></div>`;
       }).join('');
-      html+=`<div class="row" style="margin-top:8px;font-weight:700;border-top:1px solid oklch(1 1 0/0.1);padding-top:6px"><span>Panokset / Mahd. voitto</span><span>${totalStake.toFixed(2)}€ / <b style="color:var(--c-success)">${potentialWin.toFixed(2)}€</b></span></div></div>`;
+      html+=`<div class="row" style="margin-top:8px;font-weight:700;border-top:1px solid var(--c-line);padding-top:6px"><span>Panokset / Mahd. voitto</span><span>${totalStake.toFixed(2)}€ / <b style="color:var(--c-success)">${potentialWin.toFixed(2)}€</b></span></div></div>`;
     }
     document.getElementById('tracker-list').innerHTML=html;
   }else{
@@ -1149,7 +871,7 @@ function renderUpcoming(g){
 
   // Value flag badge
   let vfHtml='';
-  if(vf)vfHtml=`<span class="badge ${vf.edge>0.05?'badge-green':'badge-yellow'}" style="margin-left:4px" title="Edge: ${(vf.edge*100).toFixed(1)}% | Malli: ${(vf.model_prob*100).toFixed(0)}% vs Markkina: ${(vf.implied_prob*100).toFixed(0)}%">💎 ${(vf.edge*100).toFixed(1)}%</span>`;
+  if(vf)vfHtml=`<span class="badge ${vf.edge>0.05?'badge-green':'badge-yellow'}" style="margin-left:4px" title="Edge: ${(vf.edge*100).toFixed(1)}% | Malli: ${(vf.model_prob*100).toFixed(0)}% vs Markkina: ${(vf.implied_prob*100).toFixed(0)}%">${(vf.edge*100).toFixed(1)}%</span>`;
 
   // Per-game pressure toggles
   const homePressed=pressureTeam===String(g.home_team_id);
@@ -1188,25 +910,25 @@ function renderUpcoming(g){
   const factorHtml=`<div class="factor-pills">${[
     // Elo-ero näyttää säädön erikseen, jottei näytä siltä että kausi-Elo olisi
     // muuttunut — se ei ole, säätö koskee vain tätä ottelua
-    hockeyPill('📈',`Elo-ero ${eloDiff>0?'+':''}${eloDiff.toFixed(0)}${(hFd||aFd)?' (säädetty)':''} · odotusarvo ${(expectedHome*100).toFixed(0)} %`,eloDiff>0?'success':eloDiff<0?'danger':'muted'),
-    hockeyPill('🥅',xg.played>0
+    hockeyPill('',`Elo-ero ${eloDiff>0?'+':''}${eloDiff.toFixed(0)}${(hFd||aFd)?' (säädetty)':''} · odotusarvo ${(expectedHome*100).toFixed(0)} %`,eloDiff>0?'success':eloDiff<0?'danger':'muted'),
+    hockeyPill('',xg.played>0
       ? `Maaliodottama ${xg.home.toFixed(1)} – ${xg.away.toFixed(1)} (yht. ${xg.total.toFixed(1)})`
       : `Maaliodottama ${xg.total.toFixed(1)} — sarjan ka., ei vielä otteluita`,
       xg.played>0?'muted':'warning'),
-    hStreak?hockeyPill(hRat.streak>0?'🔥':'❄️',`${home}: ${hStreak}`,hRat.streak>0?'success':'danger'):null,
-    aStreak?hockeyPill(aRat.streak>0?'🔥':'❄️',`${away}: ${aStreak}`,aRat.streak>0?'success':'danger'):null,
-    hockeyPill('📊',`PDO ${pdoLabel(home,hPdo)} · ${pdoLabel(away,aPdo)}`,pdoTone),
+    hStreak?hockeyPill(hRat.streak>0?'':'',`${home}: ${hStreak}`,hRat.streak>0?'success':'danger'):null,
+    aStreak?hockeyPill(aRat.streak>0?'':'',`${away}: ${aStreak}`,aRat.streak>0?'success':'danger'):null,
+    hockeyPill('',`PDO ${pdoLabel(home,hPdo)} · ${pdoLabel(away,aPdo)}`,pdoTone),
     relatedNews.length
-      ?hockeyPill('📰',`${relatedNews.length} uutis${relatedNews.length>1?'ta':''}${strongNews?`, ${strongNews} vaikuttavaa`:''}`,strongNews?'success':'muted')
-      :hockeyPill('📰','ei uutisia','muted'),
+      ?hockeyPill('',`${relatedNews.length} uutis${relatedNews.length>1?'ta':''}${strongNews?`, ${strongNews} vaikuttavaa`:''}`,strongNews?'success':'muted')
+      :hockeyPill('','ei uutisia','muted'),
     // Omat Kerroinlaskurissa valitut vaikutukset, jokainen omana pillerinään.
     // Klikkaus avaa laskurin siihen otteluun, jotta niitä voi säätää heti.
-    ...gameFactors.map(f=>`<span class="factor-pill tone-warning" style="cursor:pointer" title="Oma tekijä Kerroinlaskurista — klikkaa avataksesi" onclick="event.stopPropagation();showCalculator(${g.id})">⚙️ ${f.team==='home'?'🏠':'✈️'} ${esc(f.label)} ${f.delta>0?'+':''}${f.delta}</span>`),
+    ...gameFactors.map(f=>`<span class="factor-pill tone-warning" style="cursor:pointer" title="Oma tekijä Kerroinlaskurista — klikkaa avataksesi" onclick="event.stopPropagation();showCalculator(${g.id})">${f.team==='home'?'':''} ${esc(f.label)} ${f.delta>0?'+':''}${f.delta}</span>`),
   ].filter(Boolean).join('')}</div>`;
 
   let oh='';let ph='';
   if(pred.home_win_prob){const h=(pred.home_win_prob*100).toFixed(0),d=(pred.draw_prob*100).toFixed(0),a=(pred.away_win_prob*100).toFixed(0);
-    ph=`<div style="font-size:.7rem;margin-top:4px"><span>Malli: ${h}% / ${d}% / ${a}%</span></div><div class="progress-bar"><span class="progress-fill fill-home" style="width:${h}%"></span><span class="progress-fill fill-draw" style="width:${d}%"></span><span class="progress-fill fill-away" style="width:${a}%"></span></div>`}
+    ph=`<div style="font-size:var(--t-sm);margin-top:4px"><span>Malli: ${h}% / ${d}% / ${a}%</span></div><div class="progress-bar"><span class="progress-fill fill-home" style="width:${h}%"></span><span class="progress-fill fill-draw" style="width:${d}%"></span><span class="progress-fill fill-away" style="width:${a}%"></span></div>`}
   const bkRows=getBookmakerRows(g.id);
   if(bkRows.length&&odds){
     const best=odds;
@@ -1227,14 +949,14 @@ function renderUpcoming(g){
       return`<div class="odds-row"><span class="bk-name" title="${esc(r.bookmaker)}">${esc(r.bookmaker)}</span>${cell('home',r.home_odds,'1')}${cell('draw',r.draw_odds,'X')}${cell('away',r.away_odds,'2')}</div>`;
     }).join('');
     oh=`<div class="odds-list">${head}${rowsHtml}</div>
-      <button class="btn btn-block" style="margin-top:6px;font-size:.68rem;min-height:34px;background:oklch(1 1 0/0.08);color:var(--c-text)" onclick="event.stopPropagation();showCalculator(${g.id})">🧮 Kerroinlaskuri — avaa koko kaava ja säädä tekijöitä</button>`;
+      <button class="btn btn-sm btn-block" style="margin-top:6px" onclick="event.stopPropagation();showCalculator(${g.id})">Kerroinlaskuri — avaa koko kaava ja säädä tekijöitä</button>`;
   }
 
   // Show bets already placed for this game
   const gameBets=bets.filter(b=>b.game_id===g.id);
   let betsHtml='';
   if(gameBets.length){
-    betsHtml='<div style="margin-top:4px;font-size:.65rem;color:var(--c-text-muted)">'+gameBets.map(b=>`<span style="margin-right:8px">🎫 ${b.side.toUpperCase()} ${b.stake.toFixed(0)}€ @ ${b.odds.toFixed(2)}</span>`).join('')+'</div>';
+    betsHtml='<div style="margin-top:4px;font-size:var(--t-sm);color:var(--c-text-muted)">'+gameBets.map(b=>`<span style="margin-right:8px">${b.side.toUpperCase()} ${b.stake.toFixed(0)}€ @ ${b.odds.toFixed(2)}</span>`).join('')+'</div>';
   }
 
   const estimateCell=(side,label)=>{
@@ -1243,22 +965,22 @@ function renderUpcoming(g){
     const{value:est,isOwn}=hockeyEstimate(g.id,side);
     const value=est==null?'':(Math.round(est*10)/10);
     const edge=hockeyEdge(g.id,side);
-    const badge=edge==null?'':`<span class="badge ${edge>0.05?'badge-green':edge>0.03?'badge-yellow':edge<0?'badge-red':'badge-muted'}" style="font-size:.55rem">${edge>0?'+':''}${(edge*100).toFixed(1)}%</span>`;
-    const origin=est==null?'':`<div id="ho-${g.id}-${side}" style="font-size:.52rem;color:var(--c-text-muted)">${isOwn?'✍️ oma':'🤖 malli'}</div>`;
-    return `<div style="padding:6px;border-radius:8px;background:oklch(1 1 0/0.05);text-align:center"><div style="font-size:.65rem;color:var(--c-text-muted)">${label} @ ${price?.toFixed(2)||'—'}</div><input type="number" id="hm-${g.id}-${side}" value="${value}" min="0" max="100" step="0.1" placeholder="%" title="Pohjaluku on mallin arvio — muuta vapaasti. Tyhjennä palauttaaksesi mallin arvion." style="width:70px;margin:4px auto;padding:5px;border-radius:6px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:.75rem;text-align:center" oninput="updateHockeyModel(${g.id},'${side}',this.value)">${origin}<div id="he-${g.id}-${side}" style="font-size:.75rem;font-weight:700;min-height:1.2em">${badge}</div></div>`;
+    const badge=edge==null?'':`<span class="badge ${edge>0.05?'badge-green':edge>0.03?'badge-yellow':edge<0?'badge-red':'badge-muted'}" style="font-size:var(--t-xs)">${edge>0?'+':''}${(edge*100).toFixed(1)}%</span>`;
+    const origin=est==null?'':`<div id="ho-${g.id}-${side}" style="font-size:var(--t-xs);color:var(--c-text-muted)">${isOwn?'oma':'malli'}</div>`;
+    return `<div style="padding:6px;border-radius:8px;background:var(--c-sunken);text-align:center"><div style="font-size:var(--t-sm);color:var(--c-text-muted)">${label} @ ${price?.toFixed(2)||'—'}</div><input type="number" id="hm-${g.id}-${side}" value="${value}" min="0" max="100" step="0.1" placeholder="%" title="Pohjaluku on mallin arvio — muuta vapaasti. Tyhjennä palauttaaksesi mallin arvion." style="width:70px;margin:4px auto;padding:5px;border-radius:6px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:var(--t-md);text-align:center" oninput="updateHockeyModel(${g.id},'${side}',this.value)">${origin}<div id="he-${g.id}-${side}" style="font-size:var(--t-md);font-weight:700;min-height:1.2em">${badge}</div></div>`;
   };
-  const estimateHtml=odds?`<div style="font-size:.65rem;color:var(--c-text-muted);margin-top:8px">✍️ Oma arvio (todennäköisyydet %) — pohjana mallin arvio, muuta vapaasti:</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px">${estimateCell('home','1')}${estimateCell('draw','X')}${estimateCell('away','2')}</div><div style="font-size:.6rem;color:var(--c-text-muted);margin-top:4px">Edge = P(arvio) × kerroin − 1. &gt; 3% 🟡 kandidaatti, &gt; 5% 🟢 vahva signaali. Tyhjennä kenttä palauttaaksesi mallin arvion.</div>`:'';
+  const estimateHtml=odds?`<div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:8px">Oma arvio (todennäköisyydet %) — pohjana mallin arvio, muuta vapaasti:</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px">${estimateCell('home','1')}${estimateCell('draw','X')}${estimateCell('away','2')}</div><div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:4px">Edge = P(arvio) × kerroin − 1. &gt; 3% kandidaatti, &gt; 5% vahva signaali. Tyhjennä kenttä palauttaaksesi mallin arvion.</div>`:'';
 
-  const hintHtml=`<div style="margin-top:6px;font-size:.62rem;color:var(--c-text-muted);line-height:1.55">
-    👆 Klikkaa kerrointa asettaaksesi vedon<br>
-    🏦 ${hockeyOddsMode()==='soft'?'Pehmeä bookkeri':'Veikkaus-tyyli'} — ${hockeyOddsMode()==='soft'?'harjoitteluun jätetty enemmän hajontaa':'tiukempi ja konservatiivisempi hinnoittelu'}<br>
-    ${vf?`💎 edge yli 3 %${vf.edge>0.05?' · vahva signaali':''}`:'⚫ paras edge alle 3 % — ei ylikerrointa'}
+  const hintHtml=`<div style="margin-top:6px;font-size:var(--t-sm);color:var(--c-text-muted);line-height:1.55">
+    Klikkaa kerrointa asettaaksesi vedon<br>
+    ${hockeyOddsMode()==='soft'?'Pehmeä bookkeri':'Veikkaus-tyyli'} — ${hockeyOddsMode()==='soft'?'harjoitteluun jätetty enemmän hajontaa':'tiukempi ja konservatiivisempi hinnoittelu'}<br>
+    ${vf?`edge yli 3 %${vf.edge>0.05?' · vahva signaali':''}`:'paras edge alle 3 % — ei ylikerrointa'}
   </div>`;
   // Ei erillistä footer-nappiriviä: kortin yläreunan 📊 Analyysi-nappi avaa
   // saman buildAnalysis()-syväsukelluksen (tunnusluvut+uutiset+analyysi
   // yhdessä) jota kolme footer-nappia kaikki kutsuivat identtisesti — puhdas
   // duplikaatti joka poistettiin.
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;font-size:.62rem;color:var(--c-text-muted)"><span>Liiga · ${gameDateLabel(g.date)}</span><span>${currentHockeyRound()?.label||''}</span></div><div class="row" style="margin-top:5px"><span class="matchup">${teamLogo(teams.find(t=>t.id===g.home_team_id))}<strong>${teamNameElo(g.home_team_id)}</strong><span class="vs">–</span><strong>${teamNameElo(g.away_team_id)}</strong>${teamLogo(teams.find(t=>t.id===g.away_team_id))}</span><span style="display:flex;gap:4px;align-items:center">${vfHtml}<button class="btn" style="font-size:.68rem;padding:4px 10px;min-height:30px;border-radius:8px;background:var(--c-accent);color:#000;font-weight:700;white-space:nowrap" onclick="event.stopPropagation();showAnalysis(${g.id})">📊 Analyysi</button></span></div>${factorHtml}${ph}${oh}${betsHtml}${estimateHtml}${hintHtml}<div id="betpop-${g.id}" style="display:none;margin-top:4px"></div></div>`;
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;font-size:var(--t-sm);color:var(--c-text-muted)"><span>Liiga · ${gameDateLabel(g.date)}</span><span>${currentHockeyRound()?.label||''}</span></div><div class="row" style="margin-top:5px"><span class="matchup">${teamLogo(teams.find(t=>t.id===g.home_team_id))}<strong>${teamNameElo(g.home_team_id)}</strong><span class="vs">–</span><strong>${teamNameElo(g.away_team_id)}</strong>${teamLogo(teams.find(t=>t.id===g.away_team_id))}</span><span style="display:flex;gap:4px;align-items:center">${vfHtml}<button class="btn btn-sm" onclick="event.stopPropagation();showAnalysis(${g.id})">Analyysi</button></span></div>${factorHtml}${ph}${oh}${betsHtml}${estimateHtml}${hintHtml}<div id="betpop-${g.id}" style="display:none;margin-top:4px"></div></div>`;
 }
 function showAnalysis(gid){analysisGameId=gid;renderRound();scrollTo(0,0)}
 function closeAnalysis(){analysisGameId=null;renderRound()}
@@ -1293,65 +1015,65 @@ function buildCalculator(g){
 
   let html=`<div class="card" style="border:2px solid var(--c-accent);margin-bottom:8px">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-      <button class="btn" style="font-size:.7rem;padding:5px 12px;min-height:32px;background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="closeCalculator()">← Takaisin</button>
-      <span style="font-weight:700;font-size:.9rem">🧮 Kerroinlaskuri</span>
+      <button class="btn btn-sm" onclick="closeCalculator()">← Takaisin</button>
+      <span style="font-weight:700;font-size:var(--t-lg)">Kerroinlaskuri</span>
     </div>
-    <div style="font-size:.78rem;font-weight:600;margin-bottom:2px">${esc(home)} – ${esc(away)}</div>
-    <div style="font-size:.62rem;color:var(--c-text-muted)">Liiga · ${gameDateLabel(g.date)}</div>`;
+    <div style="font-size:var(--t-md);font-weight:600;margin-bottom:2px">${esc(home)} – ${esc(away)}</div>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted)">Liiga · ${gameDateLabel(g.date)}</div>`;
 
   // ─ Vaihe 1: lähtö-Elo ja manuaaliset säädöt
-  html+=`<div style="margin-top:12px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px">
-    <h4 style="font-size:.78rem;margin-bottom:6px">1️⃣ Voimaluvut ja omat tekijät</h4>
-    <div style="font-size:.7rem;line-height:1.9;font-variant-numeric:tabular-nums">
+  html+=`<div style="margin-top:12px;padding:10px;background:var(--c-sunken);border-radius:8px">
+    <h4 style="font-size:var(--t-md);margin-bottom:6px">1 Voimaluvut ja omat tekijät</h4>
+    <div style="font-size:var(--t-sm);line-height:1.9;font-variant-numeric:tabular-nums">
       <div class="row"><span>${esc(home)} kausi-Elo</span><b>${baseHElo.toFixed(0)}</b></div>
-      ${hDelta?`<div class="row" style="color:var(--c-warning)"><span>+ omat tekijät</span><b>${hDelta>0?'+':''}${hDelta}</b></div><div class="row" style="border-top:1px dashed oklch(1 1 0/0.15)"><span><b>= käytetty</b></span><b>${(baseHElo+hDelta).toFixed(0)}</b></div>`:''}
+      ${hDelta?`<div class="row" style="color:var(--c-warning)"><span>+ omat tekijät</span><b>${hDelta>0?'+':''}${hDelta}</b></div><div class="row" style="border-top:1px solid var(--c-line)"><span><b>= käytetty</b></span><b>${(baseHElo+hDelta).toFixed(0)}</b></div>`:''}
       <div class="row" style="margin-top:6px"><span>${esc(away)} kausi-Elo</span><b>${baseAElo.toFixed(0)}</b></div>
-      ${aDelta?`<div class="row" style="color:var(--c-warning)"><span>+ omat tekijät</span><b>${aDelta>0?'+':''}${aDelta}</b></div><div class="row" style="border-top:1px dashed oklch(1 1 0/0.15)"><span><b>= käytetty</b></span><b>${(baseAElo+aDelta).toFixed(0)}</b></div>`:''}
+      ${aDelta?`<div class="row" style="color:var(--c-warning)"><span>+ omat tekijät</span><b>${aDelta>0?'+':''}${aDelta}</b></div><div class="row" style="border-top:1px solid var(--c-line)"><span><b>= käytetty</b></span><b>${(baseAElo+aDelta).toFixed(0)}</b></div>`:''}
     </div>`;
 
   html+=`<div style="margin-top:10px">
-    <div style="font-size:.68rem;font-weight:600;margin-bottom:4px">Vaikuttavat tekijät</div>`;
+    <div style="font-size:var(--t-sm);font-weight:600;margin-bottom:4px">Vaikuttavat tekijät</div>`;
   if(factors.length){
-    html+=factors.map(f=>`<div class="row" style="font-size:.68rem;padding:5px 8px;margin-bottom:4px;background:oklch(1 1 0/0.05);border-radius:6px">
-      <span>${f.team==='home'?'🏠':'✈️'} ${esc(f.label)}</span>
+    html+=factors.map(f=>`<div class="row" style="font-size:var(--t-sm);padding:5px 8px;margin-bottom:4px;background:var(--c-sunken);border-radius:6px">
+      <span>${f.team==='home'?'':''} ${esc(f.label)}</span>
       <span style="display:flex;gap:8px;align-items:center">
         <b style="color:${f.delta>0?'var(--c-success)':'var(--c-danger)'}">${f.delta>0?'+':''}${f.delta} Elo</b>
-        <button class="btn btn-danger" style="font-size:.55rem;padding:2px 7px;min-height:24px;border-radius:12px" onclick="removeHockeyFactor(${g.id},${f.id})">✕</button>
+        <button class="btn btn-sm btn-danger" onclick="removeHockeyFactor(${g.id},${f.id})">✕</button>
       </span></div>`).join('');
   }else{
-    html+=`<div style="font-size:.65rem;color:var(--c-text-muted);padding:6px 0">Ei omia tekijöitä. Malli käyttää pelkkiä kausi-Elo-lukuja.</div>`;
+    html+=`<div style="font-size:var(--t-sm);color:var(--c-text-muted);padding:6px 0">Ei omia tekijöitä. Malli käyttää pelkkiä kausi-Elo-lukuja.</div>`;
   }
   html+=`<div style="margin-top:8px;padding:8px;border:1.5px dashed var(--c-accent);border-radius:8px">
-    <div style="font-size:.65rem;color:var(--c-text-muted);margin-bottom:6px">Lisää tieto jota mallilla ei ole. Valitse tutkimuksen valmis tekijä tai kirjoita oma:</div>
-    <select onchange="applyFactorPreset(${g.id},this.value);this.selectedIndex=0" style="width:100%;min-height:38px;border-radius:6px;border:1px solid oklch(1 1 0/0.15);background:var(--c-bg);color:var(--c-text);padding:6px;font-size:.7rem;margin-bottom:6px">
-      <option value="">📋 Valitse tutkimuksesta…</option>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-bottom:6px">Lisää tieto jota mallilla ei ole. Valitse tutkimuksen valmis tekijä tai kirjoita oma:</div>
+    <select onchange="applyFactorPreset(${g.id},this.value);this.selectedIndex=0" style="width:100%;min-height:38px;border-radius:6px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-text);padding:6px;font-size:var(--t-sm);margin-bottom:6px">
+      <option value="">Valitse tutkimuksesta…</option>
       ${ELO_FACTOR_PRESETS.map((p,i)=>`<option value="${i}">${p.delta>0?'+':''}${p.delta} · ${esc(p.label)} (${esc(p.range)})</option>`).join('')}
     </select>
-    <input type="text" id="factor-label-${g.id}" placeholder="esim. Ykkösmaalivahti loukkaantunut" style="width:100%;min-height:38px;padding:7px 10px;border-radius:6px;border:1px solid oklch(1 1 0/0.15);background:var(--c-bg);color:var(--c-text);font-size:.72rem;margin-bottom:6px">
+    <input type="text" id="factor-label-${g.id}" placeholder="esim. Ykkösmaalivahti loukkaantunut" style="width:100%;min-height:38px;padding:7px 10px;border-radius:6px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-text);font-size:var(--t-sm);margin-bottom:6px">
     <div style="display:flex;gap:6px">
-      <select id="factor-team-${g.id}" style="flex:1;min-height:38px;border-radius:6px;border:1px solid oklch(1 1 0/0.15);background:var(--c-bg);color:var(--c-text);padding:6px;font-size:.7rem">
-        <option value="home">🏠 ${esc(home)}</option>
-        <option value="away">✈️ ${esc(away)}</option>
+      <select id="factor-team-${g.id}" style="flex:1;min-height:38px;border-radius:6px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-text);padding:6px;font-size:var(--t-sm)">
+        <option value="home">${esc(home)}</option>
+        <option value="away">${esc(away)}</option>
       </select>
-      <input type="number" id="factor-delta-${g.id}" placeholder="Elo ±" step="5" style="width:90px;min-height:38px;padding:6px;border-radius:6px;border:1px solid oklch(1 1 0/0.15);background:var(--c-bg);color:var(--c-text);font-size:.72rem;text-align:center">
-      <button class="btn btn-primary" style="font-size:.68rem;padding:6px 12px;min-height:38px" onclick="addHockeyFactor(${g.id})">➕ Lisää</button>
+      <input type="number" id="factor-delta-${g.id}" placeholder="Elo ±" step="5" style="width:90px;min-height:38px;padding:6px;border-radius:6px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-text);font-size:var(--t-sm);text-align:center">
+      <button class="btn btn-sm btn-primary" onclick="addHockeyFactor(${g.id})">Lisää</button>
     </div>
-    <div style="font-size:.58rem;color:var(--c-text-muted);margin-top:6px;line-height:1.5">Esivalinnan luku on vaihteluvälin keskikohta — muuta se vapaasti. Takaisin kokoonpanoon = positiivinen luku.</div>
+    <div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:6px;line-height:1.5">Esivalinnan luku on vaihteluvälin keskikohta — muuta se vapaasti. Takaisin kokoonpanoon = positiivinen luku.</div>
   </div>`;
 
   // Tutkimuksen taulukko referenssiksi + sen oma varoitus
   html+=`<details style="margin-top:8px">
-    <summary style="font-size:.66rem;color:var(--c-accent);cursor:pointer;padding:4px 0">📚 Tutkimuksen Elo-vaikutustaulukko (SM-liiga Elo-malli)</summary>
+    <summary style="font-size:var(--t-sm);color:var(--c-accent);cursor:pointer;padding:4px 0">Tutkimuksen Elo-vaikutustaulukko (SM-liiga Elo-malli)</summary>
     <div class="scroller" style="overflow-x:auto;margin-top:6px">
-      <table style="width:100%;border-collapse:collapse;font-size:.62rem">
+      <table style="width:100%;border-collapse:collapse;font-size:var(--t-sm)">
         <tr style="color:var(--c-text-muted);text-align:left"><th style="padding:3px 6px">Tekijä</th><th style="padding:3px 6px;text-align:right">Vaikutus</th><th style="padding:3px 6px">Huomio</th></tr>
         <tr><td style="padding:3px 6px">Kotietu <span style="color:var(--c-text-muted)">(mallissa jo)</span></td><td style="padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums">+35…+50</td><td style="padding:3px 6px;color:var(--c-text-muted)">Vakio joka kotiottelussa — malli käyttää +${HADV}</td></tr>
         <tr><td style="padding:3px 6px">Maaliero / xG-ero <span style="color:var(--c-text-muted)">(mallissa jo)</span></td><td style="padding:3px 6px;text-align:right">perusajuri</td><td style="padding:3px 6px;color:var(--c-text-muted)">Ohjaa Elo-lukua itseään</td></tr>
-        ${ELO_FACTOR_PRESETS.map(p=>`<tr style="border-top:1px solid oklch(1 1 0/0.06)"><td style="padding:3px 6px">${esc(p.label)}</td><td style="padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums;color:${p.delta>0?'var(--c-success)':'var(--c-danger)'}">${esc(p.range)}</td><td style="padding:3px 6px;color:var(--c-text-muted)">${esc(p.note)}</td></tr>`).join('')}
+        ${ELO_FACTOR_PRESETS.map(p=>`<tr style="border-top:1px solid var(--c-line)"><td style="padding:3px 6px">${esc(p.label)}</td><td style="padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums;color:${p.delta>0?'var(--c-success)':'var(--c-danger)'}">${esc(p.range)}</td><td style="padding:3px 6px;color:var(--c-text-muted)">${esc(p.note)}</td></tr>`).join('')}
       </table>
     </div>
-    <div style="font-size:.6rem;color:var(--c-warning);margin-top:6px;line-height:1.6">
-      ⚠️ Tutkimuksen oma varoitus: lukuarvot pohjautuvat NHL:n Elo-malleihin
+    <div style="font-size:var(--t-xs);color:var(--c-warning);margin-top:6px;line-height:1.6">
+      Tutkimuksen oma varoitus: lukuarvot pohjautuvat NHL:n Elo-malleihin
       (FiveThirtyEight, Hockey Alchemy) eivätkä ole SM-liigalle validoituja.
       Ne ovat lähtöarvoja, jotka pitäisi kalibroida omalla otoksella
       (Elo-ero + tapahtumat + toteutunut lopputulos).
@@ -1360,9 +1082,9 @@ function buildCalculator(g){
 
   // Maaliodottama omana vaiheena
   const xgc=hockeyExpectedGoals(g);
-  html+=`<div style="margin-top:8px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px">
-    <h4 style="font-size:.78rem;margin-bottom:6px">🥅 Maaliodottama</h4>
-    <div style="font-size:.68rem;color:var(--c-text-muted);line-height:1.85">
+  html+=`<div style="margin-top:8px;padding:10px;background:var(--c-sunken);border-radius:8px">
+    <h4 style="font-size:var(--t-md);margin-bottom:6px">Maaliodottama</h4>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);line-height:1.85">
       ${xgc.played>0
         ? `Hyökkäysvoima ja vastustajan puolustus keskiarvoistettuna, kotietu ×${LIIGA_HOME_GOAL_EDGE}:<br>
            <b>${esc(home)} ${xgc.home.toFixed(2)}</b> – <b>${xgc.away.toFixed(2)} ${esc(away)}</b> · yhteensä <b>${xgc.total.toFixed(2)}</b><br>
@@ -1372,23 +1094,23 @@ function buildCalculator(g){
   </div></div>`;
 
   // ─ Vaihe 2: kaava
-  html+=`<div style="margin-top:8px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px">
-    <h4 style="font-size:.78rem;margin-bottom:6px">2️⃣ Todennäköisyyskaava</h4>
-    <div style="font-size:.68rem;color:var(--c-text-muted);line-height:1.85">
+  html+=`<div style="margin-top:8px;padding:10px;background:var(--c-sunken);border-radius:8px">
+    <h4 style="font-size:var(--t-md);margin-bottom:6px">2 Todennäköisyyskaava</h4>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);line-height:1.85">
       Kotietu H = <b>${HADV}</b> Elo-pistettä (Liigassa ~55 % kotivoittoja)<br>
       Kokonaisero = (${(baseHElo+hDelta).toFixed(0)} + ${HADV}) − ${(baseAElo+aDelta).toFixed(0)} = <b style="color:${totalDiff>0?'var(--c-success)':'var(--c-danger)'}">${totalDiff>0?'+':''}${totalDiff.toFixed(0)} pt</b><br><br>
       <b>P(koti, raaka)</b> = 1 / (1 + 10<sup>−${totalDiff.toFixed(0)}/400</sup>) = <b>${((1/(1+Math.pow(10,-totalDiff/400)))*100).toFixed(1)} %</b><br>
       <b>P(tasapeli)</b> = max(12 %, 26 % − |${totalDiff.toFixed(0)}|/1500) = <b>${(adj.draw*100).toFixed(1)} %</b><br>
       <span style="color:var(--c-text-muted)">Raaka kotivoitto skaalataan (1 − tasapeli):llä, jolloin summa on aina tasan 1.</span>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;text-align:center;font-size:.7rem">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;text-align:center;font-size:var(--t-sm)">
       ${['home','draw','away'].map((s,i)=>{
         const label=['1','X','2'][i];
         const changed=Math.abs(adj[s]-baseProbs[s])>0.0005;
-        return `<div style="padding:6px;border-radius:6px;background:oklch(1 1 0/0.06)">
-          <div style="color:var(--c-text-muted);font-size:.62rem">${label}</div>
-          <div style="font-weight:800;font-size:.85rem">${(adj[s]*100).toFixed(1)} %</div>
-          ${changed?`<div style="font-size:.55rem;color:var(--c-warning)">oli ${(baseProbs[s]*100).toFixed(1)} %</div>`:''}
+        return `<div style="padding:6px;border-radius:6px;background:var(--c-sunken)">
+          <div style="color:var(--c-text-muted);font-size:var(--t-sm)">${label}</div>
+          <div style="font-weight:800;font-size:var(--t-md)">${(adj[s]*100).toFixed(1)} %</div>
+          ${changed?`<div style="font-size:var(--t-xs);color:var(--c-warning)">oli ${(baseProbs[s]*100).toFixed(1)} %</div>`:''}
         </div>`;
       }).join('')}
     </div>
@@ -1396,9 +1118,9 @@ function buildCalculator(g){
 
   // ─ Vaihe 3: odotusarvo per toimisto
   if(bkRows.length&&odds){
-    html+=`<div style="margin-top:8px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px">
-      <h4 style="font-size:.78rem;margin-bottom:4px">3️⃣ Odotusarvo per kerroin</h4>
-      <div style="font-size:.65rem;color:var(--c-text-muted);margin-bottom:8px">Odotusarvo = P(arvio) × kerroin − 1. Kertoimet <b>eivät</b> muutu tekijöistä — markkina ei tiedä niistä, ja juuri siitä erosta arvo syntyy.${['home','draw','away'].some(s=>hockeyEstimate(g.id,s).isOwn)?' <b style="color:var(--c-warning)">Käytössä on oma arviosi, ei mallin.</b>':''}</div>
+    html+=`<div style="margin-top:8px;padding:10px;background:var(--c-sunken);border-radius:8px">
+      <h4 style="font-size:var(--t-md);margin-bottom:4px">3 Odotusarvo per kerroin</h4>
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-bottom:8px">Odotusarvo = P(arvio) × kerroin − 1. Kertoimet <b>eivät</b> muutu tekijöistä — markkina ei tiedä niistä, ja juuri siitä erosta arvo syntyy.${['home','draw','away'].some(s=>hockeyEstimate(g.id,s).isOwn)?' <b style="color:var(--c-warning)">Käytössä on oma arviosi, ei mallin.</b>':''}</div>
       <div class="odds-list">
         <div class="odds-row odds-head"><span>Toimisto</span><span>1</span><span>X</span><span>2</span></div>
         ${bkRows.map(r=>{
@@ -1411,12 +1133,12 @@ function buildCalculator(g){
           return `<div class="odds-row"><span class="bk-name">${esc(r.bookmaker)}</span>${cell('home',r.home_odds)}${cell('draw',r.draw_odds)}${cell('away',r.away_odds)}</div>`;
         }).join('')}
       </div>
-      <div style="font-size:.62rem;color:var(--c-text-muted);margin-top:8px;line-height:2">
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:8px;line-height:2">
         Ruudun tausta = vetosuositus, teksti = odotusarvon tarkka luku.<br>
-        <span class="bk-odds" style="display:inline-flex;padding:1px 7px;min-height:0;font-size:.6rem">musta</span> ei suositusta (alle 3 %, mallin virherajojen sisällä tai negatiivinen)<br>
-        <span class="bk-odds value-candidate" style="display:inline-flex;padding:1px 7px;min-height:0;font-size:.6rem">keltainen</span> kandidaatti, yli 3 %<br>
-        <span class="bk-odds value-strong" style="display:inline-flex;padding:1px 7px;min-height:0;font-size:.6rem">vihreä</span> vahva signaali, yli 5 %<br>
-        <span class="bk-odds value-elite" style="display:inline-flex;padding:1px 7px;min-height:0;font-size:.6rem">kultainen</span> poikkeuksellinen, yli 8 % — epäile ensin mallia, ei markkinaa
+        <span class="bk-odds" style="display:inline-flex;padding:1px 7px;min-height:0;font-size:var(--t-xs)">musta</span> ei suositusta (alle 3 %, mallin virherajojen sisällä tai negatiivinen)<br>
+        <span class="bk-odds value-candidate" style="display:inline-flex;padding:1px 7px;min-height:0;font-size:var(--t-xs)">keltainen</span> kandidaatti, yli 3 %<br>
+        <span class="bk-odds value-strong" style="display:inline-flex;padding:1px 7px;min-height:0;font-size:var(--t-xs)">vihreä</span> vahva signaali, yli 5 %<br>
+        <span class="bk-odds value-elite" style="display:inline-flex;padding:1px 7px;min-height:0;font-size:var(--t-xs)">kultainen</span> poikkeuksellinen, yli 8 % — epäile ensin mallia, ei markkinaa
       </div>
     </div>`;
   }
@@ -1456,12 +1178,12 @@ function buildAnalysis(g){
   }
   const injuries=news.filter(e=>e.confidence>0.5&&(e.team_id===g.home_team_id||e.team_id===g.away_team_id));
   let html='';
-  html+=`<div class="card" style="border:2px solid var(--c-accent);margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><button class="btn" style="font-size:.7rem;padding:5px 12px;min-height:32px;background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="closeAnalysis()">← Takaisin kierrokseen</button><span style="font-weight:700;font-size:.9rem">📊 ${home} vs ${away}</span></div>`;
-  html+=`<div style="margin-bottom:10px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px"><h4 style="font-size:.8rem;margin-bottom:6px">📚 Dynaamiset kausitunnusluvut</h4><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.72rem"><div style="padding:6px 8px;background:oklch(1 1 0/0.05);border-radius:8px"><div style="font-weight:700;margin-bottom:3px">${home}</div><div>Ottelut: <b>${hR?.played||0}</b></div><div>Saldo: <b>${hRecord}</b></div><div>Maalit: <b>${hGoals}</b></div><div>Laukaukset: <b>${hShots}</b></div><div>Elo Δ: <b style="color:${hEloDelta>=0?'var(--c-success)':'var(--c-danger)'}">${hEloDelta>=0?'+':''}${hEloDelta.toFixed(1)}</b></div><div>PDO Δ: <b style="color:${hPdoDelta>=0?'var(--c-success)':'var(--c-danger)'}">${hPdoDelta>=0?'+':''}${hPdoDelta.toFixed(1)}</b></div></div><div style="padding:6px 8px;background:oklch(1 1 0/0.05);border-radius:8px"><div style="font-weight:700;margin-bottom:3px">${away}</div><div>Ottelut: <b>${aR?.played||0}</b></div><div>Saldo: <b>${aRecord}</b></div><div>Maalit: <b>${aGoals}</b></div><div>Laukaukset: <b>${aShots}</b></div><div>Elo Δ: <b style="color:${aEloDelta>=0?'var(--c-success)':'var(--c-danger)'}">${aEloDelta>=0?'+':''}${aEloDelta.toFixed(1)}</b></div><div>PDO Δ: <b style="color:${aPdoDelta>=0?'var(--c-success)':'var(--c-danger)'}">${aPdoDelta>=0?'+':''}${aPdoDelta.toFixed(1)}</b></div></div></div><div style="font-size:.66rem;color:var(--c-text-muted);margin-top:6px">${esc(hR?.notes||'')} · ${esc(aR?.notes||'')}</div></div>`;
+  html+=`<div class="card" style="border:2px solid var(--c-accent);margin-bottom:8px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><button class="btn btn-sm" onclick="closeAnalysis()">← Takaisin kierrokseen</button><span style="font-weight:700;font-size:var(--t-lg)">${home} vs ${away}</span></div>`;
+  html+=`<div style="margin-bottom:10px;padding:10px;background:var(--c-sunken);border-radius:8px"><h4 style="font-size:var(--t-md);margin-bottom:6px">Dynaamiset kausitunnusluvut</h4><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:var(--t-sm)"><div style="padding:6px 8px;background:var(--c-sunken);border-radius:8px"><div style="font-weight:700;margin-bottom:3px">${home}</div><div>Ottelut: <b>${hR?.played||0}</b></div><div>Saldo: <b>${hRecord}</b></div><div>Maalit: <b>${hGoals}</b></div><div>Laukaukset: <b>${hShots}</b></div><div>Elo Δ: <b style="color:${hEloDelta>=0?'var(--c-success)':'var(--c-danger)'}">${hEloDelta>=0?'+':''}${hEloDelta.toFixed(1)}</b></div><div>PDO Δ: <b style="color:${hPdoDelta>=0?'var(--c-success)':'var(--c-danger)'}">${hPdoDelta>=0?'+':''}${hPdoDelta.toFixed(1)}</b></div></div><div style="padding:6px 8px;background:var(--c-sunken);border-radius:8px"><div style="font-weight:700;margin-bottom:3px">${away}</div><div>Ottelut: <b>${aR?.played||0}</b></div><div>Saldo: <b>${aRecord}</b></div><div>Maalit: <b>${aGoals}</b></div><div>Laukaukset: <b>${aShots}</b></div><div>Elo Δ: <b style="color:${aEloDelta>=0?'var(--c-success)':'var(--c-danger)'}">${aEloDelta>=0?'+':''}${aEloDelta.toFixed(1)}</b></div><div>PDO Δ: <b style="color:${aPdoDelta>=0?'var(--c-success)':'var(--c-danger)'}">${aPdoDelta>=0?'+':''}${aPdoDelta.toFixed(1)}</b></div></div></div><div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:6px">${esc(hR?.notes||'')} · ${esc(aR?.notes||'')}</div></div>`;
   // Section 1: Elo comparison + formula
-  html+=`<div style="margin-bottom:10px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px"><h4 style="font-size:.8rem;margin-bottom:6px">📈 Elo-voimaestimaatti & voittotodennäköisyys</h4>
-    <div class="row" style="font-size:.75rem;margin:4px 0"><span>${home}: <b>${hElo.toFixed(0)}</b></span><span>${away}: <b>${aElo.toFixed(0)}</b></span></div>
-    <div style="font-size:.7rem;color:var(--c-text-muted);line-height:1.7;margin-top:4px">
+  html+=`<div style="margin-bottom:10px;padding:10px;background:var(--c-sunken);border-radius:8px"><h4 style="font-size:var(--t-md);margin-bottom:6px">Elo-voimaestimaatti & voittotodennäköisyys</h4>
+    <div class="row" style="font-size:var(--t-md);margin:4px 0"><span>${home}: <b>${hElo.toFixed(0)}</b></span><span>${away}: <b>${aElo.toFixed(0)}</b></span></div>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);line-height:1.7;margin-top:4px">
       ΔElo = ${hElo.toFixed(0)} − ${aElo.toFixed(0)} = <b style="color:${eloDiff>0?'var(--c-success)':'var(--c-danger)'}">${eloDiff>0?'+':''}${eloDiff.toFixed(0)} pt</b> (${eloDiff>0?home:away} hyväksi)<br>
       + kotietu H = ${hAdv} pt → kokonaisero = <b>${Math.abs(totalDiff).toFixed(0)} pt</b><br>
       <br><b>Kaava:</b> P(koti) = 1 / (1 + 10<sup>−(R<sub>K</sub>+H−R<sub>V</sub>)/400</sup>)<br>
@@ -1471,52 +1193,52 @@ function buildAnalysis(g){
       P(vieras) = 1 − P(koti) − P(taso) = <b>${(pAway*100).toFixed(1)}%</b>
     </div>
     <div class="progress-bar" style="margin-top:6px;height:8px"><span class="progress-fill fill-home" style="width:${(pHome*100).toFixed(0)}%"></span><span class="progress-fill fill-draw" style="width:${(pDraw*100).toFixed(0)}%"></span><span class="progress-fill fill-away" style="width:${(pAway*100).toFixed(0)}%"></span></div>
-    <div style="display:flex;justify-content:space-between;font-size:.65rem;color:var(--c-text-muted);margin-top:2px"><span>1: ${(pHome*100).toFixed(1)}%</span><span>X: ${(pDraw*100).toFixed(1)}%</span><span>2: ${(pAway*100).toFixed(1)}%</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:var(--t-sm);color:var(--c-text-muted);margin-top:2px"><span>1: ${(pHome*100).toFixed(1)}%</span><span>X: ${(pDraw*100).toFixed(1)}%</span><span>2: ${(pAway*100).toFixed(1)}%</span></div>
   </div>`;
   // Section 2: PDO
-  html+=`<div style="margin-bottom:10px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px"><h4 style="font-size:.8rem;margin-bottom:6px">📉 PDO — yli-/alisuoritusindikaattori</h4>
-    <div class="row" style="font-size:.75rem"><span>${home}: <b>${hPdo.toFixed(1)}</b> <span class="badge ${hPdo>102?'badge-green':hPdo<98?'badge-red':'badge-muted'}" style="font-size:.55rem">${hPdo>102?'Ylisuorittaa':hPdo<98?'Alisuorittaa':'Normaali'}</span></span><span>${away}: <b>${aPdo.toFixed(1)}</b> <span class="badge ${aPdo>102?'badge-green':aPdo<98?'badge-red':'badge-muted'}" style="font-size:.55rem">${aPdo>102?'Ylisuorittaa':aPdo<98?'Alisuorittaa':'Normaali'}</span></span></div>
-    <div style="font-size:.7rem;color:var(--c-text-muted);margin-top:4px"><b>PDO = LS% + SV%</b> (laukaisuprosentti + torjuntaprosentti). Liigan keskiarvo ≈ 100.<br>Yli 102 → joukkue ylisuorittaa (todennäköinen notkahdus tulossa). Alle 98 → alisuorittaa (todennäköinen nousu).<br>PDO regressoituu <b>aina</b> kohti 100 — kyseessä on tilastollinen väistämättömyys, ei mielipide.</div>
+  html+=`<div style="margin-bottom:10px;padding:10px;background:var(--c-sunken);border-radius:8px"><h4 style="font-size:var(--t-md);margin-bottom:6px">PDO — yli-/alisuoritusindikaattori</h4>
+    <div class="row" style="font-size:var(--t-md)"><span>${home}: <b>${hPdo.toFixed(1)}</b> <span class="badge ${hPdo>102?'badge-green':hPdo<98?'badge-red':'badge-muted'}" style="font-size:var(--t-xs)">${hPdo>102?'Ylisuorittaa':hPdo<98?'Alisuorittaa':'Normaali'}</span></span><span>${away}: <b>${aPdo.toFixed(1)}</b> <span class="badge ${aPdo>102?'badge-green':aPdo<98?'badge-red':'badge-muted'}" style="font-size:var(--t-xs)">${aPdo>102?'Ylisuorittaa':aPdo<98?'Alisuorittaa':'Normaali'}</span></span></div>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:4px"><b>PDO = LS% + SV%</b> (laukaisuprosentti + torjuntaprosentti). Liigan keskiarvo ≈ 100.<br>Yli 102 → joukkue ylisuorittaa (todennäköinen notkahdus tulossa). Alle 98 → alisuorittaa (todennäköinen nousu).<br>PDO regressoituu <b>aina</b> kohti 100 — kyseessä on tilastollinen väistämättömyys, ei mielipide.</div>
   </div>`;
   // Section 3: Edge & value
   if(odds){
-    html+=`<div style="margin-bottom:10px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px"><h4 style="font-size:.8rem;margin-bottom:6px">💰 Edge — missä markkina on väärässä?</h4>
-      <div style="font-size:.7rem;color:var(--c-text-muted);margin-bottom:6px">Markkinan marginaali: <b>${margin}%</b> (kirjanpitäjän kate). Implikoitu tn = (1/kerroin) / sum(1/kertoimet).</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:.7rem;text-align:center">
-        <div style="padding:4px;border-radius:4px;background:oklch(1 1 0/0.06)"><b>1 (${odds.home_odds.toFixed(1)})</b><br><span style="font-size:.6rem">Impl: ${(ipHome*100).toFixed(1)}%</span><br><span style="font-size:.6rem">Malli: ${(pHome*100).toFixed(1)}%</span><br><span style="font-weight:700;color:${edgeHome>0.03?'var(--c-success)':'var(--c-danger)'}">Edge: ${(edgeHome*100).toFixed(1)}%</span></div>
-        <div style="padding:4px;border-radius:4px;background:oklch(1 1 0/0.06)"><b>X (${odds.draw_odds.toFixed(1)})</b><br><span style="font-size:.6rem">Impl: ${(ipDraw*100).toFixed(1)}%</span><br><span style="font-size:.6rem">Malli: ${(pDraw*100).toFixed(1)}%</span><br><span style="font-weight:700;color:${edgeDraw>0.03?'var(--c-success)':'var(--c-danger)'}">Edge: ${(edgeDraw*100).toFixed(1)}%</span></div>
-        <div style="padding:4px;border-radius:4px;background:oklch(1 1 0/0.06)"><b>2 (${odds.away_odds.toFixed(1)})</b><br><span style="font-size:.6rem">Impl: ${(ipAway*100).toFixed(1)}%</span><br><span style="font-size:.6rem">Malli: ${(pAway*100).toFixed(1)}%</span><br><span style="font-weight:700;color:${edgeAway>0.03?'var(--c-success)':'var(--c-danger)'}">Edge: ${(edgeAway*100).toFixed(1)}%</span></div>
+    html+=`<div style="margin-bottom:10px;padding:10px;background:var(--c-sunken);border-radius:8px"><h4 style="font-size:var(--t-md);margin-bottom:6px">Edge — missä markkina on väärässä?</h4>
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-bottom:6px">Markkinan marginaali: <b>${margin}%</b> (kirjanpitäjän kate). Implikoitu tn = (1/kerroin) / sum(1/kertoimet).</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:var(--t-sm);text-align:center">
+        <div style="padding:4px;border-radius:4px;background:var(--c-sunken)"><b>1 (${odds.home_odds.toFixed(1)})</b><br><span style="font-size:var(--t-xs)">Impl: ${(ipHome*100).toFixed(1)}%</span><br><span style="font-size:var(--t-xs)">Malli: ${(pHome*100).toFixed(1)}%</span><br><span style="font-weight:700;color:${edgeHome>0.03?'var(--c-success)':'var(--c-danger)'}">Edge: ${(edgeHome*100).toFixed(1)}%</span></div>
+        <div style="padding:4px;border-radius:4px;background:var(--c-sunken)"><b>X (${odds.draw_odds.toFixed(1)})</b><br><span style="font-size:var(--t-xs)">Impl: ${(ipDraw*100).toFixed(1)}%</span><br><span style="font-size:var(--t-xs)">Malli: ${(pDraw*100).toFixed(1)}%</span><br><span style="font-weight:700;color:${edgeDraw>0.03?'var(--c-success)':'var(--c-danger)'}">Edge: ${(edgeDraw*100).toFixed(1)}%</span></div>
+        <div style="padding:4px;border-radius:4px;background:var(--c-sunken)"><b>2 (${odds.away_odds.toFixed(1)})</b><br><span style="font-size:var(--t-xs)">Impl: ${(ipAway*100).toFixed(1)}%</span><br><span style="font-size:var(--t-xs)">Malli: ${(pAway*100).toFixed(1)}%</span><br><span style="font-weight:700;color:${edgeAway>0.03?'var(--c-success)':'var(--c-danger)'}">Edge: ${(edgeAway*100).toFixed(1)}%</span></div>
       </div>
-      <div style="font-size:.7rem;color:var(--c-text-muted);margin-top:6px"><b>Edge = P(malli) × kerroin − 1.</b> Positiivinen arvo = markkina aliarvioi kohteen tilastollista todennäköisyyttä.<br>⏺️ Edge > 3% → ylikerroinkandidaatti 🟡<br>⏺️ Edge > 5% → vahva signaali 🟢<br>⏺️ Edge < 0% → markkina yliarvioi, ei vetoa 🔴</div>
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:6px"><b>Edge = P(malli) × kerroin − 1.</b> Positiivinen arvo = markkina aliarvioi kohteen tilastollista todennäköisyyttä.<br>Edge > 3% → ylikerroinkandidaatti <br>Edge > 5% → vahva signaali <br>Edge < 0% → markkina yliarvioi, ei vetoa </div>
     </div>`;
   }
   // Section 4: Injuries
   if(injuries.length){
-    html+=`<div style="margin-bottom:10px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px"><h4 style="font-size:.8rem;margin-bottom:6px">🤕 Loukkaantumiset & tapahtumat</h4>`;
+    html+=`<div style="margin-bottom:10px;padding:10px;background:var(--c-sunken);border-radius:8px"><h4 style="font-size:var(--t-md);margin-bottom:6px">Loukkaantumiset & tapahtumat</h4>`;
     injuries.forEach(e=>{
       const t=teamName(e.team_id);const typeLabel=e.event_type==='injury'?'Loukkaantuminen':e.event_type==='hot_streak'?'Kuuma putki':e.event_type==='lineup_change'?'Kokoonpanomuutos':e.event_type==='bench'?'Penkitys':e.event_type;
-      html+=`<div style="font-size:.7rem;padding:4px 0;border-bottom:1px dashed oklch(1 1 0/0.1)"><b>${t}</b>: ${typeLabel} (varmuus ${(e.confidence*100).toFixed(0)}%)<br><span style="color:var(--c-text-muted);font-size:.6rem">Lähde: ${e.source_url||newsSources[Math.floor(Math.random()*newsSources.length)]}</span></div>`;
+      html+=`<div style="font-size:var(--t-sm);padding:4px 0;border-bottom:1px solid var(--c-line)"><b>${t}</b>: ${typeLabel} (varmuus ${(e.confidence*100).toFixed(0)}%)<br><span style="color:var(--c-text-muted);font-size:var(--t-xs)">Lähde: ${e.source_url||newsSources[Math.floor(Math.random()*newsSources.length)]}</span></div>`;
     });
     html+='</div>';
   }
   // Section 5: News sources reference
-  html+=`<div style="margin-bottom:10px;padding:10px;background:oklch(1 1 0/0.04);border-radius:8px"><h4 style="font-size:.8rem;margin-bottom:6px">📰 Seuratut tietolähteet</h4>
-    <div style="font-size:.65rem;color:var(--c-text-muted);line-height:1.6">${newsSources.map(s=>`<div>📎 ${s}</div>`).join('')}</div>
-    <div style="font-size:.65rem;color:var(--c-text-muted);margin-top:4px">Uutisikkuna: jos high-confidence-uutinen (< 30 min vanha) eikä kerroin ole liikkunut → informaatioylivoima markkinaan nähden.</div>
+  html+=`<div style="margin-bottom:10px;padding:10px;background:var(--c-sunken);border-radius:8px"><h4 style="font-size:var(--t-md);margin-bottom:6px">Seuratut tietolähteet</h4>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);line-height:1.6">${newsSources.map(s=>`<div>${s}</div>`).join('')}</div>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:4px">Uutisikkuna: jos high-confidence-uutinen (< 30 min vanha) eikä kerroin ole liikkunut → informaatioylivoima markkinaan nähden.</div>
   </div>`;
   // Section 6: What a pro bettor tracks
-  html+=`<div style="padding:10px;background:oklch(1 1 0/0.04);border-radius:8px"><h4 style="font-size:.8rem;margin-bottom:6px">🧠 Mitä ammattimainen vedonlyöjä seuraa?</h4>
-    <div style="font-size:.65rem;color:var(--c-text-muted);line-height:1.7">
-      <div>🏒 <b>Elo</b> — pitkän aikavälin voimaestimaatti, reagoi hitaasti (K=32). Paras perusmittari.</div>
-      <div>📉 <b>PDO</b> — paljastaa tilapäisen yli-/alisuorituksen. Keskiarvoon regressoituva.</div>
-      <div>🔥 <b>Z-score</b> — pelaajan nykykunto vs. kauden keskiarvo. |z| > 1.5 = poikkeava.</div>
-      <div>💎 <b>Edge</b> — mallin ja markkinan välinen ero. Positiivinen = vedonlyöntiarvoa.</div>
-      <div>🤕 <b>Loukkaantumiset</b> — avainpelaajan puutos muuttaa joukkueen dynamiikkaa.</div>
-      <div>🏠 <b>Kotietu</b> — Liigassa noin 55% kotivoittoja. +30–50 Elo-pisteen arvoinen.</div>
-      <div>⏱️ <b>Otteluruuhka</b> — back-to-back-pelit heikentävät suoritusta.</div>
-      <div>📊 <b>Laukausmäärät</b> — Corsi/Fenwick (ei vielä tässä versiossa).</div>
-      <div>💰 <b>Kelly-kriteeri</b> — optimipanos = (bp−q)/b. Murto-Kelly (25–50%) käytännössä.</div>
-      <div>🔄 <b>Markkinaliikkeet</b> — mihin suuntaan kerroin liikkuu ennen peliä?</div>
+  html+=`<div style="padding:10px;background:var(--c-sunken);border-radius:8px"><h4 style="font-size:var(--t-md);margin-bottom:6px">Mitä ammattimainen vedonlyöjä seuraa?</h4>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);line-height:1.7">
+      <div><b>Elo</b> — pitkän aikavälin voimaestimaatti, reagoi hitaasti (K=32). Paras perusmittari.</div>
+      <div><b>PDO</b> — paljastaa tilapäisen yli-/alisuorituksen. Keskiarvoon regressoituva.</div>
+      <div><b>Z-score</b> — pelaajan nykykunto vs. kauden keskiarvo. |z| > 1.5 = poikkeava.</div>
+      <div><b>Edge</b> — mallin ja markkinan välinen ero. Positiivinen = vedonlyöntiarvoa.</div>
+      <div><b>Loukkaantumiset</b> — avainpelaajan puutos muuttaa joukkueen dynamiikkaa.</div>
+      <div><b>Kotietu</b> — Liigassa noin 55% kotivoittoja. +30–50 Elo-pisteen arvoinen.</div>
+      <div><b>Otteluruuhka</b> — back-to-back-pelit heikentävät suoritusta.</div>
+      <div><b>Laukausmäärät</b> — Corsi/Fenwick (ei vielä tässä versiossa).</div>
+      <div><b>Kelly-kriteeri</b> — optimipanos = (bp−q)/b. Murto-Kelly (25–50%) käytännössä.</div>
+      <div><b>Markkinaliikkeet</b> — mihin suuntaan kerroin liikkuu ennen peliä?</div>
     </div>
   </div>`;
   html+='</div>';
@@ -1528,10 +1250,10 @@ function renderSimGame(r){
   const h=teamName(r.home_team_id),a=teamName(r.away_team_id);
   const ot=r.period>3?' (JA/RL)':'';
   const periodLbl=r.winner===null?(r.period===1?'1. erä käynnissä':r.period===2?'2. erä käynnissä':r.period===3?'3. erä käynnissä':'Jatkoaika käynnissä'):'';
-  const periodHtml=periodLbl?`<div style="font-size:.6rem;color:var(--c-accent);font-weight:600;margin-bottom:2px">⏱️ ${periodLbl}</div>`:'';
-  let sc='';if(r.scorers&&r.scorers.length)sc='<div class="goal-list">'+r.scorers.map(s=>`<span class="scorer-emoji">🥅</span> ${s.player} (${s.period}.erä ${s.time})`).join('<br>')+'</div>';
-  let pe='';if(r.penalties&&r.penalties.length)pe='<div class="penalty-row">🚨 '+r.penalties.map(p=>`${p.team_short} ${p.min}min (${p.reason})`).join(' | ')+'</div>';
-  let pp='';if(r.pp_goals_home!=null)pp=`<div style="font-size:.65rem;color:var(--muted);margin-top:3px">YV: ${h} ${r.pp_goals_home}/${r.pp_chances_home} — ${a} ${r.pp_goals_away}/${r.pp_chances_away}</div>`;
+  const periodHtml=periodLbl?`<div style="font-size:var(--t-xs);color:var(--c-accent);font-weight:600;margin-bottom:2px">${periodLbl}</div>`:'';
+  let sc='';if(r.scorers&&r.scorers.length)sc='<div class="goal-list">'+r.scorers.map(s=>`<span class="scorer-emoji"></span> ${s.player} (${s.period}.erä ${s.time})`).join('<br>')+'</div>';
+  let pe='';if(r.penalties&&r.penalties.length)pe='<div class="penalty-row">'+r.penalties.map(p=>`${p.team_short} ${p.min}min (${p.reason})`).join(' | ')+'</div>';
+  let pp='';if(r.pp_goals_home!=null)pp=`<div style="font-size:var(--t-sm);color:var(--muted);margin-top:3px">YV: ${h} ${r.pp_goals_home}/${r.pp_chances_home} — ${a} ${r.pp_goals_away}/${r.pp_chances_away}</div>`;
   const w=r.home_score>r.away_score?'fill-home':r.away_score>r.home_score?'fill-away':'fill-draw';
 
   // Otsakepillerit myös simulaatiokortille: putket ja maaliodottama.
@@ -1545,42 +1267,42 @@ function renderSimGame(r){
   const sPill=(icon,text,tone)=>`<span class="factor-pill tone-${tone}">${icon} ${esc(text)}</span>`;
   const hSt=streakLabel(getRating(r.home_team_id)),aSt=streakLabel(getRating(r.away_team_id));
   const simPills=`<div class="factor-pills" style="margin-top:5px">${[
-    sPill('🥅',`Odottama ${sxg.home.toFixed(1)} – ${sxg.away.toFixed(1)} (yht. ${sxg.total.toFixed(1)})`+(settled?` · toteuma ${actual} ${overUnder}`:''),
+    sPill('',`Odottama ${sxg.home.toFixed(1)} – ${sxg.away.toFixed(1)} (yht. ${sxg.total.toFixed(1)})`+(settled?` · toteuma ${actual} ${overUnder}`:''),
       overUnder==='osui'?'success':overUnder?'warning':'muted'),
-    hSt?sPill(getRating(r.home_team_id).streak>0?'🔥':'❄️',`${h}: ${hSt}`,getRating(r.home_team_id).streak>0?'success':'danger'):null,
-    aSt?sPill(getRating(r.away_team_id).streak>0?'🔥':'❄️',`${a}: ${aSt}`,getRating(r.away_team_id).streak>0?'success':'danger'):null,
+    hSt?sPill(getRating(r.home_team_id).streak>0?'':'',`${h}: ${hSt}`,getRating(r.home_team_id).streak>0?'success':'danger'):null,
+    aSt?sPill(getRating(r.away_team_id).streak>0?'':'',`${a}: ${aSt}`,getRating(r.away_team_id).streak>0?'success':'danger'):null,
   ].filter(Boolean).join('')}</div>`;
 
-  return `<div class="card">${periodHtml}<div class="row"><span class="matchup">${teamLogo(teams.find(t=>t.id===r.home_team_id),22)} ${teamNameElo(r.home_team_id)}</span><span style="font-size:1.2rem;font-weight:800">${r.home_score} - ${r.away_score}${ot}</span><span class="matchup">${teamNameElo(r.away_team_id)} ${teamLogo(teams.find(t=>t.id===r.away_team_id),22)}</span></div>${simPills}<div class="progress-bar" style="margin-top:6px;height:6px"><span class="progress-fill ${w}" style="width:${r.home_score/(r.home_score+r.away_score||1)*100}%"></span></div>${sc}${pe}${pp}<div style="font-size:.65rem;color:var(--muted);margin-top:3px">🏟️ Laukaukset: ${teamNameElo(r.home_team_id)} ${r.shots_home||0} - ${r.shots_away||0} ${teamNameElo(r.away_team_id)}</div></div>`;
+  return `<div class="card">${periodHtml}<div class="row"><span class="matchup">${teamLogo(teams.find(t=>t.id===r.home_team_id),22)} ${teamNameElo(r.home_team_id)}</span><span style="font-size:var(--t-xl);font-weight:800">${r.home_score} - ${r.away_score}${ot}</span><span class="matchup">${teamNameElo(r.away_team_id)} ${teamLogo(teams.find(t=>t.id===r.away_team_id),22)}</span></div>${simPills}<div class="progress-bar" style="margin-top:6px;height:6px"><span class="progress-fill ${w}" style="width:${r.home_score/(r.home_score+r.away_score||1)*100}%"></span></div>${sc}${pe}${pp}<div style="font-size:var(--t-sm);color:var(--muted);margin-top:3px">Laukaukset: ${teamNameElo(r.home_team_id)} ${r.shots_home||0} - ${r.shots_away||0} ${teamNameElo(r.away_team_id)}</div></div>`;
 }
 
-function togglePressure(id){pressureTeam=pressureTeam===String(id)?'':String(id);save();renderTracker();toast(pressureTeam?'🔥 '+teamName(id)+' painaa päälle!':'🔥 Paine poistettu')}
+function togglePressure(id){pressureTeam=pressureTeam===String(id)?'':String(id);save();renderTracker();toast(pressureTeam?''+teamName(id)+' painaa päälle!':'Paine poistettu')}
 
 function showBetPopup(gid,side,odds,bkIdx){
-  if(simResults){toast('⚠️ Kierros simuloitu — käynnistä uudelleen');return}
+  if(simResults){toast('Kierros simuloitu — käynnistä uudelleen');return}
   const el=document.getElementById('betpop-'+gid);
   if(el.style.display==='block'){el.style.display='none';return}
   const g=getGame(gid);const home=teamName(g?.home_team_id),away=teamName(g?.away_team_id);
   const sideLabel=side==='home'?home:side==='away'?away:'Tasapeli';
   const bk=bkIdx!=null?getBookmakerRows(gid)[bkIdx]?.bookmaker:null;
   const customEdge=hockeyEdge(gid,side);
-  const customNote=customEdge==null?'':customEdge>0.03?`<div style="font-size:.6rem;color:var(--c-success);margin-bottom:5px">💡 Oma arvio: edge ${(customEdge*100).toFixed(1)} %${customEdge>0.05?' · vahva signaali':''}</div>`:`<div style="font-size:.6rem;color:${customEdge<0?'var(--c-danger)':'var(--c-text-muted)'};margin-bottom:5px">✍️ Oma arvio: edge ${(customEdge*100).toFixed(1)} %</div>`;
+  const customNote=customEdge==null?'':customEdge>0.03?`<div style="font-size:var(--t-xs);color:var(--c-success);margin-bottom:5px">Oma arvio: edge ${(customEdge*100).toFixed(1)} %${customEdge>0.05?' · vahva signaali':''}</div>`:`<div style="font-size:var(--t-xs);color:${customEdge<0?'var(--c-danger)':'var(--c-text-muted)'};margin-bottom:5px">Oma arvio: edge ${(customEdge*100).toFixed(1)} %</div>`;
   el.style.display='block';
-  el.innerHTML=`<div style="padding:6px;background:oklch(1 1 0/0.06);border-radius:8px">
+  el.innerHTML=`<div style="padding:6px;background:var(--c-sunken);border-radius:8px">
     <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
-      <span style="font-weight:600;font-size:.8rem;min-width:50px">${side.toUpperCase()}</span>
-      <span style="font-size:.75rem;color:var(--c-text-muted)">${sideLabel} @ ${odds.toFixed(2)}${bk?' • '+esc(bk):''}</span>
+      <span style="font-weight:600;font-size:var(--t-md);min-width:50px">${side.toUpperCase()}</span>
+      <span style="font-size:var(--t-md);color:var(--c-text-muted)">${sideLabel} @ ${odds.toFixed(2)}${bk?' • '+esc(bk):''}</span>
     </div>
     ${customNote}
     <div style="display:flex;gap:4px;margin-bottom:6px">
-      <button class="btn" style="flex:1;font-size:.65rem;padding:4px;min-height:28px;background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="event.stopPropagation();setStake(${gid},10)">10€</button>
-      <button class="btn" style="flex:1;font-size:.65rem;padding:4px;min-height:28px;background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="event.stopPropagation();setStake(${gid},25)">25€</button>
-      <button class="btn" style="flex:1;font-size:.65rem;padding:4px;min-height:28px;background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="event.stopPropagation();setStake(${gid},100)">100€</button>
+      <button class="btn btn-sm" style="flex:1" onclick="event.stopPropagation();setStake(${gid},10)">10€</button>
+      <button class="btn btn-sm" style="flex:1" onclick="event.stopPropagation();setStake(${gid},25)">25€</button>
+      <button class="btn btn-sm" style="flex:1" onclick="event.stopPropagation();setStake(${gid},100)">100€</button>
     </div>
     <div style="display:flex;gap:6px;align-items:center">
-      <input type="number" id="popstake-${gid}" value="10" min="1" max="${bankroll.toFixed(0)}" style="flex:1;padding:6px;border-radius:4px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:.75rem;text-align:center">
-      <span style="font-size:.7rem;color:var(--c-text-muted)">€</span>
-      <button class="btn btn-success" style="font-size:.7rem;padding:6px 14px;min-height:36px" onclick="event.stopPropagation();confirmPopupBet(${gid},'${side}',${odds},${bkIdx!=null?bkIdx:-1})">✅ Veto</button>
+      <input type="number" id="popstake-${gid}" value="10" min="1" max="${bankroll.toFixed(0)}" style="flex:1;padding:6px;border-radius:4px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:var(--t-md);text-align:center">
+      <span style="font-size:var(--t-sm);color:var(--c-text-muted)">€</span>
+      <button class="btn btn-sm btn-success" onclick="event.stopPropagation();confirmPopupBet(${gid},'${side}',${odds},${bkIdx!=null?bkIdx:-1})">Veto</button>
     </div>
   </div>`;
 }
@@ -1592,46 +1314,48 @@ function setStake(gid,amount){
 
 function confirmPopupBet(gid,side,odds,bkIdx){
   const stake=parseFloat(document.getElementById('popstake-'+gid)?.value||'0');
-  if(!stake||stake<=0||stake>bankroll){toast('⚠️ Virheellinen panos');return}
+  if(!stake||stake<=0||stake>bankroll){toast('Virheellinen panos');return}
   const bookmaker=bkIdx!=null&&bkIdx>=0?getBookmakerRows(gid)[bkIdx]?.bookmaker||null:null;
   bankroll-=stake;bets.push({id:Date.now(),game_id:gid,side,odds,stake,bookmaker});
   save();updateBankroll();renderRound();renderSlip();updateSlipBadge();
   document.getElementById('betpop-'+gid).style.display='none';
-  toast(`✅ Veto: ${side.toUpperCase()} ${stake.toFixed(2)}€ @ ${odds.toFixed(2)}`)
+  toast(`Veto: ${side.toUpperCase()} ${stake.toFixed(2)}€ @ ${odds.toFixed(2)}`)
 }
 
 function placeBet(gid,side,odds){
-  if(simResults){toast('⚠️ Kierros simuloitu — käynnistä uudelleen');return}
+  if(simResults){toast('Kierros simuloitu — käynnistä uudelleen');return}
   const stake=parseFloat(prompt(`Panos (€) — ${side.toUpperCase()} @ ${odds.toFixed(2)}`,'10'));
-  if(!stake||stake<=0||stake>bankroll){toast('⚠️ Virheellinen panos');return}
+  if(!stake||stake<=0||stake>bankroll){toast('Virheellinen panos');return}
   bankroll-=stake;bets.push({id:Date.now(),game_id:gid,side,odds,stake});
-  save();updateBankroll();renderSlip();updateSlipBadge();toast(`✅ Veto: ${side.toUpperCase()} ${stake.toFixed(2)}€ @ ${odds.toFixed(2)}`)
+  save();updateBankroll();renderSlip();updateSlipBadge();toast(`Veto: ${side.toUpperCase()} ${stake.toFixed(2)}€ @ ${odds.toFixed(2)}`)
 }
-function clearSlip(){bets.forEach(b=>bankroll+=b.stake);bets=[];save();updateBankroll();renderSlip();updateSlipBadge();toast('🗑️ Lappu tyhjennetty')}
-function removeBet(betId){const idx=bets.findIndex(b=>b.id===betId);if(idx===-1)return;bankroll+=bets[idx].stake;bets.splice(idx,1);save();updateBankroll();renderSlip();updateSlipBadge();renderRound();toast('🗑️ Veto poistettu')}
+function clearSlip(){bets.forEach(b=>bankroll+=b.stake);bets=[];save();updateBankroll();renderSlip();updateSlipBadge();toast('Lappu tyhjennetty')}
+function removeBet(betId){const idx=bets.findIndex(b=>b.id===betId);if(idx===-1)return;bankroll+=bets[idx].stake;bets.splice(idx,1);save();updateBankroll();renderSlip();updateSlipBadge();renderRound();toast('Veto poistettu')}
 function renderSlip(){
   const l=document.getElementById('slip-list'),m=document.getElementById('slip-metrics');
-  // Tiketti #38: LLM-paneeli renderöidään ennen aikaista paluuta — analyysin voi
-  // pyytää myös tyhjällä lapulla, koska se koskee koko kierrosta eikä vetoja
-  const llm=document.getElementById('llm-content');
-  if(llm){if(isHockey())llm.innerHTML='';else if(window.BTL)window.BTL.render()}
-  if(!bets.length){l.innerHTML='<div class="empty">Ei vetoja — palaa Kierros-välilehdelle</div>';m.innerHTML='';return}
+  if(window.BTL)window.BTL.render();
+  if(!bets.length){
+    m.innerHTML='';
+    l.innerHTML='<div class="empty"><p>Vetolappu on tyhjä. Valitse kohde napauttamalla kerrointa.</p><button class="btn btn-primary" style="margin-top:12px" onclick="switchTab(\'round\')">Katso kierros</button></div>';
+    return;
+  }
   const ts=bets.reduce((s,b)=>s+b.stake,0),pw=bets.reduce((s,b)=>s+b.stake*b.odds,0);
-  m.innerHTML=`<div class="card"><div class="metric-label">Panokset</div><div class="metric">${ts.toFixed(2)}€</div></div><div class="card"><div class="metric-label">Mahd. voitto</div><div class="metric" style="color:var(--c-success)">${pw.toFixed(2)}€</div></div>`;
-  l.innerHTML=bets.map(b=>{
-    const sl=betSideLabel(b);
-    const settle=b.practice?`<button class="btn btn-success" style="font-size:.55rem;padding:2px 6px;min-height:22px;border-radius:12px" title="Merkitse voitoksi" onclick="settlePracticeBet(${b.id},true)">✅</button><button class="btn btn-danger" style="font-size:.55rem;padding:2px 6px;min-height:22px;border-radius:12px" title="Merkitse häviöksi" onclick="settlePracticeBet(${b.id},false)">❌</button>`:'';
-    return`<div class="card"><div class="row"><strong>${sl}</strong><span class="badge badge-yellow">${b.odds.toFixed(2)}</span>${settle}<button class="btn btn-danger" style="font-size:.55rem;padding:2px 6px;min-height:22px;border-radius:12px" onclick="removeBet(${b.id})">✕</button></div><div class="row" style="font-size:.7rem;color:var(--c-text-muted)"><span>${betTeamsLabel(b)}${b.bookmaker?' • '+esc(b.bookmaker):''}</span><span>Panos: ${b.stake.toFixed(2)}€</span></div></div>`;
-  }).join('')}
-function updateSlipBadge(){const e=document.getElementById('slip-count');e.textContent=bets.length?`(${bets.length})`:''}
+  m.innerHTML=`<div class="card"><div class="metric-label">Panokset</div><div class="metric">${ts.toFixed(2)} €</div></div><div class="card"><div class="metric-label">Suurin palautus</div><div class="metric">${pw.toFixed(2)} €</div></div>`;
+  l.innerHTML=bets.map(b=>`<div class="card">
+    <div class="row"><strong style="font-size:var(--t-lg)">${esc(betSideLabel(b))}</strong><span class="metric">${b.odds.toFixed(2)}</span></div>
+    <div class="row hint"><span>${esc(betTeamsLabel(b))}${b.bookmaker?', '+esc(b.bookmaker):''}</span><span>Panos ${b.stake.toFixed(2)} €</span></div>
+    <div class="btn-row" style="margin-top:12px">${b.practice?`<button class="btn btn-sm" title="Merkitse voitoksi" onclick="settlePracticeBet(${b.id},true)">Voitti</button><button class="btn btn-sm" title="Merkitse häviöksi" onclick="settlePracticeBet(${b.id},false)">Hävisi</button>`:''}<button class="btn btn-sm btn-danger" title="Poista veto ja palauta panos" onclick="removeBet(${b.id})">Poista</button></div>
+  </div>`).join('')+(bets.length>1?'<button class="btn btn-danger btn-block" onclick="clearSlip()">Tyhjennä lappu</button>':'')+'<p class="hint" style="margin:10px 4px">Veto ratkeaa itsestään, kun ottelun tulos on haettu. Liigassa ratkaisee varsinaisen peliajan tulos.</p>';
+}
 
+function updateSlipBadge(){document.getElementById('slip-count').textContent=bets.length||''}
 function runSimulation(){
   // Jalkapallon simulaatio on oma moduulinsa; se ei vaadi vetoja, koska
   // ottelutulokset ovat kiinnostavia myös ilman panosta
   if(!isHockey()){if(window.BTT)window.BTT.run();return}
   switchTab('tracker');
   const b=document.getElementById('sim-btn');
-  b.textContent='🏒 Simuloidaan...';b.className='btn btn-primary btn-block';b.disabled=true;
+  b.textContent='Simuloidaan...';b.className='btn btn-primary btn-block';b.disabled=true;
   const upcoming=games.filter(g=>g.status==='upcoming');
   simResults=upcoming.map(g=>{
     const homeScore=g.actual_home_score??0,awayScore=g.actual_away_score??0;
@@ -1654,9 +1378,9 @@ function runSimulation(){
   });
   renderTrackerLive();
   resolveBets();updateEloAfterSim();save();
-  b.textContent='🔄 Simuloi uudelleen';b.className='btn btn-primary btn-block';b.disabled=false;
+  b.textContent='Simuloi uudelleen';b.className='btn btn-primary btn-block';b.disabled=false;
   renderRoundReport();
-  toast('🏒 Kierros simuloitu viime kauden oikeilla tuloksilla');
+  toast('Kierros simuloitu viime kauden oikeilla tuloksilla');
 }
 
 function renderTrackerLive(){
@@ -1667,15 +1391,15 @@ function renderTrackerLive(){
     let extras='';
     // Quick bet buttons if still live
     if(stillLive){
-      extras+=`<div style="margin-top:6px;display:flex;gap:4px"><button class="btn" style="flex:1;font-size:.6rem;padding:5px 4px;min-height:28px;background:oklch(0.62 0.18 240 / 0.2);color:var(--c-text);border-radius:6px" onclick="quickBetNextGoal(${r.game_id},'home')">⚡ ${teamName(r.home_team_id)} seuraava maali 10€</button><button class="btn" style="flex:1;font-size:.6rem;padding:5px 4px;min-height:28px;background:oklch(0.62 0.20 145 / 0.2);color:var(--c-text);border-radius:6px" onclick="quickBetNextGoal(${r.game_id},'away')">⚡ ${teamName(r.away_team_id)} seuraava maali 10€</button></div>`;
+      extras+=`<div style="margin-top:6px;display:flex;gap:4px"><button class="btn btn-sm" style="flex:1" onclick="quickBetNextGoal(${r.game_id},'home')">${teamName(r.home_team_id)} seuraava maali 10€</button><button class="btn btn-sm" style="flex:1" onclick="quickBetNextGoal(${r.game_id},'away')">${teamName(r.away_team_id)} seuraava maali 10€</button></div>`;
     }
     // Show bets for this game
     const gameBets=bets.filter(b=>b.game_id===r.game_id);
     if(gameBets.length){
-      extras+='<div style="margin-top:4px;padding-top:4px;border-top:1px dashed oklch(1 1 0/0.1);font-size:.65rem">'+gameBets.map(b=>{
+      extras+='<div style="margin-top:4px;padding-top:4px;border-top:1px solid var(--c-line);font-size:var(--t-sm)">'+gameBets.map(b=>{
         const sl=b.side==='home'?teamName(getGame(b.game_id)?.home_team_id):b.side==='away'?teamName(getGame(b.game_id)?.away_team_id):'Tasapeli';
-        const tag=b.type==='next_goal'?' ⚡':'';
-        return`<div class="row"><span>🎫 ${sl}${tag} ${b.stake.toFixed(0)}€ @ ${b.odds.toFixed(2)}</span><span style="color:var(--c-success)">→ ${(b.stake*b.odds).toFixed(0)}€</span></div>`;
+        const tag=b.type==='next_goal'?' ':'';
+        return`<div class="row"><span>${sl}${tag} ${b.stake.toFixed(0)}€ @ ${b.odds.toFixed(2)}</span><span style="color:var(--c-success)">→ ${(b.stake*b.odds).toFixed(0)}€</span></div>`;
       }).join('')+'</div>';
     }
     if(extras){
@@ -1706,16 +1430,16 @@ function refundUnsettledOnRoundChange(){
   let refunded=0;
   bets.forEach(b=>{if(!b.practice){bankroll+=b.stake;refunded+=b.stake}});
   bets=bets.filter(b=>b.practice);
-  if(refunded>0){updateBankroll();toast(`↩️ Ratkaisematon veto palautettu: ${refunded.toFixed(2)} €`)}
+  if(refunded>0){updateBankroll();toast(`Ratkaisematon veto palautettu: ${refunded.toFixed(2)} €`)}
 }
 
 function advanceRound(){
   if(hasHockeyRounds()){
-    if(hockeyRoundIndex>=hockeyRounds.length-1){toast('🏁 Kausidataa ei ole enaa eteenpain');return}
+    if(hockeyRoundIndex>=hockeyRounds.length-1){toast('Kausidataa ei ole enaa eteenpain');return}
     refundUnsettledOnRoundChange();pressureTeam='';analysisGameId=null;
     applyHockeyRound(hockeyRoundIndex+1,true);
     save();renderAll();switchTab('round');
-    toast(`📅 Kierros ${hockeyRoundIndex+1} ladattu — Elo paivitetty edellisen kierroksen simulaatiosta`);
+    toast(`Kierros ${hockeyRoundIndex+1} ladattu — Elo paivitetty edellisen kierroksen simulaatiosta`);
     return;
   }
   if(!simResults||!simResults.length)return;
@@ -1763,7 +1487,7 @@ function advanceRound(){
   valueFlags=[...valueFlags.filter(v=>!newGames.find(ng=>ng.id===v.game_id)),...newFlags];
   simResults=null;refundUnsettledOnRoundChange();pressureTeam='';
   save();renderAll();switchTab('round');
-  toast('📅 Kierros '+nextRoundNum+' ladattu! Uudet kertoimet jaettu, Elot päivitetty.');
+  toast('Kierros '+nextRoundNum+' ladattu! Uudet kertoimet jaettu, Elot päivitetty.');
 }
 
 function resetSimulation(){
@@ -1789,7 +1513,7 @@ function resetSimulation(){
   }
   save();renderAll();switchTab('round');
   if(!isHockey()&&window.BTF)window.BTF.renderPlacedBets();
-  toast('🔄 Kaikki nollattu — aloitetaan alusta');
+  toast('Kaikki nollattu — aloitetaan alusta');
 }
 function simulateGame(g){
   const he=getRating(g.home_team_id)?.elo||1500,ae=getRating(g.away_team_id)?.elo||1500;
@@ -1849,98 +1573,90 @@ function resolveBets(){
 
 function showBankrollModal(){document.getElementById('bankroll-modal').style.display='flex'}
 function closeBankrollModal(){document.getElementById('bankroll-modal').style.display='none'}
-function deposit(){const a=parseFloat(document.getElementById('deposit-amount').value);if(!a||a<=0)return;bankroll+=a;save();updateBankroll();closeBankrollModal();toast(`💰 Talletettu ${a.toFixed(2)}€`)}
-function withdraw(){const a=parseFloat(document.getElementById('deposit-amount').value);if(!a||a>bankroll){toast('⚠️ Ei tarpeeksi varoja');return}bankroll-=a;save();updateBankroll();closeBankrollModal();toast(`💸 Nostettu ${a.toFixed(2)}€`)}
+function deposit(){const a=parseFloat(document.getElementById('deposit-amount').value);if(!a||a<=0)return;bankroll+=a;save();updateBankroll();closeBankrollModal();toast(`Talletettu ${a.toFixed(2)}€`)}
+function withdraw(){const a=parseFloat(document.getElementById('deposit-amount').value);if(!a||a>bankroll){toast('Ei tarpeeksi varoja');return}bankroll-=a;save();updateBankroll();closeBankrollModal();toast(`Nostettu ${a.toFixed(2)}€`)}
 
 function renderHistory(){
   const l=document.getElementById('history-list'),m=document.getElementById('history-metrics');
-  if(!betHistory.length){l.innerHTML='<div class="empty">Ei historiaa — simuloi pelipäivä ensin</div>';return}
-  const won=betHistory.filter(b=>b.won).length;const tp=betHistory.reduce((s,b)=>s+(b.won?b.stake*b.odds-b.stake:-b.stake),0);const ts=betHistory.reduce((s,b)=>s+b.stake,0);const roi=ts>0?(tp/ts*100).toFixed(1):'0';
-  m.innerHTML=`<div class="card"><div class="metric-label">Vetoja</div><div class="metric">${betHistory.length}</div></div><div class="card"><div class="metric-label">Osumia</div><div class="metric">${won} (${(won/betHistory.length*100).toFixed(0)}%)</div></div><div class="card"><div class="metric-label">Tulos</div><div class="metric" style="color:${tp>=0?'var(--green)':'var(--red)'}">${tp>=0?'+':''}${tp.toFixed(2)}€</div></div><div class="card"><div class="metric-label">ROI</div><div class="metric">${roi}%</div></div>`;
-  l.innerHTML=betHistory.slice().reverse().map(b=>{const sl=betSideLabel(b);const cls=b.won?'badge-green':'badge-red';return`<div class="card"><div class="row"><strong>${sl}</strong><span class="badge ${cls}">${b.won?'✅ Voitto':'❌ Häviö'}</span></div><div class="row" style="font-size:.7rem;color:var(--muted);margin-top:3px"><span>${betTeamsLabel(b)} (${b.game_result})</span><span style="color:${b.won?'var(--green)':'var(--red)'}">${b.won?'+':''}${(b.won?b.stake*b.odds-b.stake:-b.stake).toFixed(2)}€</span></div><div class="row" style="font-size:.65rem;color:var(--muted)"><span>Panos ${b.stake.toFixed(2)}€ @ ${b.odds.toFixed(2)}${b.bookmaker?' • '+esc(b.bookmaker):''}</span><span>${new Date(b.resolved_at).toLocaleDateString('fi')}</span></div></div>`}).join('')
+  if(!betHistory.length){m.innerHTML='';l.innerHTML='<p class="lead" style="margin:0 4px 12px">Omia ratkenneita vetoja ei ole vielä. Alla on, miten malli on pärjännyt.</p>';return}
+  const won=betHistory.filter(b=>b.won).length;
+  const net=b=>b.won?b.stake*b.odds-b.stake:-b.stake;
+  const tp=betHistory.reduce((s,b)=>s+net(b),0),ts=betHistory.reduce((s,b)=>s+b.stake,0);
+  const sign=v=>(v>0?'+':'')+v.toFixed(2)+' €';
+  const box=(label,value,cls)=>`<div class="card"><div class="metric-label">${label}</div><div class="metric ${cls||''}">${value}</div></div>`;
+  m.innerHTML=box('Vetoja',betHistory.length)+box('Osumia',`${won} (${(won/betHistory.length*100).toFixed(0)} %)`)+box('Tulos',sign(tp),tp>=0?'pos':'neg')+box('ROI',(ts>0?(tp/ts*100).toFixed(1):'0')+' %');
+  l.innerHTML=betHistory.slice().reverse().map(b=>`<div class="card">
+    <div class="row"><strong>${esc(betSideLabel(b))}</strong><b class="tnum ${b.won?'pos':'neg'}">${b.won?'Voitto':'Häviö'} ${sign(net(b))}</b></div>
+    <div class="row hint"><span>${esc(betTeamsLabel(b))}, ${esc(b.game_result)}</span><span>${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)}${b.bookmaker?', '+esc(b.bookmaker):''}, ${new Date(b.resolved_at).toLocaleDateString('fi')}</span></div>
+  </div>`).join('');
 }
-function renderTeams(){
-  const l=document.getElementById('teams-list');if(!ratings.length){l.innerHTML='<div class="empty">Ei joukkuetietoja</div>';return}
-  l.innerHTML=[...ratings].sort((a,b)=>b.elo-a.elo).map((t,i)=>{const n=teamName(t.team_id);const pCls=t.pdo>102?'badge-green':t.pdo<98?'badge-red':'badge-muted';const pLbl=t.pdo>102?'Yli':t.pdo<98?'Ali':'Norm';const wins=(t.wins||0)+(t.ot_wins||0);const shots=(t.shots_for!=null&&t.shots_against!=null)?`${t.shots_for}-${t.shots_against}`:'—';return`<div class="card"><div class="row"><div class="matchup">${teamLogo(teams.find(x=>x.id===t.team_id),22)} <strong>#${i+1} ${n}</strong></div><span style="font-weight:700">Elo: ${t.elo.toFixed(0)}</span></div><div class="row" style="font-size:.7rem;color:var(--muted);margin-top:3px"><span>PDO: ${t.pdo?.toFixed(1)||'—'} <span class="badge ${pCls}">${pLbl}</span></span><span>${t.date}</span></div><div class="row" style="font-size:.68rem;color:var(--muted);margin-top:3px"><span>${t.played||0} ottelua · ${wins}-${t.ot_losses||0}-${t.losses||0}</span><span>maalit ${t.goals_for||0}-${t.goals_against||0}</span></div><div class="row" style="font-size:.66rem;color:var(--muted);margin-top:2px"><span>${esc(t.notes||'')}</span><span>laukaukset ${shots}</span></div></div>`}).join('')}
+function renderTeams(){if(window.BTS)window.BTS.render()}
 function renderInfo(){
-  document.getElementById('info-content').innerHTML=`<div class="card"><h3>ℹ️ Tervetuloa BetTrackeriin!</h3><p style="font-size:.8rem;line-height:1.5;color:var(--muted);margin-top:8px">BetTracker on Liiga-vedonlyönnin value-analyysijärjestelmä. Se auttaa tunnistamaan tilanteet, joissa vedonlyöntimarkkina on hinnoitellut kohteen väärin.</p></div>
-<div class="card"><h3>💎 Value-flagit</h3><p style="font-size:.75rem;line-height:1.5;color:var(--muted);margin-top:4px"><b>Edge > 3 %</b> = ylikerroinkandidaatti (keltainen)<br><b>Edge > 5 %</b> = vahva signaali (vihreä)<br>Edge = mallin todennäköisyys × kerroin − 1. Positiivinen edge tarkoittaa, että vedonlyöntikohde on aliarvostettu.</p></div>
-<div class="card"><h3>📊 Mittarit</h3><p style="font-size:.75rem;line-height:1.5;color:var(--muted);margin-top:4px"><b>Elo</b> — jatkuvasti päivittyvä voimaestimaatti (1500 = keskiarvo).<br><b>PDO</b> — yli-/alisuorituksen mittari. >102 = ylisuorittaa, <98 = alisuorittaa. Regressoituu aina kohti 100.<br><b>Z-score</b> — pelaajan kuumuusmittari. |z| > 1.5 = selvä poikkeama omasta normaalista.</p></div>
-<div class="card"><h3>🎮 Demon käyttö</h3><p style="font-size:.75rem;line-height:1.5;color:var(--muted);margin-top:4px">1. Valitse 📅 Kierros -välilehti<br>2. Klikkaa kertoimia lyödäksesi vetoa<br>3. Valitse halutessasi joukkue joka 🔥 painaa päälle<br>4. Paina ▶️ Käynnistä pelipäivän simulaatio<br>5. Katso tulokset ja 📜 Historia-välilehti</p></div>
-<div class="card"><h3>🎯 Harjoitus</h3><p style="font-size:.75rem;line-height:1.5;color:var(--muted);margin-top:4px">Kierros-välilehden alaosassa on jalkapalloharjoituskohteita oikeilla kertoimilla: marginaalin poisto ja implisiittiset todennäköisyydet lasketaan kertoimista, ja oman arvion syöttäminen näyttää edgen (edge = P × kerroin − 1) value-flageineen. Kerrointa klikkaamalla voi asettaa vedon.</p></div>`
+  const rink=(sport,x)=>`<span class="rink ${sport}" style="--x:${x}%"><i></i></span>`;
+  const sp=window.BTM?.get?.()?.by_sport;
+  const perf=(name,x)=>x&&x.sample.matched?`<p style="margin-top:6px"><b>${name}:</b> malli osui ${(x.accuracy.model.rate*100).toFixed(1)} % ja markkina ${(x.accuracy.market.rate*100).toFixed(1)} % (${x.sample.matched} ottelua).</p>`:'';
+  document.getElementById('info-content').innerHTML=`
+<div class="card"><h3>Kenttä kertoo, missä malli on eri mieltä</h3>
+  <p>Keskiviiva on markkinan arvio kohteen todennäköisyydestä. Kiekko tai pallo on mallin arvio samasta asiasta.</p>
+  <div class="coupon" style="margin:14px 0 6px">${[['hockey',50,'Samaa mieltä'],['hockey',76,'Malli uskoo enemmän'],['football',24,'Malli uskoo vähemmän']].map(([s,x,t])=>`<div class="pick">${rink(s,x)}<span class="pick-ev" style="white-space:normal">${t}</span></div>`).join('')}</div>
+  <p class="hint">Siniviivat ovat 2 prosenttiyksikön päässä keskeltä. Panosta ehdotetaan vasta, kun kiekko on ylittänyt viivan ja odotusarvo on yli 3 %.</p></div>
+<div class="card"><h3>Keltainen ruutu on value-kohde</h3>
+  <p>Edge eli odotusarvo on mallin todennäköisyys kertaa kerroin, miinus yksi. Yli 3 % on kandidaatti (keltainen reuna), yli 5 % vahva signaali (keltainen ruutu). Yli 8 % on poikkeuksellista: tarkista uutiset ja kokoonpanot.</p>
+  <p class="hint" style="margin-top:8px">Panosehdotus on neljännes Kellyn kaavasta ja enintään 2 % kassasta.</p></div>
+<div class="card"><h3>Miten malli on pärjännyt</h3>
+  ${sp?perf('Liiga',sp.hockey)+perf('Jalkapallo',sp.football):'<p>Mittarit ovat Seuranta-välilehdellä.</p>'}
+  <p class="hint" style="margin-top:8px">Malli ei ole vielä voittanut markkinaa luotettavasti. Siksi kassa on leikkirahaa.</p></div>
+<div class="card"><h3>Sanasto</h3>
+  <p><b>Elo</b> on kauden tuloksista laskettu voimaluku, lähtötaso 1500.</p>
+  <p style="margin-top:6px"><b>1, X ja 2</b> ratkeavat varsinaisella peliajalla. Jatkoajalla päättynyt Liigan ottelu on siis X.</p>
+  <p style="margin-top:6px"><b>CLV</b> vertaa saatua hintaa viimeiseen hintaan ennen ottelua. Jos saat toistuvasti paremman hinnan, valintasi ovat hyviä myös silloin, kun tulokset eivät ole.</p></div>
+<p class="hint" style="margin:14px 4px">Jos pelaaminen huolettaa, Peluuri auttaa maksutta: <a href="https://www.peluuri.fi" target="_blank" rel="noopener noreferrer">peluuri.fi</a>.</p>`;
 }
 function renderAdmin(){
-  const supabaseUrl=localStorage.getItem('bt_supabase_url')||'';const supabaseKey=localStorage.getItem('bt_supabase_key')||'';const oddsKey=localStorage.getItem('bt_odds_key')||'';
-  const hockeyMode=hockeyOddsMode();
-  const bkHtml=bookmakers.map((b,i)=>`<div class="row" style="font-size:.75rem;padding:6px 0;border-bottom:1px dashed oklch(1 1 0/0.12)"><span><b>${esc(b.name)}</b><br><span style="font-size:.6rem;color:var(--muted)">${esc(b.url)}</span></span><button class="btn btn-danger" style="font-size:.55rem;padding:2px 8px;min-height:26px" onclick="removeBookmaker(${i})">🗑️</button></div>`).join('')||'<div class="empty" style="font-size:.7rem">Ei toimistoja listalla</div>';
-  document.getElementById('admin-content').innerHTML=`<div class="card"><h3>⚙️ API-asetukset</h3><p style="font-size:.7rem;color:var(--muted);margin-bottom:8px">Demo-tilassa asetukset tallentuvat selaimeen. Tuotannossa käytetään ympäristömuuttujia.</p>
-<div class="input-group"><label>Supabase URL</label><input type="text" id="admin-supabase-url" value="${supabaseUrl}" placeholder="https://xxx.supabase.co"></div>
-<div class="input-group"><label>Supabase Anon Key</label><input type="text" id="admin-supabase-key" value="${supabaseKey}" placeholder="eyJh..."></div>
-<div class="input-group"><label>Odds API Key</label><input type="text" id="admin-odds-key" value="${oddsKey}" placeholder="abc123..."></div>
-<div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-primary" style="flex:1" onclick="saveAdmin()">💾 Tallenna</button><button class="btn btn-danger" style="flex:1" onclick="resetAdmin()">🔄 Palauta</button></div></div>
-<div class="card"><h3>⚽ Laji</h3><p style="font-size:.7rem;color:var(--muted);margin-bottom:8px">Jalkapallo käyttää oikeita kertoimia <code>data/today.json</code>-snapshotista. Jääkiekkodemo on mock-datalla toimiva simulaatio — se on piilossa mutta koskematta.</p>
-<div style="display:flex;gap:6px">
-<button class="btn ${SPORT==='hockey'?'btn-primary':''}" style="flex:1;${SPORT!=='hockey'?'background:oklch(1 1 0/0.1);color:var(--c-text)':''}" onclick="setSport('hockey')">🏒 Jääkiekko${SPORT==='hockey'?' ✓':''}</button>
-<button class="btn ${SPORT==='football'?'btn-primary':''}" style="flex:1;${SPORT!=='football'?'background:oklch(1 1 0/0.1);color:var(--c-text)':''}" onclick="setSport('football')">⚽ Jalkapallo${SPORT==='football'?' ✓':''}</button>
-<button class="btn ${SPORT==='both'?'btn-primary':''}" style="flex:1;${SPORT!=='both'?'background:oklch(1 1 0/0.1);color:var(--c-text)':''}" onclick="setSport('both')">🏒⚽ Molemmat${SPORT==='both'?' ✓':''}</button>
-</div>
-${SPORT==='football'?'<button class="btn btn-block" style="margin-top:6px;background:oklch(1 1 0/0.1);color:var(--c-text);font-size:.7rem" onclick="if(window.BTF)window.BTF.reload().then(()=>toast(\'🔄 Kohteet päivitetty\'))">🔄 Lataa kohteet uudelleen</button>':''}</div>
-${SPORT==='hockey'?`<div class="card"><h3>🎲 Kerrointila</h3><p style="font-size:.7rem;color:var(--muted);margin-bottom:8px">Veikkaus-tyyli on tiukka ja tuottaa vain harvoin ylikertoimia. Pehmeä bookkeri jättää harjoittelua varten enemmän hintavirhettä näkyviin.</p><div style="display:flex;gap:6px"><button class="btn ${hockeyMode==='veikkaus'?'btn-primary':''}" style="flex:1;font-size:.7rem;${hockeyMode!=='veikkaus'?'background:oklch(1 1 0/0.1);color:var(--c-text)':''}" onclick="setHockeyOddsMode('veikkaus')">🏦 Veikkaus-tyyli${hockeyMode==='veikkaus'?' ✓':''}</button><button class="btn ${hockeyMode==='soft'?'btn-primary':''}" style="flex:1;font-size:.7rem;${hockeyMode!=='soft'?'background:oklch(1 1 0/0.1);color:var(--c-text)':''}" onclick="setHockeyOddsMode('soft')">🎯 Pehmeä bookkeri${hockeyMode==='soft'?' ✓':''}</button></div></div>`:''}
-${SPORT==='football'?(()=>{
-  const src=(window.BTF&&window.BTF.getDataSource)?window.BTF.getDataSource():'live';
-  const style=active=>active?'':'background:oklch(1 1 0/0.1);color:var(--c-text)';
-  return `<div class="card"><h3>🎯 Datalähde</h3><p style="font-size:.7rem;color:var(--muted);margin-bottom:8px">Harjoituskierrokset ovat viisi valmiiksi generoitua kierrosta, joiden kertoimet on johdettu kauden oikeista Elo-luvuista. Niillä voi testata vetolappuja ja tappioketjuja odottamatta oikeita otteluita.</p>
-<div style="display:flex;gap:6px">
-<button class="btn ${src==='live'?'btn-primary':''}" style="flex:1;font-size:.7rem;${style(src==='live')}" onclick="window.BTF.switchDataSource('live')">⚽ Oikeat${src==='live'?' ✓':''}</button>
-<button class="btn ${src==='mock'?'btn-primary':''}" style="flex:1;font-size:.7rem;${style(src==='mock')}" onclick="window.BTF.switchDataSource('mock')">🎯 Harjoitus${src==='mock'?' ✓':''}</button>
-</div></div>`;})():''}
-${SPORT==='football'&&window.BTF&&window.BTF.DISPLAY_OPTIONS?(()=>{
-  const prefs=window.BTF.getPrefs();
-  const rows=window.BTF.DISPLAY_OPTIONS.map(o=>{
-    const on=prefs[o.key]!==false;
-    return `<button class="btn" style="width:100%;text-align:left;font-size:.7rem;padding:7px 9px;min-height:36px;margin-bottom:4px;background:${on?'oklch(0.62 0.20 145 / 0.16)':'oklch(1 1 0/0.06)'};color:var(--c-text);border:1px solid ${on?'oklch(0.62 0.20 145 / 0.45)':'oklch(1 1 0/0.1)'}" onclick="window.BTF.toggleDisplay('${o.key}')">
-      <span style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <span><b>${esc(o.label)}</b><br><span style="font-size:.58rem;color:var(--muted)">${esc(o.hint)}</span></span>
-        <span style="font-size:.85rem">${on?'✅':'⬜'}</span>
-      </span></button>`;
-  }).join('');
-  return `<div class="card"><h3>👁️ Näytettävät analyysit</h3><p style="font-size:.7rem;color:var(--muted);margin-bottom:8px">Valitse mitä ottelukortilla näkyy. Asetukset vaikuttavat vain näyttöön — luvut lasketaan silti, ne ovat vain poissa näkyvistä.</p>
-${rows}
-<button class="btn btn-block" style="margin-top:4px;background:oklch(1 1 0/0.1);color:var(--c-text);font-size:.68rem" onclick="window.BTF.resetDisplay()">🔄 Palauta oletukset</button></div>`;})():''}
-${SPORT==='football'&&window.BTL?(()=>{
-  const key=window.BTL.getApiKey();const model=window.BTL.getModel();
-  const opts=window.BTL.SUGGESTED_MODELS.map(m=>`<option value="${esc(m.id)}"${m.id===model?' selected':''}>${esc(m.label)}</option>`).join('');
-  const custom=!window.BTL.SUGGESTED_MODELS.some(m=>m.id===model);
-  return `<div class="card"><h3>🤖 LLM-analyysi</h3><p style="font-size:.7rem;color:var(--muted);margin-bottom:8px">Vetolapun "Kysy LLM:ltä" -nappi lähettää kierroksen datan OpenRouterille. Avain tallentuu <b>tähän selaimeen</b> ja on luettavissa kenelle tahansa, joka pääsee koneelle tai kehitystyökaluihin — käytä vain avainta, jonka voit tarvittaessa mitätöidä.</p>
-<div class="input-group"><label>OpenRouter API Key</label><input type="password" id="admin-llm-key" value="${esc(key)}" placeholder="sk-or-v1-..." autocomplete="off"></div>
-<div class="input-group"><label>Malli</label><select id="admin-llm-model" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:.75rem" onchange="window.BTL.saveModel(this.value)">${opts}${custom?`<option value="${esc(model)}" selected>${esc(model)}</option>`:''}</select></div>
-<div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-primary" style="flex:1" onclick="window.BTL.saveKey(document.getElementById('admin-llm-key').value)">💾 Tallenna avain</button><button class="btn btn-danger" style="flex:1" onclick="window.BTL.saveKey('')">🗑️ Poista</button></div>
-<p style="font-size:.62rem;color:var(--muted);margin-top:8px">Avaimen saa osoitteesta <b>openrouter.ai/keys</b>. Kutsu maksaa mallista riippuen muutaman sentin murto-osan per analyysi.</p></div>`;})():''}
-<div class="card"><h3>🎨 Teema</h3><p style="font-size:.7rem;color:var(--muted);margin-bottom:8px">Sama sisältö, eri asu. Vaihtuu heti ilman sivun päivitystä.</p>
-<div style="display:flex;gap:6px">
-<button class="btn ${UI_THEME==='system'?'btn-primary':''}" style="flex:1;${UI_THEME!=='system'?'background:oklch(1 1 0/0.1);color:var(--c-text)':''}" onclick="setUiTheme('system')">🌙 Oletus${UI_THEME==='system'?' ✓':''}</button>
-<button class="btn ${UI_THEME==='casino'?'btn-primary':''}" style="flex:1;${UI_THEME!=='casino'?'background:oklch(1 1 0/0.1);color:var(--c-text)':''}" onclick="setUiTheme('casino')">🎰 Kasino${UI_THEME==='casino'?' ✓':''}</button>
-</div></div>
-<div class="card"><h3>🏢 Vedonlyöntitoimistot</h3><p style="font-size:.7rem;color:var(--muted);margin-bottom:8px">Lisää haluamasi toimistot nimellä ja osoitteella. Kierroskortti näyttää jokaisen toimiston kertoimet (⭐ = paras).</p>
-<div class="input-group"><label>Nimi</label><input type="text" id="bk-name" placeholder="esim. NordicBet"></div>
-<div class="input-group"><label>Osoite (URL)</label><input type="text" id="bk-url" placeholder="https://www.nordicbet.com"></div>
-<button class="btn btn-primary btn-block" style="margin-top:6px" onclick="addBookmaker()">➕ Lisää toimisto</button>
-<div style="margin-top:8px">${bkHtml}</div></div>`
+  const seg=(items,cur,fn)=>`<div class="seg">${items.map(([k,l])=>`<button class="btn${k===cur?' btn-primary':''}" aria-pressed="${k===cur}" onclick="${fn}('${k}')">${l}</button>`).join('')}</div>`;
+  const F=window.BTF,L=window.BTL;
+  const prefs=F?F.getPrefs():{};
+  const options=(F?F.DISPLAY_OPTIONS:[]).map(o=>`<label class="opt"><input type="checkbox" data-pref="${o.key}" ${prefs[o.key]!==false?'checked':''} onchange="window.BTF.toggleDisplay('${o.key}')"><span><b>${esc(o.label)}</b><small>${esc(o.hint)}</small></span></label>`).join('');
+  let llm='';
+  if(L){
+    const model=L.getModel(),known=L.SUGGESTED_MODELS.some(m=>m.id===model);
+    const opts=L.SUGGESTED_MODELS.map(m=>`<option value="${esc(m.id)}"${m.id===model?' selected':''}>${esc(m.label)}</option>`).join('')+(known?'':`<option value="${esc(model)}" selected>${esc(model)}</option>`);
+    llm=`<div class="card"><h3>LLM-analyysi</h3><p class="lead">Vetolapun "Kysy LLM:ltä" lähettää kierroksen datan OpenRouterille. Avain tallentuu vain tähän selaimeen, mutta kuka tahansa samalla koneella voi lukea sen. Käytä avainta, jonka voit mitätöidä.</p>
+<div class="input-group"><label for="admin-llm-key">OpenRouter-avain (openrouter.ai/keys)</label><input type="password" id="admin-llm-key" value="${esc(L.getApiKey())}" placeholder="sk-or-v1-..." autocomplete="off"></div>
+<div class="input-group"><label for="admin-llm-model">Malli</label><select id="admin-llm-model" onchange="window.BTL.saveModel(this.value)">${opts}</select></div>
+<div class="btn-row"><button class="btn btn-primary" onclick="window.BTL.saveKey(document.getElementById('admin-llm-key').value)">Tallenna avain</button><button class="btn btn-danger" onclick="window.BTL.saveKey('')">Poista</button></div></div>`;
+  }
+  document.getElementById('admin-content').innerHTML=`
+<div class="card"><h3>Laji</h3>${seg([['both','Molemmat'],['hockey','Jääkiekko'],['football','Jalkapallo']],SPORT,'setSport')}</div>
+<div class="card"><h3>Teema</h3>${seg([['system','Laite'],['light','Vaalea'],['dark','Tumma'],['casino','Kasino']],UI_THEME,'setUiTheme')}</div>
+<div class="card"><h3>Datalähde</h3><p class="lead">Harjoituskierroksilla voi kokeilla vetolappua ja tappioketjua ilman oikeita otteluita.</p>${seg([['live','Oikeat'],['mock','Harjoitus']],F?F.getDataSource():'live','window.BTF.switchDataSource')}
+<button class="btn btn-block" style="margin-top:8px" onclick="window.BTF.reload().then(()=>toast('Kohteet päivitetty'))">Lataa kohteet uudelleen</button></div>
+<div class="card"><h3>Näytettävät analyysit</h3><p class="lead">Valitse, mitä ottelukortilla näkyy. Luvut lasketaan silti.</p>${options}
+<button class="btn btn-block" style="margin-top:10px" onclick="window.BTF.resetDisplay()">Palauta oletukset</button></div>
+${llm}
+<div class="card"><h3>Aloita alusta</h3><p class="lead">Poistaa vedot, historian ja tappioketjut ja palauttaa kassan 100 euroon.</p>
+<button class="btn btn-danger btn-block" id="reset-header-btn" onclick="confirmReset(this)">Nollaa kaikki</button></div>`;
+}
+/** Nollausta ei voi perua, joten se vaatii toisen painalluksen neljän sekunnin sisällä */
+function confirmReset(btn){
+  if(btn.dataset.armed){resetSimulation();return}
+  btn.dataset.armed='1';btn.textContent='Vahvista: poista kaikki';
+  setTimeout(()=>{delete btn.dataset.armed;btn.textContent='Nollaa kaikki'},4000);
 }
 function addBookmaker(){
   const n=document.getElementById('bk-name').value.trim();
   const u=document.getElementById('bk-url').value.trim();
-  if(!n){toast('⚠️ Anna toimiston nimi');return}
-  if(!u){toast('⚠️ Anna osoite (URL)');return}
-  if(bookmakers.some(b=>b.name.toLowerCase()===n.toLowerCase())){toast('⚠️ '+n+' on jo listalla');return}
+  if(!n){toast('Anna toimiston nimi');return}
+  if(!u){toast('Anna osoite (URL)');return}
+  if(bookmakers.some(b=>b.name.toLowerCase()===n.toLowerCase())){toast(''+n+' on jo listalla');return}
   bookmakers.push({name:n,url:u});persistBookmakers();syncBookmakerOdds();renderAll();
-  toast('➕ '+n+' lisätty')
+  toast(''+n+' lisätty')
 }
 function removeBookmaker(idx){
   const b=bookmakers[idx];if(!b)return;
   bookmakers.splice(idx,1);persistBookmakers();
   oddsSnapshots=oddsSnapshots.filter(o=>o.bookmaker!==b.name);
-  renderAll();toast('🗑️ '+b.name+' poistettu')
+  renderAll();toast(''+b.name+' poistettu')
 }
 
 // ─── Harjoituskortit (Kierros-näkymän alaosassa): oikeat kertoimet, oma analyysi ───
@@ -1963,12 +1679,12 @@ function practiceSideHtml(m,side,label){
   let badge='';
   if(edge!=null){
     const cls=edge>0.05?'badge-green':edge>0.03?'badge-yellow':edge<0?'badge-red':'badge-muted';
-    badge=`<span class="badge ${cls}" style="font-size:.55rem">${edge>0?'+':''}${(edge*100).toFixed(1)}%</span>`;
+    badge=`<span class="badge ${cls}" style="font-size:var(--t-xs)">${edge>0?'+':''}${(edge*100).toFixed(1)}%</span>`;
   }
-  return`<div style="padding:6px;border-radius:8px;background:oklch(1 1 0/0.05);text-align:center">
-    <div style="font-size:.65rem;color:var(--c-text-muted)">${label} @ ${m.odds[idx].toFixed(2)}</div>
-    <input type="number" id="pm-${m.id}-${side}" value="${p}" min="0" max="100" step="1" placeholder="%" style="width:70px;margin:4px auto;padding:5px;border-radius:6px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:.75rem;text-align:center" oninput="updatePracticeModel('${m.id}','${side}',this.value)">
-    <div id="pe-${m.id}-${side}" style="font-size:.75rem;font-weight:700;min-height:1.2em">${badge}</div>
+  return`<div style="padding:6px;border-radius:8px;background:var(--c-sunken);text-align:center">
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted)">${label} @ ${m.odds[idx].toFixed(2)}</div>
+    <input type="number" id="pm-${m.id}-${side}" value="${p}" min="0" max="100" step="1" placeholder="%" style="width:70px;margin:4px auto;padding:5px;border-radius:6px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:var(--t-md);text-align:center" oninput="updatePracticeModel('${m.id}','${side}',this.value)">
+    <div id="pe-${m.id}-${side}" style="font-size:var(--t-md);font-weight:700;min-height:1.2em">${badge}</div>
   </div>`;
 }
 function practiceCardsHtml(){
@@ -1977,22 +1693,22 @@ function practiceCardsHtml(){
     const ip=m.odds.map(o=>(1/o)/sum*100);
     const margin=(sum-1)*100;
     return`<div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.65rem;color:var(--c-text-muted)"><span>${esc(m.league)} • ${m.time}</span><span>Unibet</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:var(--t-sm);color:var(--c-text-muted)"><span>${esc(m.league)} • ${m.time}</span><span>Unibet</span></div>
       <div class="row" style="margin-top:4px"><span class="matchup"><strong>${esc(m.home)}</strong><span class="vs">vs</span><strong>${esc(m.away)}</strong></span></div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px">
-        ${m.odds.map((o,i)=>`<button class="pk-odds" onclick="showPracticeBetPopup('${m.id}','${i===0?'home':i===1?'draw':'away'}',${o})" title="Lyö veto: ${i===0?'1':i===1?'X':'2'} @ ${o.toFixed(2)} (Unibet)"><span style="display:block;font-size:.6rem;color:var(--c-text-muted)">${i===0?'1':i===1?'X':'2'}</span><span>${o.toFixed(2)}</span></button>`).join('')}
+        ${m.odds.map((o,i)=>`<button class="pk-odds" onclick="showPracticeBetPopup('${m.id}','${i===0?'home':i===1?'draw':'away'}',${o})" title="Lyö veto: ${i===0?'1':i===1?'X':'2'} @ ${o.toFixed(2)} (Unibet)"><span style="display:block;font-size:var(--t-xs);color:var(--c-text-muted)">${i===0?'1':i===1?'X':'2'}</span><span>${o.toFixed(2)}</span></button>`).join('')}
       </div>
-      <div style="font-size:.6rem;color:var(--c-text-muted);margin-top:4px">👆 Klikkaa kerrointa asettaaksesi vedon (Unibet) — veto siirtyy vetolappuun.</div>
+      <div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:4px">Klikkaa kerrointa asettaaksesi vedon (Unibet) — veto siirtyy vetolappuun.</div>
       <div id="betpop-${m.id}" style="display:none;margin-top:4px"></div>
-      <div style="font-size:.7rem;color:var(--c-text-muted);margin-top:6px">Marginaali: <b>${margin.toFixed(1)}%</b> (kirjanpitäjän kate)</div>
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:6px">Marginaali: <b>${margin.toFixed(1)}%</b> (kirjanpitäjän kate)</div>
       <div class="progress-bar" style="margin-top:4px;height:8px"><span class="progress-fill fill-home" style="width:${ip[0].toFixed(0)}%"></span><span class="progress-fill fill-draw" style="width:${ip[1].toFixed(0)}%"></span><span class="progress-fill fill-away" style="width:${ip[2].toFixed(0)}%"></span></div>
-      <div style="display:flex;justify-content:space-between;font-size:.6rem;color:var(--c-text-muted);margin-top:2px"><span>Impl: ${ip[0].toFixed(1)}%</span><span>${ip[1].toFixed(1)}%</span><span>${ip[2].toFixed(1)}%</span></div>
-      <div style="font-size:.65rem;color:var(--c-text-muted);margin-top:8px">✍️ Oma arvio (todennäköisyydet %) — edge lasketaan arviotasi vasten:</div>
+      <div style="display:flex;justify-content:space-between;font-size:var(--t-xs);color:var(--c-text-muted);margin-top:2px"><span>Impl: ${ip[0].toFixed(1)}%</span><span>${ip[1].toFixed(1)}%</span><span>${ip[2].toFixed(1)}%</span></div>
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:8px">Oma arvio (todennäköisyydet %) — edge lasketaan arviotasi vasten:</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px">${practiceSideHtml(m,'home','1')}${practiceSideHtml(m,'draw','X')}${practiceSideHtml(m,'away','2')}</div>
-      <div style="font-size:.6rem;color:var(--c-text-muted);margin-top:4px">Edge = P(oma malli) × kerroin − 1. &gt; 3% 🟡 kandidaatti, &gt; 5% 🟢 vahva signaali.</div>
+      <div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:4px">Edge = P(oma malli) × kerroin − 1. &gt; 3% kandidaatti, &gt; 5% vahva signaali.</div>
     </div>`;
   }).join('');
-  return`<div class="card" style="border:2px solid var(--c-accent)"><h3>🎯 Harjoituskierros — oikeat kertoimet</h3><p style="font-size:.75rem;color:var(--muted);margin-top:4px">Oikeita Unibet-kohteita tältä päivältä. Marginaali ja implisiittiset todennäköisyydet lasketaan suoraan kertoimista. Syötä oma todennäköisyysarviosi nähdäksesi edgen ja value-flagit.</p></div>`+cards;
+  return`<div class="card" style="border:2px solid var(--c-accent)"><h3>Harjoituskierros — oikeat kertoimet</h3><p style="font-size:var(--t-md);color:var(--muted);margin-top:4px">Oikeita Unibet-kohteita tältä päivältä. Marginaali ja implisiittiset todennäköisyydet lasketaan suoraan kertoimista. Syötä oma todennäköisyysarviosi nähdäksesi edgen ja value-flagit.</p></div>`+cards;
 }
 function updatePracticeModel(id,side,val){
   const v=parseFloat(val);
@@ -2005,7 +1721,7 @@ function updatePracticeModel(id,side,val){
   if(!el)return;
   if(edge==null){el.innerHTML='';return}
   const cls=edge>0.05?'badge-green':edge>0.03?'badge-yellow':edge<0?'badge-red':'badge-muted';
-  el.innerHTML=`<span class="badge ${cls}" style="font-size:.55rem">${edge>0?'+':''}${(edge*100).toFixed(1)}%</span>`;
+  el.innerHTML=`<span class="badge ${cls}" style="font-size:var(--t-xs)">${edge>0?'+':''}${(edge*100).toFixed(1)}%</span>`;
 }
 function updateHockeyModel(id,side,val){
   const v=parseFloat(val);
@@ -2015,7 +1731,7 @@ function updateHockeyModel(id,side,val){
   localStorage.setItem('bt_hockey_models',JSON.stringify(hockeyModels));
   // Kertoo kummasta luvusta edge on laskettu — tyhjennys palauttaa mallin
   const originEl=document.getElementById(`ho-${id}-${side}`);
-  if(originEl)originEl.textContent=hockeyEstimate(id,side).isOwn?'✍️ oma':'🤖 malli';
+  if(originEl)originEl.textContent=hockeyEstimate(id,side).isOwn?'oma':'malli';
   // Kerroinruutujen suositusvärit seuraavat omaa arviota — kohdennettu
   // päivitys, koska renderRound() menettäisi kirjoituskohdistuksen
   refreshOddsCells(id);
@@ -2024,69 +1740,78 @@ function updateHockeyModel(id,side,val){
   if(!el)return;
   if(edge==null){el.innerHTML='';return}
   const cls=edge>0.05?'badge-green':edge>0.03?'badge-yellow':edge<0?'badge-red':'badge-muted';
-  el.innerHTML=`<span class="badge ${cls}" style="font-size:.55rem">${edge>0?'+':''}${(edge*100).toFixed(1)}%</span>`;
+  el.innerHTML=`<span class="badge ${cls}" style="font-size:var(--t-xs)">${edge>0?'+':''}${(edge*100).toFixed(1)}%</span>`;
 }
 function showPracticeBetPopup(mid,side,odds){
-  if(simResults){toast('⚠️ Kierros simuloitu — käynnistä uudelleen');return}
+  if(simResults){toast('Kierros simuloitu — käynnistä uudelleen');return}
   const el=document.getElementById('betpop-'+mid);
   if(el.style.display==='block'){el.style.display='none';return}
   const m=PRACTICE_MATCHES.find(x=>x.id===mid);if(!m)return;
   const sideLabel=side==='home'?m.home:side==='away'?m.away:'Tasapeli';
   el.style.display='block';
-  el.innerHTML=`<div style="padding:6px;background:oklch(1 1 0/0.06);border-radius:8px">
+  el.innerHTML=`<div style="padding:6px;background:var(--c-sunken);border-radius:8px">
     <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
-      <span style="font-weight:600;font-size:.8rem;min-width:50px">${side.toUpperCase()}</span>
-      <span style="font-size:.75rem;color:var(--c-text-muted)">${sideLabel} @ ${odds.toFixed(2)} • Unibet</span>
+      <span style="font-weight:600;font-size:var(--t-md);min-width:50px">${side.toUpperCase()}</span>
+      <span style="font-size:var(--t-md);color:var(--c-text-muted)">${sideLabel} @ ${odds.toFixed(2)} • Unibet</span>
     </div>
     <div style="display:flex;gap:4px;margin-bottom:6px">
-      <button class="btn" style="flex:1;font-size:.65rem;padding:4px;min-height:28px;background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="event.stopPropagation();setStake('${mid}',10)">10€</button>
-      <button class="btn" style="flex:1;font-size:.65rem;padding:4px;min-height:28px;background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="event.stopPropagation();setStake('${mid}',25)">25€</button>
-      <button class="btn" style="flex:1;font-size:.65rem;padding:4px;min-height:28px;background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="event.stopPropagation();setStake('${mid}',100)">100€</button>
+      <button class="btn btn-sm" style="flex:1" onclick="event.stopPropagation();setStake('${mid}',10)">10€</button>
+      <button class="btn btn-sm" style="flex:1" onclick="event.stopPropagation();setStake('${mid}',25)">25€</button>
+      <button class="btn btn-sm" style="flex:1" onclick="event.stopPropagation();setStake('${mid}',100)">100€</button>
     </div>
     <div style="display:flex;gap:6px;align-items:center">
-      <input type="number" id="popstake-${mid}" value="10" min="1" max="${bankroll.toFixed(0)}" style="flex:1;padding:6px;border-radius:4px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:.75rem;text-align:center">
-      <span style="font-size:.7rem;color:var(--c-text-muted)">€</span>
-      <button class="btn btn-success" style="font-size:.7rem;padding:6px 14px;min-height:36px" onclick="event.stopPropagation();confirmPracticeBet('${mid}','${side}',${odds})">✅ Veto</button>
+      <input type="number" id="popstake-${mid}" value="10" min="1" max="${bankroll.toFixed(0)}" style="flex:1;padding:6px;border-radius:4px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:var(--t-md);text-align:center">
+      <span style="font-size:var(--t-sm);color:var(--c-text-muted)">€</span>
+      <button class="btn btn-sm btn-success" onclick="event.stopPropagation();confirmPracticeBet('${mid}','${side}',${odds})">Veto</button>
     </div>
   </div>`;
 }
 function confirmPracticeBet(mid,side,odds){
   const stake=parseFloat(document.getElementById('popstake-'+mid)?.value||'0');
-  if(!stake||stake<=0||stake>bankroll){toast('⚠️ Virheellinen panos');return}
+  if(!stake||stake<=0||stake>bankroll){toast('Virheellinen panos');return}
   const m=PRACTICE_MATCHES.find(x=>x.id===mid);if(!m)return;
   bankroll-=stake;
   bets.push({id:Date.now(),game_id:mid,side,odds,stake,bookmaker:'Unibet',practice:true,home:m.home,away:m.away});
   save();updateBankroll();renderSlip();updateSlipBadge();
   document.getElementById('betpop-'+mid).style.display='none';
-  toast(`✅ Veto: ${side.toUpperCase()} ${stake.toFixed(2)}€ @ ${odds.toFixed(2)} (Unibet)`)
+  toast(`Veto: ${side.toUpperCase()} ${stake.toFixed(2)}€ @ ${odds.toFixed(2)} (Unibet)`)
 }
 function settlePracticeBet(betId,won){
   const b=bets.find(x=>x.id===betId);if(!b||!b.practice)return;
   const profit=won?b.stake*b.odds:0;
   bankroll+=profit;
-  betHistory.push({...b,won,profit,resolved_at:new Date().toISOString(),game_result:'⚽ manuaalinen ratkaisu'});
+  betHistory.push({...b,won,profit,resolved_at:new Date().toISOString(),game_result:'merkitty itse'});
   bets=bets.filter(x=>x.id!==betId);
   save();updateBankroll();renderSlip();updateSlipBadge();renderHistory();
-  toast(won?'✅ Veto voitettu! +'+profit.toFixed(2)+'€':'❌ Veto hävitty')
+  toast(won?'Veto voitettu! +'+profit.toFixed(2)+'€':'Veto hävitty')
 }
 function betSideLabel(b){if(b.practice)return b.side==='home'?b.home:b.side==='away'?b.away:'Tasapeli';const g=getGame(b.game_id);return b.side==='home'?teamName(g?.home_team_id):b.side==='away'?teamName(g?.away_team_id):'Tasapeli'}
-function betTeamsLabel(b){if(b.practice)return`${b.home} vs ${b.away} ⚽`;const g=getGame(b.game_id);return`${teamNameElo(g?.home_team_id)} vs ${teamNameElo(g?.away_team_id)}`}
-function saveAdmin(){localStorage.setItem('bt_supabase_url',document.getElementById('admin-supabase-url').value);localStorage.setItem('bt_supabase_key',document.getElementById('admin-supabase-key').value);localStorage.setItem('bt_odds_key',document.getElementById('admin-odds-key').value);toast('💾 Asetukset tallennettu')}
-function resetAdmin(){['bt_supabase_url','bt_supabase_key','bt_odds_key'].forEach(k=>localStorage.removeItem(k));toast('🔄 Asetukset palautettu');renderAdmin()}
+function betTeamsLabel(b){if(b.practice)return`${b.home} – ${b.away}`;const g=getGame(b.game_id);return`${teamNameElo(g?.home_team_id)} vs ${teamNameElo(g?.away_team_id)}`}
+function saveAdmin(){localStorage.setItem('bt_supabase_url',document.getElementById('admin-supabase-url').value);localStorage.setItem('bt_supabase_key',document.getElementById('admin-supabase-key').value);localStorage.setItem('bt_odds_key',document.getElementById('admin-odds-key').value);toast('Asetukset tallennettu')}
+function resetAdmin(){['bt_supabase_url','bt_supabase_key','bt_odds_key'].forEach(k=>localStorage.removeItem(k));toast('Asetukset palautettu');renderAdmin()}
 
-function toast(msg){const e=document.createElement('div');e.className='toast';e.textContent=msg;document.body.appendChild(e);setTimeout(()=>e.remove(),2000)}
+function toast(msg){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=msg;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 
 function switchTab(name){
   analysisGameId=null;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.querySelector(`[data-tab="${name}"]`).classList.add('active');document.getElementById(name).classList.add('active');
-  if(name==='round')renderRound();if(name==='slip')renderSlip();if(name==='tracker')renderTracker();if(name==='history')renderHistory();if(name==='teams')renderTeams();if(name==='info')renderInfo();if(name==='admin')renderAdmin()
+  document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===name;t.classList.toggle('active',on);if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));
+  document.getElementById('tab-more').classList.toggle('active',!!document.querySelector(`.tab-extra [data-tab="${name}"]`));
+  toggleMore(false);scrollTo(0,0);
+  ({round:renderRound,slip:renderSlip,tracker:renderTracker,history:renderHistory,teams:renderTeams,info:renderInfo,admin:renderAdmin})[name]?.();
   if(name==='chase'&&window.BTC)window.BTC.render();
-  if(name==='teams-fb'&&window.BTS)window.BTS.render();
-  if(name==='history'&&window.BTA&&!isHockey())window.BTA.render();
-  if(name==='history'&&window.BTRV&&!isHockey())window.BTRV.load();
-  if(window.BTV){if(name==='tracker'&&!isHockey())window.BTV.activate();else window.BTV.stop()}
-  if(window.BTHV){if(name==='tracker'&&isHockey())window.BTHV.activate();else window.BTHV.stop()}
+  if(name==='history'){
+    if(window.BTA&&showFootball())window.BTA.render();
+    if(window.BTRV)window.BTRV.load();
+  }
+  // Live-haku pyörii vain kun Seuranta on näkyvissä, kummallekin lajille erikseen
+  if(window.BTV){if(name==='tracker'&&showFootball())window.BTV.activate();else window.BTV.stop()}
+  if(window.BTHV){if(name==='tracker'&&showHockey())window.BTHV.activate();else window.BTHV.stop()}
+}
+function toggleMore(open){
+  const el=document.getElementById('tab-extra'),btn=document.getElementById('tab-more');
+  const next=open===undefined?!el.classList.contains('open'):open;
+  el.classList.toggle('open',next);btn.setAttribute('aria-expanded',String(next));
 }
 function renderAll(){renderRound();renderSlip();renderTracker();renderHistory();renderTeams();renderInfo();renderAdmin();updateBankroll();updateSlipBadge()}
 
@@ -2094,38 +1819,19 @@ function renderAll(){renderRound();renderSlip();renderTracker();renderHistory();
 // Jääkiekkovälilehdet piiloon jalkapallotilassa. Mitään ei poisteta —
 // Admin-välilehden toggle palauttaa ne.
 function applySportVisibility(){
-  document.querySelectorAll('.tab[data-sport="hockey"]').forEach(t=>{t.style.display=showHockey()?'':'none'});
-  // Tiketti #35: Jahti-välilehti on rakennettu jalkapallon kertoimien varaan
-  // (window.BTF.getSnapshot()) — piiloon jääkiekkotilassa, ei siirretty sinne.
-  document.querySelectorAll('.tab[data-sport="football"]').forEach(t=>{t.style.display=showFootball()?'':'none'});
-  const lajiIkoni=SPORT==='both'?'🏒⚽':SPORT==='hockey'?'🏒':'⚽';
-  const lajiMerkki=SPORT==='both'?'MOLEMMAT':SPORT==='hockey'?'JÄÄKIEKKO':'JALKAPALLO';
-  document.querySelector('.glass-header h1').innerHTML=lajiIkoni+' BetTracker <span class="demo-badge">'+lajiMerkki+'</span>';
-  // Seuranta on molemmilla lajeilla, mutta ikoni kertoo kummasta on kyse
-  const tr=document.querySelector('.tab[data-tab="tracker"]');
-  if(tr)tr.textContent=lajiIkoni+' Seuranta';
-  // Jos aktiivinen välilehti piilotettiin, siirry Kierrokseen
-  const active=document.querySelector('.tab.active');
-  if(active&&active.style.display==='none')switchTab('round');
+  document.querySelectorAll('[data-sport="football"]').forEach(t=>{t.style.display=showFootball()?'':'none'});
 }
 function setSport(sport){
-  SPORT=sport;localStorage.setItem('bt_sport',sport);
-  toast(sport==='both'?'🏒⚽ Molemmat lajit näkyvissä':sport==='hockey'?'🏒 Jääkiekko näkyvissä':'⚽ Jalkapallo näkyvissä');
-  // Koko sivun uudelleenlataus on tässä oikea ratkaisu: lajinvaihto muuttaa
-  // sekä datalähteen että moduulien alustuksen, ja osittainen vaihto jättäisi
-  // vanhaa tilaa roikkumaan.
-  setTimeout(()=>location.reload(),400);
+  if(sport===SPORT)return;
+  localStorage.setItem('bt_sport',sport);
+  location.reload();
 }
-
 // Teeman vaihto on pelkkää CSS-muuttujien uudelleenmäärittelyä — ei tarvitse
 // ladata sivua uudelleen tai hakea dataa uusiksi.
 function setUiTheme(theme){
   UI_THEME=theme;localStorage.setItem('bt_ui_theme',theme);
-  applyUiTheme();
-  renderAdmin();
-  toast(theme==='casino'?'🎰 Kasino-teema käytössä':'🌙 Oletusteema käytössä');
+  applyUiTheme();renderAdmin();
 }
-
 // ─── Silta jalkapallomoduuleille (public/app/*.js) ───────────────────────
 // Kapea, dokumentoitu rajapinta. Moduulit eivät koske jääkiekkokoodiin
 // eivätkä globaaleihin muuttujiin suoraan.
@@ -2167,23 +1873,20 @@ window.BT={
    * tietää kummasta lajista on kyse, se saa aina saman muodon.
    */
   getChaseMatches(){
-    if(!isHockey()){
-      return (window.BTF&&window.BTF.getSnapshot&&window.BTF.getSnapshot()?.matches||[]).map(m=>({
+    const sport=id=>String(id).startsWith('icehockey_')?'hockey':'football';
+    const mock=window.BTF?.getDataSource()==='mock';
+    return (window.BTF?.getSnapshot()?.matches||[])
+      .filter(m=>m.best&&(mock||((SPORT==='both'||sport(m.id)===SPORT)&&Date.parse(m.kickoff)>Date.now())))
+      .map(m=>({
         id:m.id,home:m.home.name,away:m.away.name,
         sides:{home:{odds:m.best.home,book:m.best.home_book},draw:{odds:m.best.draw,book:m.best.draw_book},away:{odds:m.best.away,book:m.best.away_book}},
       }));
-    }
-    return games.filter(g=>g.status==='upcoming').map(g=>{
-      const o=getOdds(g.id);
-      return{
-        id:g.id,home:teamName(g.home_team_id),away:teamName(g.away_team_id),
-        sides:o?{home:{odds:o.home_odds,book:o.home_best},draw:{odds:o.draw_odds,book:o.draw_best},away:{odds:o.away_odds,book:o.away_best}}:null,
-      };
-    }).filter(m=>m.sides);
   },
 };
 
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
+document.addEventListener('click',e=>{if(!e.target.closest('#tab-bar'))toggleMore(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMore(false);closeBankrollModal()}});
 document.getElementById('bankroll-modal').addEventListener('click',function(e){if(e.target===this)closeBankrollModal()});
 
 applySportVisibility();

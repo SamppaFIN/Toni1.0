@@ -201,7 +201,7 @@ function previewRow(p) {
   const cell = (side) => {
     const active = p.pick === side;
     return `<span style="display:inline-block;min-width:30px;text-align:center;padding:1px 3px;border-radius:3px;font-variant-numeric:tabular-nums;${
-      active ? 'background:var(--c-accent,oklch(.7 .17 145));color:#000;font-weight:700' : 'opacity:.65'
+      active ? 'background:var(--c-accent,oklch(.7 .17 145));color:var(--c-on-accent);font-weight:700' : 'opacity:.65'
     }">${Math.round(p.probs[side] * 100)}</span>`;
   };
 
@@ -212,16 +212,16 @@ function previewRow(p) {
     .slice(0, 4)
     .map(
       (f) =>
-        `<span title="${esc(f.detail)}" style="font-size:.53rem;padding:1px 4px;border-radius:8px;background:oklch(1 1 0/0.08);white-space:nowrap">${
-          f.side === 'home' ? '🏠' : f.side === 'away' ? '✈️' : '⚪'
+        `<span title="${esc(f.detail)}" style="font-size:var(--t-xs);padding:1px 4px;border-radius:8px;background:var(--c-sunken);white-space:nowrap">${
+          f.side === 'home' ? '' : f.side === 'away' ? '' : ''
         } ${esc(f.label)}</span>`
     )
     .join(' ');
 
   return `<div style="grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:2px 0 4px">
-    <span style="font-size:.53rem;color:var(--c-text-muted)">malli</span>
+    <span style="font-size:var(--t-xs);color:var(--c-text-muted)">malli</span>
     ${cell('home')}${cell('draw')}${cell('away')}
-    <span style="font-size:.53rem;color:var(--c-text-muted)">→ ${PICK_LABEL[p.pick]} · luottamus ${conf} %</span>
+    <span style="font-size:var(--t-xs);color:var(--c-text-muted)">→ ${PICK_LABEL[p.pick]} · luottamus ${conf} %</span>
     ${chips}
   </div>`;
 }
@@ -274,14 +274,10 @@ function countFor(date) {
 // ─── Renderöinti ──────────────────────────────────────────────────────────
 
 function arrow(direction, target) {
-  const label = direction > 0 ? '›' : '‹';
-  if (!target) {
-    return `<button class="day-btn" disabled style="opacity:.35;cursor:default;min-width:34px"
-      title="Ei ${direction > 0 ? 'myöhempiä' : 'aiempia'} ottelupäiviä">${label}</button>`;
-  }
-  const title = direction > 0 ? 'Seuraava ottelupäivä' : 'Edellinen ottelupäivä';
-  return `<button class="day-btn" style="min-width:34px"
-    onclick="window.BTL2.select('${esc(target)}')" title="${title}: ${esc(target)}">${label}</button>`;
+  const svg = `<svg class="i" aria-hidden="true"><use href="#i-${direction > 0 ? 'right' : 'left'}"/></svg>`;
+  const name = direction > 0 ? 'Seuraava ottelupäivä' : 'Edellinen ottelupäivä';
+  if (!target) return `<button class="day-btn" disabled aria-label="Ei ${direction > 0 ? 'myöhempiä' : 'aiempia'} ottelupäiviä">${svg}</button>`;
+  return `<button class="day-btn" onclick="window.BTL2.select('${esc(target)}')" aria-label="${name}" title="${name}: ${esc(target)}">${svg}</button>`;
 }
 
 /**
@@ -298,14 +294,11 @@ function current(selected, today) {
   const isToday = selected === today;
   const n = countFor(selected);
   const known = Boolean(calendar?.days?.length);
-  const sub = !known ? '' : n === 1 ? '1 ottelu' : `${n} ottelua`;
-
+  const sub = [known ? (n === 1 ? '1 ottelu' : `${n} ottelua`) : '', isToday ? '' : 'palaa tähän päivään'].filter(Boolean).join(', ');
   return `<button class="day-btn day-current${isToday ? ' active' : ''}"
-    style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15${isToday ? ';cursor:default' : ''}"
     ${isToday ? 'disabled' : `onclick="window.BTL2.select('${esc(today)}')"`}
     title="${isToday ? 'Katsot tätä päivää' : `Palaa tähän päivään (${esc(today)})`}">
-    <span style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${esc(navLabel(selected, today))}</span>
-    <span style="font-size:.55rem;opacity:.75;white-space:nowrap">${esc(sub)}${isToday ? '' : ' · ↩ tänään'}</span>
+    <b>${esc(navLabel(selected, today))}</b><small>${esc(sub)}</small>
   </button>`;
 }
 
@@ -325,10 +318,10 @@ export function renderNav(today = todayKey()) {
 
   const warn =
     loadState === 'failed'
-      ? `<div style="font-size:.58rem;color:var(--c-text-muted);margin:0 0 6px 3px">Otteluohjelmaa ei saatu (${esc(failReason)}) — nuolet siirtyvät vuorokauden kerrallaan.</div>`
+      ? `<div style="font-size:var(--t-xs);color:var(--c-text-muted);margin:0 0 6px 3px">Otteluohjelmaa ei saatu (${esc(failReason)}) — nuolet siirtyvät vuorokauden kerrallaan.</div>`
       : '';
 
-  return `<div class="day-nav" style="display:flex;gap:5px;align-items:stretch;margin:0 0 6px 0">${bar}</div>${warn}`;
+  return `<div class="day-nav">${bar}</div>${warn}`;
 }
 
 /** Valitun päivän ottelut listana — käytetään kun kertoimia ei ole */
@@ -357,12 +350,12 @@ export function renderDayFixtures(date, knownIds = new Set()) {
                 ? '<span style="color:var(--c-danger)">käynnissä</span>'
                 : `<span style="color:var(--c-text-muted)">${esc(time)}</span>`;
           const p = m.status === 'upcoming' ? previewFor(m) : null;
-          return `<div style="display:grid;grid-template-columns:1fr auto;gap:8px;font-size:.66rem;padding:3px 0;border-bottom:1px dashed oklch(1 1 0/0.07)">
+          return `<div style="display:grid;grid-template-columns:1fr auto;gap:8px;font-size:var(--t-sm);padding:3px 0;border-bottom:1px solid var(--c-line)">
             <span>${esc(m.home)} – ${esc(m.away)}</span>${result}${p ? previewRow(p) : ''}
           </div>`;
         })
         .join('');
-      return `<div style="margin-top:7px"><div style="font-size:.62rem;font-weight:700;color:var(--c-text-muted);letter-spacing:.03em">${esc(league)}</div>${rows}</div>`;
+      return `<div style="margin-top:7px"><div style="font-size:var(--t-sm);font-weight:700;color:var(--c-text-muted);letter-spacing:.03em">${esc(league)}</div>${rows}</div>`;
     })
     .join('');
 
@@ -380,14 +373,14 @@ export function renderDayFixtures(date, knownIds = new Set()) {
         : `${list.length - withOdds} odottaa kertoimia · ${withOdds} haettu muttei arkistoitu.`;
 
   return `<div class="card">
-    <div style="font-size:.72rem;font-weight:700">📋 Otteluohjelma</div>
-    <div style="font-size:.6rem;color:var(--c-text-muted);margin-top:2px">
+    <div style="font-size:var(--t-sm);font-weight:700">Otteluohjelma</div>
+    <div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:2px">
       ${list.length} ottelua. ${esc(caption)}
     </div>
     ${
       withPreview
-        ? `<div style="font-size:.58rem;color:var(--c-text-muted);margin-top:3px">
-             📐 ${withPreview} ottelulle mallin arvio. Se kertoo mitä malli odottaa — EI sitä kannattaako vetoa lyödä,
+        ? `<div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:3px">
+             ${withPreview} ottelulle mallin arvio. Se kertoo mitä malli odottaa — EI sitä kannattaako vetoa lyödä,
              koska ilman kerrointa odotusarvoa ei voi laskea.
            </div>`
         : ''

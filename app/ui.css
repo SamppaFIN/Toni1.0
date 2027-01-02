@@ -1,0 +1,374 @@
+/* BetTracker — ulkoasu 2027
+ *
+ * Aihe on kuponki ja kaukalo. Kortin 1/X/2-ruudut ovat kupongin ruutuja, ja
+ * jokaisessa on pieni kenttä ylhäältä: keskiviiva on markkinan todennäköisyys,
+ * kiekko (tai pallo) on malli. Siniviivat ovat 2 prosenttiyksikön kohdalla,
+ * koska vasta sen ylittävä ero kelpaa panossuositukseksi (MIN_PROB_EDGE).
+ * Value-kohde merkitään keltaisella kuten tussilla kuponkiin. Keltaista ei
+ * käytetä mihinkään muuhun.
+ *
+ * Värit tulevat muuttujista. Vaalea ja tumma seuraavat laitteen asetusta,
+ * ellei teemaa ole valittu Asetuksista (data-ui-theme).
+ */
+
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --c-bg:light-dark(#e6ecf2,#0c1828);
+  --c-surface:light-dark(#fff,#14243a);
+  --c-surface-hover:light-dark(#f2f6fa,#1c3049);
+  --c-sunken:light-dark(#eef3f7,#0f1d30);
+  --c-line:light-dark(#d3dde7,#2b405b);
+  --c-line-strong:light-dark(#74869b,#6a829f);
+  --c-text:light-dark(#0f2036,#edf3f9);
+  --c-text-muted:light-dark(#485a70,#a5b7cb);
+  --c-accent:light-dark(#1a56b0,#8fb9ff);
+  --c-on-accent:light-dark(#fff,#0b1a30);
+  --c-danger:light-dark(#b81c2c,#ff8a8a);
+  --c-success:light-dark(#0a6b43,#66daa6);
+  --c-warning:light-dark(#7d4f00,#f2c65f);
+  --c-orange:light-dark(#9a4a00,#ffb070);
+  --c-mark:#ffe14d;
+  --c-on-mark:#1c1700;
+
+  --ice:light-dark(#f6fbff,#dbe8f3);
+  --ice-edge:light-dark(#b9cad9,#dbe8f3);
+  --rink-red:#cf2435;
+  --rink-blue:#1f5fc4;
+  --puck:#0e1826;
+  --pitch:light-dark(#4a9c62,#3b8651);
+  --pitch-line:#ffffffc4;
+
+  /* vanhat nimet, joihin osa näkymistä viittaa */
+  --muted:var(--c-text-muted);--green:var(--c-success);--red:var(--c-danger);
+
+  --t-xs:.75rem;--t-sm:.8125rem;--t-md:.9375rem;--t-lg:1.125rem;--t-xl:1.5rem;
+  --font:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:var(--font);
+  --radius:8px;--radius-cell:4px;
+  --touch:44px;
+  --nav-h:64px;
+}
+:root[data-ui-theme="light"]{color-scheme:light}
+:root[data-ui-theme="dark"]{color-scheme:dark}
+:root[data-ui-theme="casino"]{
+  color-scheme:dark;
+  --c-bg:#0b241b;--c-surface:#123327;--c-surface-hover:#1a4334;--c-sunken:#0d2a20;
+  --c-line:#8a6d2c66;--c-line-strong:#a98b46;
+  --c-text:#f6efdc;--c-text-muted:#c2bd9d;
+  --c-accent:#e3bd5b;--c-on-accent:#221a04;
+  --c-danger:#ff9a8c;--c-success:#8fdca8;--c-warning:#f2c65f;--c-orange:#ffb070;
+  --ice:#0f4a35;--ice-edge:#a98b46;--rink-red:#e3bd5b;--rink-blue:#8fdca8;--puck:#f6efdc;
+  --pitch:#0f4a35;--pitch-line:#e3bd5b99;
+  --font-display:Cinzel,Georgia,serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{
+  font-family:var(--font);font-size:var(--t-md);line-height:1.5;font-weight:420;
+  background:var(--c-bg);color:var(--c-text);
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);
+}
+button,input,select,textarea{font:inherit;color:inherit}
+b,strong{font-weight:680}
+h3{font-family:var(--font-display);font-size:var(--t-lg);font-weight:720;font-stretch:108%;line-height:1.25;text-wrap:balance}
+h4{font-size:var(--t-md);font-weight:700}
+a{color:var(--c-accent)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+p{text-wrap:pretty}
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px;border-radius:3px}
+::selection{background:var(--c-mark);color:var(--c-on-mark)}
+
+/* ── Yläpalkki ─────────────────────────────────────────── */
+.glass-header{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:12px;
+  min-height:56px;padding:6px 12px 6px 16px;padding-top:max(6px,env(safe-area-inset-top));
+  background:var(--c-surface);border-bottom:1px solid var(--c-line);
+}
+.glass-header h1{font-family:var(--font-display);font-size:1.25rem;font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:1}
+.bankroll{
+  margin-left:auto;display:flex;align-items:baseline;gap:8px;min-height:var(--touch);padding:0 12px;align-items:center;
+  background:none;border:1px solid var(--c-line);border-radius:var(--radius);cursor:pointer;
+}
+.bankroll:hover{background:var(--c-surface-hover)}
+.bankroll small{font-size:var(--t-sm);color:var(--c-text-muted)}
+.bankroll-amount{font-weight:720;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.bankroll-amount.negative{color:var(--c-danger)}
+
+/* ── Välilehdet: puhelimella alapalkki, leveällä sivupalkki ── */
+.tabs{
+  position:fixed;inset:auto 0 0;z-index:110;display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--c-surface);border-top:1px solid var(--c-line);padding-bottom:env(safe-area-inset-bottom);
+}
+.tab,.tab-more{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:var(--nav-h);padding:6px 2px;background:none;border:0;cursor:pointer;
+  color:var(--c-text-muted);font-size:var(--t-xs);font-weight:560;white-space:nowrap;
+}
+.tab .i,.tab-more .i{width:24px;height:24px}
+.tab:hover,.tab-more:hover{color:var(--c-text)}
+.tab.active,.tab-more.active{color:var(--c-accent);font-weight:700}
+.tab.active::before,.tab-more.active::before{content:"";position:absolute;inset:-1px 22% auto;height:3px;background:var(--c-accent)}
+#slip-count:empty{display:none}
+#slip-count{
+  position:absolute;top:7px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  background:var(--c-mark);color:var(--c-on-mark);font-size:.6875rem;font-weight:760;line-height:18px;text-align:center;
+}
+.tab-extra{
+  display:none;position:fixed;inset:auto 0 calc(var(--nav-h) + env(safe-area-inset-bottom));
+  grid-template-columns:1fr 1fr;gap:1px;background:var(--c-line);border-block:1px solid var(--c-line);
+}
+.tab-extra.open{display:grid}
+.tab-extra .tab{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 20px;font-size:var(--t-md);background:var(--c-surface);color:var(--c-text)}
+.tab-extra .tab.active{color:var(--c-accent)}
+.tab-extra .tab.active::before{display:none}
+
+/* ── Näkymät ───────────────────────────────────────────── */
+.view{display:none;padding:12px 10px;max-width:1180px;margin:0 auto}
+.view.active{display:block}
+.view-title{font-family:var(--font-display);font-size:1.5rem;font-weight:780;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;margin:4px 4px 12px}
+.card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.card>h3{margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.lead,.hint{font-size:var(--t-sm);color:var(--c-text-muted);line-height:1.5}
+.lead{margin-bottom:10px;max-width:65ch}
+.empty{text-align:center;padding:32px 16px;color:var(--c-text-muted)}
+.pos{color:var(--c-success)}.neg{color:var(--c-danger)}
+.tnum{font-variant-numeric:tabular-nums}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{font-size:var(--t-xl);font-weight:740;font-stretch:92%;font-variant-numeric:tabular-nums;line-height:1.2}
+.metric-label{font-size:var(--t-sm);color:var(--c-text-muted)}
+
+.badge{display:inline-block;font-size:var(--t-xs);font-weight:680;line-height:1.5;padding:1px 7px;border-radius:var(--radius-cell);white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge-green{background:color-mix(in srgb,var(--c-success) 16%,var(--c-surface));color:var(--c-success)}
+.badge-yellow{background:var(--c-mark);color:var(--c-on-mark)}
+.badge-red{background:color-mix(in srgb,var(--c-danger) 14%,var(--c-surface));color:var(--c-danger)}
+.badge-orange{background:color-mix(in srgb,var(--c-orange) 16%,var(--c-surface));color:var(--c-orange)}
+.badge-muted{background:var(--c-sunken);color:var(--c-text-muted)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:var(--touch);padding:8px 16px;
+  background:var(--c-sunken);color:var(--c-text);border:1px solid var(--c-line);border-radius:var(--radius);
+  font-size:var(--t-md);font-weight:640;line-height:1.2;cursor:pointer;
+}
+.btn:hover{border-color:var(--c-line-strong)}
+.btn:active{translate:0 1px}
+.btn:disabled{opacity:.6;cursor:default}
+.btn-primary,.btn-success{background:var(--c-accent);color:var(--c-on-accent);border-color:var(--c-accent)}
+.btn-danger{background:none;color:var(--c-danger);border-color:color-mix(in srgb,var(--c-danger) 55%,transparent)}
+.btn-block{display:flex;width:100%}
+.btn-sm{min-height:40px;padding:6px 12px;font-size:var(--t-sm)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row>.btn{flex:1}
+
+.seg{display:flex;border:1px solid var(--c-line-strong);border-radius:var(--radius);overflow:hidden}
+.seg>.btn{flex:1;border:0;border-radius:0;background:none;min-height:42px;padding:6px 10px;font-size:var(--t-sm)}
+.seg>.btn+.btn{border-left:1px solid var(--c-line-strong)}
+.seg>.btn:hover{background:var(--c-surface-hover)}
+.seg>.btn-primary,.seg>.btn-primary:hover{background:var(--c-accent);color:var(--c-on-accent)}
+
+.input-group{margin:10px 0}
+.input-group label{display:block;font-size:var(--t-sm);font-weight:600;margin-bottom:4px}
+input,select,textarea{min-height:var(--touch);padding:8px 10px;border:1px solid var(--c-line-strong);border-radius:6px;background:var(--c-surface);max-width:100%}
+input:not([type=checkbox]),select{font-size:1rem}
+.input-group :is(input,select){width:100%}
+input::placeholder{color:var(--c-text-muted);opacity:1}
+details>summary{cursor:pointer;min-height:var(--touch);display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;margin-left:auto;margin-right:4px;transition:rotate .15s}
+details[open]>summary::after{rotate:225deg;translate:0 2px}
+
+/* ── Päivä ja laji ─────────────────────────────────────── */
+.round-head{display:grid;gap:10px;margin-bottom:12px}
+.day-nav{display:grid;grid-template-columns:48px 1fr 48px;border:1px solid var(--c-line);border-radius:var(--radius);background:var(--c-surface);overflow:hidden}
+.day-btn{min-height:52px;background:var(--c-sunken);border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.day-btn:disabled{cursor:default}
+.day-btn[disabled]:not(.day-current){color:var(--c-line-strong)}
+.day-btn:not(:disabled):hover{background:var(--c-surface-hover)}
+.day-btn .i{width:22px;height:22px}
+.day-current{background:var(--c-surface);border-inline:1px solid var(--c-line)}
+.day-current b{font-size:1.0625rem;font-weight:720}
+.day-current small{font-size:var(--t-sm);color:var(--c-text-muted)}
+.source{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 4px;font-size:var(--t-sm);color:var(--c-text-muted)}
+.source b{color:var(--c-text)}
+.source details{flex-basis:100%}
+.source summary{min-height:32px;font-weight:500}
+
+/* ── Ottelukortti ──────────────────────────────────────── */
+.match{padding:0;overflow:hidden}
+.match-body{padding:12px 14px 0}
+.match-body>:last-child:not(.sections){margin-bottom:14px}
+.match-meta{display:flex;justify-content:space-between;gap:10px;font-size:var(--t-sm);color:var(--c-text-muted)}
+.matchup{display:grid;gap:1px;margin:4px 0 12px}
+.matchup strong{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:1.1875rem;font-weight:700;font-stretch:92%;line-height:1.3;letter-spacing:-.005em}
+.matchup .vs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.elo{font-family:var(--font);font-size:var(--t-sm);font-weight:480;font-stretch:100%;color:var(--c-text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.final-score{font-size:1.5rem;font-weight:760;font-variant-numeric:tabular-nums}
+
+.coupon{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pick{display:flex;flex-direction:column;border:1px solid var(--c-line-strong);border-radius:var(--radius-cell);background:var(--c-surface);text-align:left;overflow:hidden;min-width:0}
+button.pick{cursor:pointer}
+button.pick:hover{border-color:var(--c-accent);box-shadow:inset 0 0 0 1px var(--c-accent)}
+.pick-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding:6px 9px 0;width:100%}
+.pick-side{font-size:var(--t-sm);font-weight:640;color:var(--c-text-muted)}
+.pick-odds{font-size:1.375rem;font-weight:740;font-stretch:88%;font-variant-numeric:tabular-nums;line-height:1.2}
+.pick-book{padding:0 9px 6px;font-size:var(--t-xs);color:var(--c-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.pick-ev{padding:5px 9px 6px;font-size:var(--t-sm);font-weight:640;font-variant-numeric:tabular-nums;width:100%;white-space:nowrap}
+.pick-ev small{display:block;font-size:var(--t-xs);font-weight:460;color:var(--c-text-muted)}
+.pick.value-candidate{border-color:var(--c-text);box-shadow:inset 0 0 0 2px var(--c-mark)}
+.pick.value-strong,.pick.value-elite{background:var(--c-mark);color:var(--c-on-mark);border-color:var(--c-on-mark)}
+.pick:is(.value-strong,.value-elite) :is(.pick-side,.pick-book,.pick-ev,.pick-ev small){color:inherit}
+
+/* Kenttä: keskiviiva = markkina, kiekko = malli, siniviivat = ±2 pp */
+.rink{
+  position:relative;height:22px;width:100%;border-block:1px solid var(--ice-edge);
+  background:
+    linear-gradient(var(--rink-red),var(--rink-red)) 50%/2px 100% no-repeat,
+    linear-gradient(var(--rink-blue),var(--rink-blue)) 39.25%/2px 100% no-repeat,
+    linear-gradient(var(--rink-blue),var(--rink-blue)) 60.75%/2px 100% no-repeat,
+    var(--ice);
+}
+.rink.football{
+  border-color:transparent;
+  background:
+    linear-gradient(var(--pitch-line),var(--pitch-line)) 50%/2px 100% no-repeat,
+    linear-gradient(var(--pitch-line),var(--pitch-line)) 39.25%/1px 100% no-repeat,
+    linear-gradient(var(--pitch-line),var(--pitch-line)) 60.75%/1px 100% no-repeat,
+    var(--pitch);
+}
+.rink i{position:absolute;top:50%;left:var(--x);width:13px;height:13px;border-radius:50%;translate:-50% -50%;background:var(--puck);box-shadow:0 0 0 1.5px var(--ice)}
+.rink.football i{background:#fff;box-shadow:0 0 0 1.5px #10261a}
+
+.verdict{margin-top:10px;font-size:var(--t-sm);line-height:1.5}
+.verdict b{font-variant-numeric:tabular-nums}
+.facts{margin-top:8px;font-size:var(--t-sm);color:var(--c-text-muted);display:flex;flex-wrap:wrap;gap:0 14px}
+.factor-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.factor-pill{font-size:var(--t-sm);padding:2px 8px;border-left:3px solid var(--c-line-strong);background:var(--c-sunken)}
+.factor-pill.tone-success{border-color:var(--c-success)}
+.factor-pill.tone-danger{border-color:var(--c-danger)}
+.factor-pill.tone-warning{border-color:var(--c-warning)}
+
+.books{margin-top:10px;border-top:1px solid var(--c-line)}
+.books summary{font-size:var(--t-sm)}
+.odds-list{display:grid;gap:5px;padding-bottom:10px}
+.odds-row{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,1fr);gap:5px;align-items:center}
+.odds-head span{font-size:var(--t-sm);color:var(--c-text-muted);text-align:center}
+.odds-head span:first-child{text-align:left}
+.bk-name{font-size:var(--t-sm);font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--c-text)}
+a.bk-link{text-decoration:underline;text-decoration-color:var(--c-line-strong);text-underline-offset:3px;padding:8px 0}
+a.bk-link:hover{color:var(--c-accent)}
+.odds-row .bk-odds{
+  min-height:44px;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;
+  border:1px solid var(--c-line);border-radius:var(--radius-cell);background:none;cursor:pointer;
+  font-size:var(--t-md);font-weight:600;font-variant-numeric:tabular-nums;
+}
+.odds-row button.bk-odds:hover{border-color:var(--c-accent)}
+.odds-row .bk-odds.best{border-color:var(--c-text);font-weight:760}
+.odds-row .bk-odds.value-candidate{box-shadow:inset 0 0 0 2px var(--c-mark)}
+.odds-row .bk-odds:is(.value-strong,.value-elite){background:var(--c-mark);color:var(--c-on-mark)}
+.odds-row .bk-odds:is(.value-strong,.value-elite) .ev{color:inherit}
+.historic{cursor:default!important}
+.ev{font-size:var(--t-xs);font-weight:480}
+.ev-bad,.ev-flat{color:var(--c-text-muted)}
+.ev-ok,.ev-good,.ev-wow{color:var(--c-success);font-weight:660}
+
+.sections{display:flex;gap:0;margin:0 -14px 0;padding:0 8px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--c-line)}
+.sections button{flex:none;min-height:46px;padding:0 10px;background:none;border:0;border-bottom:3px solid transparent;font-size:var(--t-sm);font-weight:600;color:var(--c-text-muted);cursor:pointer;white-space:nowrap}
+.sections button:hover{color:var(--c-text)}
+.sections button[aria-expanded=true]{color:var(--c-accent);border-color:var(--c-accent)}
+.section-body{padding-top:12px;border-top:1px solid var(--c-line);margin-top:-1px}
+.panel{padding:12px;background:var(--c-sunken);border-radius:6px;font-size:var(--t-sm)}
+
+.stake{margin-top:10px;padding:12px;background:var(--c-sunken);border-radius:6px;display:grid;gap:10px}
+.stake-amounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
+.stake-go{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.stake-go input{width:100%;text-align:right;font-weight:680;font-variant-numeric:tabular-nums}
+.mine{margin-top:10px;padding-top:8px;border-top:1px solid var(--c-line);font-size:var(--t-sm)}
+
+/* ── Taulukot ja palkit ────────────────────────────────── */
+.scroll-x{overflow-x:auto;margin:0 -14px;padding:0 14px}
+table.data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--t-sm)}
+table.data th{font-weight:560;color:var(--c-text-muted);text-align:right;padding:6px 6px;white-space:nowrap}
+table.data td{padding:9px 6px;border-top:1px solid var(--c-line);text-align:right;white-space:nowrap}
+table.data :is(th,td):first-child{text-align:right;padding-left:0;width:1.6em;color:var(--c-text-muted)}
+table.data :is(th,td):nth-child(2){text-align:left}
+table.data td:nth-child(2){font-weight:640;font-size:var(--t-md)}
+table.data.plain :is(th,td):first-child{text-align:left;width:auto;color:var(--c-text)}
+table.data.plain :is(th,td):nth-child(2){text-align:right;font-weight:inherit;font-size:inherit}
+.form{display:inline-flex;gap:3px}
+.form i{width:18px;height:18px;border-radius:3px;font:700 .6875rem/18px var(--font);text-align:center;background:var(--c-sunken);color:var(--c-text-muted)}
+.form i.W{background:var(--c-success);color:var(--c-surface)}
+.form i.L{background:none;box-shadow:inset 0 0 0 1px var(--c-line-strong)}
+
+.progress-bar{display:flex;height:8px;border-radius:2px;overflow:hidden;background:var(--c-sunken);margin-top:6px}
+.progress-fill{height:100%}
+.fill-home{background:var(--c-accent)}.fill-draw{background:var(--c-line-strong)}.fill-away{background:var(--c-danger)}
+.goal-list{font-size:var(--t-sm);color:var(--c-text-muted);margin-top:6px}
+
+.cmp{display:grid;grid-template-columns:1fr auto auto;gap:4px 18px;align-items:baseline;font-variant-numeric:tabular-nums}
+.cmp>*{padding:7px 0;border-top:1px solid var(--c-line)}
+.cmp>:nth-child(-n+3){border-top:0;padding-top:0;font-size:var(--t-sm);color:var(--c-text-muted)}
+.cmp>:not(:nth-child(3n+1)){text-align:right}
+
+/* ── Ilmoitus ja ikkuna ────────────────────────────────── */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);translate:-50%;z-index:9999;
+  max-width:calc(100vw - 24px);width:max-content;padding:12px 18px;border-radius:var(--radius);
+  background:var(--c-text);color:var(--c-surface);font-weight:600;font-size:var(--t-md);animation:toast .2s ease-out;
+}
+@keyframes toast{from{opacity:0;transform:translateY(10px)}}
+.modal-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:flex-end;justify-content:center;background:#06101ca6}
+.modal-overlay>.card{width:100%;max-width:440px;margin:0;border-radius:14px 14px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+
+/* ── Leveä näyttö ──────────────────────────────────────── */
+@media (min-width:900px){
+  :root{--nav-h:0px}
+  body{padding-left:216px;padding-bottom:40px}
+  .glass-header{margin-left:-216px;padding-inline:24px}
+  .tabs{inset:57px auto 0 0;width:216px;display:flex;flex-direction:column;border-top:0;border-right:1px solid var(--c-line);padding:16px 12px;gap:2px;z-index:90;overflow-y:auto}
+  .tab,.tab-extra .tab{flex-direction:row;justify-content:flex-start;gap:12px;min-height:44px;flex:none;padding:0 12px;font-size:var(--t-md);border-radius:var(--radius);color:var(--c-text-muted);background:none}
+  .tab:hover{background:var(--c-surface-hover)}
+  .tab.active,.tab-extra .tab.active{background:var(--c-sunken);color:var(--c-text)}
+  .tab.active::before{display:none}
+  .tab .i{width:20px;height:20px}
+  .tab-more{display:none}
+  .tab-extra{display:contents}
+  #slip-count{position:static;margin-left:auto}
+  .view{padding:24px 28px}
+  .round-head{grid-template-columns:minmax(300px,420px) minmax(260px,340px) 1fr;align-items:center}
+  .match-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px;align-items:start}
+  .match-grid>.card{margin:0}
+  #tracker .cols,#history .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .modal-overlay{align-items:center}
+  .modal-overlay>.card{border-radius:14px}
+  .toast{left:calc(50% + 108px)}
+}
+
+/* ── Kasino: messinki ja huopa ─────────────────────────── */
+:root[data-ui-theme="casino"] body{background-image:repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 26px),repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 26px)}
+:root[data-ui-theme="casino"] .glass-header{border-bottom:2px solid var(--c-accent)}
+:root[data-ui-theme="casino"] .matchup strong{font-family:var(--font-display);font-size:1.0625rem}
+:root[data-ui-theme="casino"] .rink i{box-shadow:0 0 0 1.5px #0b241b}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Valintarivit asetuksissa */
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--c-line);cursor:pointer}
+.opt input{min-height:0;width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--c-accent)}
+.opt small{display:block;font-size:var(--t-sm);color:var(--c-text-muted)}
+
+/* Valintarivit asetuksissa */
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--c-line);cursor:pointer}
+.opt input{min-height:0;width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--c-accent)}
+.opt small{display:block;font-size:var(--t-sm);color:var(--c-text-muted)}
+
+/* Kierroksen avaaja historiassa */
+.round-toggle{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:36px;margin-bottom:2px;background:none;border:0;text-align:left;cursor:pointer}
+.round-toggle strong{font-size:var(--t-lg)}
+.round-toggle strong::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -3px}
+.round-toggle[aria-expanded=true] strong::after{rotate:225deg;translate:0 1px}

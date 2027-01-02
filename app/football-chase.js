@@ -170,8 +170,8 @@ export function resolveStep(chainId, won) {
 
   const { step } = lastStepState(chain);
   const label = won
-    ? `✅ Tappioketjun askel ${step.step} — voitto`
-    : `❌ Tappioketjun askel ${step.step} — häviö`;
+    ? `Tappioketjun askel ${step.step} — voitto`
+    : `Tappioketjun askel ${step.step} — häviö`;
   window.BT.settleFootballBet(step.betId, won, label);
 
   if (won) {
@@ -264,8 +264,8 @@ function stakeChip(step, index, chain) {
   const icon = { won: '✓', lost: '✕', pending: '…' }[state];
 
   return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px">
-    <div style="width:52px;height:52px;border-radius:50%;background:${bg};color:${fg};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;box-shadow:var(--shadow-elevated)">${step.stake.toFixed(0)}€</div>
-    <div style="font-size:.58rem;color:var(--c-text-muted)">${index + 1}. ${icon}</div>
+    <div style="width:52px;height:52px;border-radius:50%;background:${bg};color:${fg};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:var(--t-md);box-shadow:var(--shadow-elevated)">${step.stake.toFixed(0)}€</div>
+    <div style="font-size:var(--t-xs);color:var(--c-text-muted)">${index + 1}. ${icon}</div>
   </div>`;
 }
 
@@ -274,7 +274,7 @@ function stopLossBar(chain, req) {
   const pct = Math.min(100, (req.multiplier / STOP_LOSS_MULTIPLIER) * 100);
   const danger = req.multiplier >= STOP_LOSS_MULTIPLIER - 0.001;
   return `<div style="margin-top:10px">
-    <div class="row" style="font-size:.62rem;color:var(--c-text-muted)">
+    <div class="row" style="font-size:var(--t-sm);color:var(--c-text-muted)">
       <span>Etäisyys stop-lossiin</span><span>${req.multiplier.toFixed(1)}× / ${STOP_LOSS_MULTIPLIER}×</span>
     </div>
     <div class="progress-bar" style="margin-top:3px">
@@ -291,29 +291,29 @@ function startForm(mode) {
     .map((m) => `<option value="${esc(String(m.id))}">${esc(m.home)} – ${esc(m.away)}</option>`)
     .join('');
 
-  return `<div class="card" style="border:1.5px dashed var(--c-accent)">
-    <h3 style="font-size:.85rem;margin-bottom:8px">🔥 Aloita tappioketju</h3>
+  return `<div class="card">
+    <h3 style="font-size:var(--t-md);margin-bottom:8px">Aloita tappioketju</h3>
     <div class="input-group"><label>Tapa</label>
       <div style="display:flex;gap:6px">
-        <button class="btn ${mode === 'stake' ? 'btn-primary' : ''}" style="flex:1;font-size:.68rem;${mode !== 'stake' ? 'background:oklch(1 1 0/0.08);color:var(--c-text)' : ''}" onclick="window.BTC.setStartMode('stake')">📈 Tuplaa panos</button>
-        <button class="btn ${mode === 'odds' ? 'btn-primary' : ''}" style="flex:1;font-size:.68rem;${mode !== 'odds' ? 'background:oklch(1 1 0/0.08);color:var(--c-text)' : ''}" onclick="window.BTC.setStartMode('odds')">🎯 Tuplaa kerroin</button>
+        <button class="btn ${mode === 'stake' ? 'btn-primary' : ''}" style="flex:1;font-size:var(--t-sm);${mode !== 'stake' ? 'background:var(--c-sunken);color:var(--c-text)' : ''}" onclick="window.BTC.setStartMode('stake')">Tuplaa panos</button>
+        <button class="btn ${mode === 'odds' ? 'btn-primary' : ''}" style="flex:1;font-size:var(--t-sm);${mode !== 'odds' ? 'background:var(--c-sunken);color:var(--c-text)' : ''}" onclick="window.BTC.setStartMode('odds')">Tuplaa kerroin</button>
       </div>
-      <div style="font-size:.62rem;color:var(--c-text-muted);margin-top:6px;line-height:1.5">
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:6px;line-height:1.5">
         ${mode === 'stake'
           ? `Panos kaksinkertaistuu joka häviön jälkeen (esim. 10 € → 20 € → 40 €). Stop-loss pysäyttää ketjun kun panos ylittäisi ${STOP_LOSS_MULTIPLIER}× alun.`
           : `Panos pysyy samana. Kertoimen pitää tuplaantua joka häviön jälkeen — jahdataan yhä epätodennäköisempää kohdetta, ei kasvavaa panosta.`}
       </div>
     </div>
-    <div class="input-group"><label>Ottelu</label><select id="chase-match" style="width:100%;min-height:44px;border-radius:8px;border:1.5px solid oklch(1 1 0/0.12);background:var(--c-bg);color:var(--c-text);padding:8px">${options}</select></div>
+    <div class="input-group"><label>Ottelu</label><select aria-label="Ottelu" id="chase-match" style="width:100%;min-height:44px;border-radius:8px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-text);padding:8px">${options}</select></div>
     <div class="input-group"><label>Kohde</label>
       <div style="display:flex;gap:6px">
-        <button class="btn" style="flex:1;font-size:.75rem;background:oklch(1 1 0/0.08);color:var(--c-text)" data-chase-side="home" onclick="window.BTC.pickStartSide(this)">1</button>
-        <button class="btn" style="flex:1;font-size:.75rem;background:oklch(1 1 0/0.08);color:var(--c-text)" data-chase-side="draw" onclick="window.BTC.pickStartSide(this)">X</button>
-        <button class="btn" style="flex:1;font-size:.75rem;background:oklch(1 1 0/0.08);color:var(--c-text)" data-chase-side="away" onclick="window.BTC.pickStartSide(this)">2</button>
+        <button class="btn btn-sm" style="flex:1" data-chase-side="home" onclick="window.BTC.pickStartSide(this)">1</button>
+        <button class="btn btn-sm" style="flex:1" data-chase-side="draw" onclick="window.BTC.pickStartSide(this)">X</button>
+        <button class="btn btn-sm" style="flex:1" data-chase-side="away" onclick="window.BTC.pickStartSide(this)">2</button>
       </div>
     </div>
-    <div class="input-group"><label>Panos (€)</label><input type="number" id="chase-stake" value="10" min="1" step="0.5"></div>
-    <button class="btn btn-danger btn-block" style="margin-top:6px" onclick="window.BTC.confirmStart()">🔥 Aloita ketju</button>
+    <div class="input-group"><label>Panos (€)</label><input type="number" aria-label="Panos euroina" id="chase-stake" value="10" min="1" step="0.5"></div>
+    <button class="btn btn-danger btn-block" style="margin-top:6px" onclick="window.BTC.confirmStart()">Aloita ketju</button>
   </div>`;
 }
 
@@ -325,31 +325,31 @@ function activeChainCard(chain) {
   const staked = totalStaked(chain);
   const req = !pending && won === false ? nextStepRequirement(chain) : null;
 
-  const chips = chain.steps.map((s, i) => stakeChip(s, i, chain)).join('<div style="align-self:center;color:var(--c-text-muted);font-size:.7rem">→</div>');
+  const chips = chain.steps.map((s, i) => stakeChip(s, i, chain)).join('<div style="align-self:center;color:var(--c-text-muted);font-size:var(--t-sm)">→</div>');
 
   let action = '';
   if (pending) {
     action = `<div style="display:flex;gap:6px;margin-top:12px">
-      <button class="btn btn-success" style="flex:1" onclick="window.BTC.resolve('${chain.id}',true)">✅ Voitto</button>
-      <button class="btn btn-danger" style="flex:1" onclick="window.BTC.resolve('${chain.id}',false)">❌ Häviö</button>
+      <button class="btn btn-success" style="flex:1" onclick="window.BTC.resolve('${chain.id}',true)">Voitto</button>
+      <button class="btn btn-danger" style="flex:1" onclick="window.BTC.resolve('${chain.id}',false)">Häviö</button>
     </div>`;
   } else if (won === false) {
     if (req.blocked) {
-      action = `<div style="margin-top:12px;padding:10px;border-radius:8px;background:oklch(0.52 0.22 25 / 0.15);border:1px solid var(--c-danger)">
-        <div style="font-weight:700;font-size:.82rem;color:var(--c-danger)">🛑 Stop-loss saavutettu</div>
-        <div style="font-size:.68rem;color:var(--c-text-muted);margin-top:3px">Seuraava panos ylittäisi ${STOP_LOSS_MULTIPLIER}× alkuperäisen (${chain.originalStake.toFixed(2)} €). Ketju on pakko lopettaa.</div>
-        <button class="btn btn-danger btn-block" style="margin-top:8px" onclick="window.BTC.abandon('${chain.id}')">🏳️ Luovuta — kirjaa tappio</button>
+      action = `<div style="margin-top:12px;padding:10px;border-radius:8px;background:color-mix(in srgb,var(--c-danger) 15%,transparent);border:1px solid var(--c-danger)">
+        <div style="font-weight:700;font-size:var(--t-md);color:var(--c-danger)">Stop-loss saavutettu</div>
+        <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:3px">Seuraava panos ylittäisi ${STOP_LOSS_MULTIPLIER}× alkuperäisen (${chain.originalStake.toFixed(2)} €). Ketju on pakko lopettaa.</div>
+        <button class="btn btn-danger btn-block" style="margin-top:8px" onclick="window.BTC.abandon('${chain.id}')">Luovuta — kirjaa tappio</button>
       </div>`;
     } else {
       action = `${continueForm(chain, req)}
-        <button class="btn" style="margin-top:6px;background:oklch(1 1 0/0.08);color:var(--c-text)" onclick="window.BTC.abandon('${chain.id}')">🏳️ Luovuta tässä</button>`;
+        <button class="btn" style="margin-top:6px" onclick="window.BTC.abandon('${chain.id}')">Luovuta tässä</button>`;
     }
   }
 
   return `<div class="card" style="border:1.5px solid var(--c-danger)">
-    <div class="row"><strong style="font-size:.85rem">🔥 Aktiivinen tappioketju</strong><span class="badge badge-red">${chain.mode === 'stake' ? 'panos ×2' : 'kerroin ×2'}</span></div>
+    <div class="row"><strong style="font-size:var(--t-md)">Aktiivinen tappioketju</strong><span class="badge badge-red">${chain.mode === 'stake' ? 'panos ×2' : 'kerroin ×2'}</span></div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:12px;overflow-x:auto;padding-bottom:2px">${chips}</div>
-    <div class="row" style="margin-top:10px;font-size:.72rem">
+    <div class="row" style="margin-top:10px;font-size:var(--t-sm)">
       <span>Sijoitettu yhteensä</span><b>${staked.toFixed(2)} €</b>
     </div>
     ${req ? stopLossBar(chain, req) : ''}
@@ -361,24 +361,24 @@ function continueForm(chain, req) {
   const matches = window.BT.getChaseMatches();
   const options = matches.map((m) => `<option value="${esc(String(m.id))}">${esc(m.home)} – ${esc(m.away)}</option>`).join('');
 
-  return `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed oklch(1 1 0/0.12)">
-    <div style="font-size:.72rem;font-weight:700;margin-bottom:6px">🔥 Jatka tappiolla</div>
-    <div style="font-size:.65rem;color:var(--c-text-muted);margin-bottom:8px">
+  return `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--c-line)">
+    <div style="font-size:var(--t-sm);font-weight:700;margin-bottom:6px">Jatka tappiolla</div>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-bottom:8px">
       ${chain.mode === 'stake'
         ? `Vaadittu panos: <b style="color:var(--c-text)">${req.stake.toFixed(2)} €</b> (${req.multiplier.toFixed(1)}× alusta)`
         : `Vaadittu vähimmäiskerroin: <b style="color:var(--c-text)">${req.minOdds.toFixed(2)}</b>`}
     </div>
-    <select id="chase-cont-match" style="width:100%;min-height:40px;border-radius:8px;border:1.5px solid oklch(1 1 0/0.12);background:var(--c-bg);color:var(--c-text);padding:6px;margin-bottom:6px">${options}</select>
+    <select aria-label="Ottelu" id="chase-cont-match" style="width:100%;min-height:40px;border-radius:8px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-text);padding:6px;margin-bottom:6px">${options}</select>
     <div style="display:flex;gap:6px;margin-bottom:6px">
-      <button class="btn" style="flex:1;font-size:.7rem;background:oklch(1 1 0/0.08);color:var(--c-text)" data-chase-cont-side="home" onclick="window.BTC.pickContSide(this)">1</button>
-      <button class="btn" style="flex:1;font-size:.7rem;background:oklch(1 1 0/0.08);color:var(--c-text)" data-chase-cont-side="draw" onclick="window.BTC.pickContSide(this)">X</button>
-      <button class="btn" style="flex:1;font-size:.7rem;background:oklch(1 1 0/0.08);color:var(--c-text)" data-chase-cont-side="away" onclick="window.BTC.pickContSide(this)">2</button>
+      <button class="btn btn-sm" style="flex:1" data-chase-cont-side="home" onclick="window.BTC.pickContSide(this)">1</button>
+      <button class="btn btn-sm" style="flex:1" data-chase-cont-side="draw" onclick="window.BTC.pickContSide(this)">X</button>
+      <button class="btn btn-sm" style="flex:1" data-chase-cont-side="away" onclick="window.BTC.pickContSide(this)">2</button>
     </div>
     <div style="display:flex;gap:6px">
-      <input type="number" id="chase-cont-odds" placeholder="Kerroin" step="0.01" min="1.01" style="flex:1;min-height:40px;border-radius:8px;border:1.5px solid oklch(1 1 0/0.12);background:var(--c-bg);color:var(--c-text);padding:6px;text-align:center">
-      <input type="number" id="chase-cont-stake" value="${chain.mode === 'stake' ? req.stake.toFixed(2) : chain.originalStake.toFixed(2)}" ${chain.mode === 'stake' ? 'readonly' : ''} step="0.5" style="flex:1;min-height:40px;border-radius:8px;border:1.5px solid oklch(1 1 0/0.12);background:var(--c-bg);color:var(--c-text);padding:6px;text-align:center">
+      <input type="number" aria-label="Kerroin" id="chase-cont-odds" placeholder="Kerroin" step="0.01" min="1.01" style="flex:1;min-height:40px;border-radius:8px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-text);padding:6px;text-align:center">
+      <input type="number" aria-label="Panos euroina" id="chase-cont-stake" value="${chain.mode === 'stake' ? req.stake.toFixed(2) : chain.originalStake.toFixed(2)}" ${chain.mode === 'stake' ? 'readonly' : ''} step="0.5" style="flex:1;min-height:40px;border-radius:8px;border:1px solid var(--c-line);background:var(--c-bg);color:var(--c-text);padding:6px;text-align:center">
     </div>
-    <button class="btn btn-danger btn-block" style="margin-top:8px" onclick="window.BTC.confirmContinue('${chain.id}')">🔥 Aseta jatkoveto</button>
+    <button class="btn btn-danger btn-block" style="margin-top:8px" onclick="window.BTC.confirmContinue('${chain.id}')">Aseta jatkoveto</button>
   </div>`;
 }
 
@@ -386,10 +386,10 @@ function pastChainRow(chain) {
   const staked = totalStaked(chain);
   const net = chain.status === 'won' ? netResult(chain) : -staked;
   const badge = chain.status === 'won' ? 'badge-green' : 'badge-red';
-  const label = chain.status === 'won' ? '✅ Voitettu' : '🏳️ Luovutettu';
+  const label = chain.status === 'won' ? 'Voitettu' : 'Luovutettu';
   return `<div class="card">
-    <div class="row"><span style="font-size:.75rem">${chain.steps.length} askelta · ${chain.mode === 'stake' ? 'panos ×2' : 'kerroin ×2'}</span><span class="badge ${badge}">${label}</span></div>
-    <div class="row" style="font-size:.72rem;margin-top:4px;color:var(--c-text-muted)">
+    <div class="row"><span style="font-size:var(--t-md)">${chain.steps.length} askelta · ${chain.mode === 'stake' ? 'panos ×2' : 'kerroin ×2'}</span><span class="badge ${badge}">${label}</span></div>
+    <div class="row" style="font-size:var(--t-sm);margin-top:4px;color:var(--c-text-muted)">
       <span>Sijoitettu ${staked.toFixed(2)} €</span>
       <span style="font-weight:700;color:${net >= 0 ? 'var(--c-success)' : 'var(--c-danger)'}">${net >= 0 ? '+' : ''}${net.toFixed(2)} €</span>
     </div>
@@ -404,8 +404,8 @@ export function render(containerId = 'chase-content') {
   const active = chains.find((c) => c.status === 'active');
   const past = chains.filter((c) => c.status !== 'active').slice().reverse();
 
-  const intro = `<div class="card" style="background:oklch(0.52 0.22 25 / 0.08);border-color:var(--c-danger)">
-    <div style="font-size:.72rem;line-height:1.6">
+  const intro = `<div class="card" style="background:color-mix(in srgb,var(--c-danger) 8%,transparent);border-color:var(--c-danger)">
+    <div style="font-size:var(--t-sm);line-height:1.6">
       <b>Mikä tämä on:</b> Martingale-tyylinen tappion jahtaus — hävitty veto jatketaan heti uudella kohteella,
       tuplaten joko panoksen tai kerroin­vaatimuksen. Yksi voitto kuittaa koko ketjun tappiot ja tuo voittoa.
       <br><br>
@@ -417,7 +417,7 @@ export function render(containerId = 'chase-content') {
   el.innerHTML =
     intro +
     (active ? activeChainCard(active) : startForm(startMode)) +
-    (past.length ? `<div style="font-size:.7rem;font-weight:700;margin:14px 0 6px;color:var(--c-text-muted)">Aiemmat ketjut</div>${past.map(pastChainRow).join('')}` : '');
+    (past.length ? `<div style="font-size:var(--t-sm);font-weight:700;margin:14px 0 6px;color:var(--c-text-muted)">Aiemmat ketjut</div>${past.map(pastChainRow).join('')}` : '');
 }
 
 // ─── Julkinen rajapinta (onclick-käsittelijät) ────────────────────────────
@@ -444,11 +444,11 @@ const publicApi = {
     // <select>-arvo on aina merkkijono — jääkiekon numeeriset id:t on
     // vertailtava merkkijonona, ei arvattava tyyppiä ottelulistan mukaan
     const match = window.BT.getChaseMatches().find((m) => String(m.id) === matchId);
-    if (!match) return window.BT.toast('⚠️ Ottelua ei löytynyt');
+    if (!match) return window.BT.toast('Ottelua ei löytynyt');
 
     const side = match.sides[startSide];
-    if (!side?.odds) return window.BT.toast('⚠️ Kerrointa ei löytynyt tälle kohteelle');
-    if (!(stake > 0) || stake > window.BT.getBankroll()) return window.BT.toast('⚠️ Virheellinen panos');
+    if (!side?.odds) return window.BT.toast('Kerrointa ei löytynyt tälle kohteelle');
+    if (!(stake > 0) || stake > window.BT.getBankroll()) return window.BT.toast('Virheellinen panos');
 
     try {
       startChain({
@@ -461,16 +461,16 @@ const publicApi = {
         bookmaker: side.book,
         mode: startMode,
       });
-      window.BT.toast(`🔥 Ketju aloitettu: ${stake.toFixed(2)} € @ ${side.odds.toFixed(2)}`);
+      window.BT.toast(`Ketju aloitettu: ${stake.toFixed(2)} € @ ${side.odds.toFixed(2)}`);
       render();
     } catch (err) {
-      window.BT.toast(`⚠️ ${err.message}`);
+      window.BT.toast(`${err.message}`);
     }
   },
   resolve(chainId, won) {
     resolveStep(chainId, won);
     render();
-    if (won) window.BT.toast('🎉 Ketju voitti — tappiot kuitattu!');
+    if (won) window.BT.toast('Ketju voitti — tappiot kuitattu!');
   },
   pickContSide(btn) {
     btn.parentElement.querySelectorAll('button').forEach((b) => {
@@ -491,9 +491,9 @@ const publicApi = {
     const side = sideBtn?.dataset.chaseContSide;
     const match = window.BT.getChaseMatches().find((m) => String(m.id) === matchId);
 
-    if (!match || !side) return window.BT.toast('⚠️ Valitse ottelu ja kohde');
-    if (!(oddsInput > 1)) return window.BT.toast('⚠️ Anna kerroin');
-    if (!(stakeInput > 0) || stakeInput > window.BT.getBankroll()) return window.BT.toast('⚠️ Virheellinen panos');
+    if (!match || !side) return window.BT.toast('Valitse ottelu ja kohde');
+    if (!(oddsInput > 1)) return window.BT.toast('Anna kerroin');
+    if (!(stakeInput > 0) || stakeInput > window.BT.getBankroll()) return window.BT.toast('Virheellinen panos');
 
     try {
       continueChain(chainId, {
@@ -505,15 +505,15 @@ const publicApi = {
         odds: oddsInput,
         bookmaker: null,
       });
-      window.BT.toast(`🔥 Jatkoveto asetettu: ${stakeInput.toFixed(2)} € @ ${oddsInput.toFixed(2)}`);
+      window.BT.toast(`Jatkoveto asetettu: ${stakeInput.toFixed(2)} € @ ${oddsInput.toFixed(2)}`);
       render();
     } catch (err) {
-      window.BT.toast(`⚠️ ${err.message}`);
+      window.BT.toast(`${err.message}`);
     }
   },
   abandon(chainId) {
     abandonChain(chainId);
-    window.BT.toast('🏳️ Ketju luovutettu');
+    window.BT.toast('Ketju luovutettu');
     render();
   },
 };

@@ -19,7 +19,7 @@ import {
   setMockRound,
   getMockRoundCount,
 } from './snapshot.js';
-import { initCards, setSnapshot, renderAllCards, renderPlacedBets, toggleSection, findMatch, matchIndex, getSnapshot, setDayFilter, getDayFilter, addFactorFromForm, removeFactorById, clearFactorsFor, toggleContextFor, enableAllContextFor, fetchDay } from './football-cards.js';
+import { initCards, setSnapshot, renderAllCards, renderPlacedBets, toggleSection, rememberBooks, findMatch, matchIndex, getSnapshot, setDayFilter, getDayFilter, addFactorFromForm, removeFactorById, clearFactorsFor, toggleContextFor, enableAllContextFor, fetchDay } from './football-cards.js';
 import * as calc from './football-calc.js';
 import * as tracker from './football-tracker.js';
 import * as metrics from './football-metrics.js';
@@ -60,27 +60,23 @@ function openBetPopup(matchId, side, odds, bookmaker) {
   const suggested = edge && edge.stake_suggestion > 0 ? edge.stake_suggestion : 10;
   const edgeNote = edge
     ? edge.stake_suggestion > 0
-      ? `<div style="font-size:.6rem;color:var(--c-success);margin-bottom:5px">💡 Malli: edge ${(edge.edge * 100).toFixed(1)} %, suositeltu panos ${edge.stake_suggestion.toFixed(2)} € (murto-Kelly)</div>`
-      : `<div style="font-size:.6rem;color:var(--c-danger);margin-bottom:5px">⚠️ Malli: edge ${(edge.edge * 100).toFixed(1)} % — ei panossuositusta tälle kohteelle</div>`
+      ? `<p>Malli ehdottaa panokseksi <b>${edge.stake_suggestion.toFixed(2)} €</b> (neljännes-Kelly, edge ${(edge.edge * 100).toFixed(1)} %).</p>`
+      : `<p>Malli ei ehdota panosta tälle kohteelle (edge ${(edge.edge * 100).toFixed(1)} %).</p>`
     : '';
 
   el.dataset.side = side;
   el.dataset.book = bookmaker;
   el.style.display = 'block';
-  el.innerHTML = `<div style="padding:7px;background:oklch(1 1 0/0.07);border-radius:8px">
-    <div style="display:flex;gap:6px;align-items:center;margin-bottom:5px">
-      <span style="font-weight:700;font-size:.78rem;min-width:16px">${SIDE_LABELS[side]}</span>
-      <span style="font-size:.72rem;color:var(--c-text-muted)">${esc(sideLabel)} @ ${odds.toFixed(2)} · ${esc(bookmaker)}</span>
-    </div>
-    ${edgeNote}
-    <div style="display:flex;gap:4px;margin-bottom:6px">
-      ${[5, 10, 25].map((amount) => `<button class="btn" style="flex:1;font-size:.62rem;padding:4px;min-height:28px;background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="event.stopPropagation();window.BTF.setStake(${index},${amount})">${amount} €</button>`).join('')}
-      ${edge && edge.stake_suggestion > 0 ? `<button class="btn" style="flex:1;font-size:.62rem;padding:4px;min-height:28px;background:oklch(0.62 0.20 145 / 0.25);color:var(--c-text)" onclick="event.stopPropagation();window.BTF.setStake(${index},${edge.stake_suggestion})" title="Murto-Kelly">Kelly</button>` : ''}
-    </div>
-    <div style="display:flex;gap:6px;align-items:center">
-      <input type="number" id="fstake-${index}" value="${suggested.toFixed(2)}" min="0.01" step="0.01" max="${bankroll.toFixed(2)}" style="flex:1;padding:6px;border-radius:4px;border:1px solid var(--c-text-muted);background:var(--c-bg);color:var(--c-text);font-size:.75rem;text-align:center">
-      <span style="font-size:.7rem;color:var(--c-text-muted)">€</span>
-      <button class="btn btn-success" style="font-size:.7rem;padding:6px 14px;min-height:36px" onclick="event.stopPropagation();window.BTF.confirmBet('${esc(matchId)}','${side}',${odds},'${esc(bookmaker)}')">✅ Veto</button>
+  const quick = [5, 10, 25].map((v) => [`${v} €`, v]);
+  if (edge?.stake_suggestion > 0) quick.push(['Kelly', edge.stake_suggestion]);
+  el.innerHTML = `<div class="stake">
+    <div class="row"><b>${SIDE_LABELS[side]} ${esc(sideLabel)}</b><span class="tnum">${odds.toFixed(2)}, ${esc(bookmaker)}</span></div>
+    ${edgeNote ? `<div class="hint">${edgeNote}</div>` : ''}
+    <div class="stake-amounts">${quick.map(([label, v]) => `<button class="btn btn-sm" onclick="event.stopPropagation();window.BTF.setStake(${index},${v})">${label}</button>`).join('')}</div>
+    <div class="stake-go">
+      <input type="number" inputmode="decimal" id="fstake-${index}" value="${suggested.toFixed(2)}" min="0.01" step="0.01" max="${bankroll.toFixed(2)}" aria-label="Panos euroina">
+      <span>€</span>
+      <button class="btn btn-success" onclick="event.stopPropagation();window.BTF.confirmBet('${esc(matchId)}','${side}',${odds},'${esc(bookmaker)}')">Lyö veto</button>
     </div>
   </div>`;
 }
@@ -97,7 +93,7 @@ function confirmBet(matchId, side, odds, bookmaker) {
   const index = matchIndex(matchId);
   const stake = parseFloat(document.getElementById(`fstake-${index}`)?.value ?? '0');
   if (!stake || stake <= 0 || stake > window.BT.getBankroll()) {
-    window.BT.toast('⚠️ Virheellinen panos');
+    window.BT.toast('Virheellinen panos');
     return;
   }
 
@@ -123,7 +119,7 @@ function confirmBet(matchId, side, odds, bookmaker) {
   if (popup) popup.style.display = 'none';
 
   renderPlacedBets();
-  window.BT.toast(`✅ ${SIDE_LABELS[side]} ${stake.toFixed(2)} € @ ${odds.toFixed(2)} · ${bookmaker}`);
+  window.BT.toast(`Veto lyöty: ${side === 'draw' ? 'tasapeli' : side === 'home' ? match.home.name : match.away.name}, ${stake.toFixed(2)} € @ ${odds.toFixed(2)}`);
 }
 
 /** Lataa snapshot ja renderöi. Kutsutaan myös Admin-välilehden päivitysnapista. */
@@ -152,7 +148,7 @@ export async function reload() {
     const { settled } = await settleFromLiveData();
     if (settled.length) {
       const voitot = settled.filter((b) => b.won).length;
-      window.BT.toast(`Ratkaistiin ${settled.length} vetoa oikeista tuloksista — ${voitot} osui`);
+      window.BT.toast(`Ratkesi ${settled.length} vetoa, ${voitot} osui`);
       renderPlacedBets();
     }
   } catch (err) {
@@ -179,7 +175,7 @@ async function nextMockRound() {
   if (window.BTT) window.BTT.reset();
   await reload();
   tracker.render();
-  window.BT.toast(`🎯 Kierros ${next + 1} / ${getMockRoundCount()}`);
+  window.BT.toast(`Kierros ${next + 1} / ${getMockRoundCount()}`);
 }
 
 async function restartMockRounds() {
@@ -187,7 +183,7 @@ async function restartMockRounds() {
   if (window.BTT) window.BTT.reset();
   await reload();
   tracker.render();
-  window.BT.toast('🔄 Harjoituskierrokset alusta');
+  window.BT.toast('Harjoituskierrokset alusta');
 }
 
 /** Näyttöasetuksen vaihto (tiketti #39) — vaikuttaa vain renderöintiin */
@@ -201,7 +197,7 @@ function resetDisplay() {
   resetPrefs();
   renderAllCards();
   if (typeof window.renderAdmin === 'function') window.renderAdmin();
-  window.BT.toast('🔄 Näyttöasetukset palautettu');
+  window.BT.toast('Näyttöasetukset palautettu');
 }
 
 /** Vaihda datalähde oikean ja harjoitusdatan välillä */
@@ -214,7 +210,7 @@ async function switchDataSource(source) {
   // Admin-paneeli näyttää valitun lähteen ✓-merkillä, joten se pitää
   // renderöidä uudelleen — muuten nappi jää näyttämään vanhaa valintaa
   if (typeof window.renderAdmin === 'function') window.renderAdmin();
-  window.BT.toast(source === 'mock' ? '🎯 Harjoituskierrokset käytössä' : '⚽ Oikeat kohteet käytössä');
+  window.BT.toast(source === 'mock' ? 'Harjoituskierrokset käytössä' : 'Oikeat kohteet käytössä');
 }
 
 // Julkinen rajapinta demo.html:lle ja onclick-käsittelijöille
@@ -225,6 +221,7 @@ window.BTF = {
   renderAll: renderAllCards,
   renderPlacedBets,
   toggleSection,
+  rememberBooks,
   setDayFilter,
   getDayFilter,
   fetchDay,

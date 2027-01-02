@@ -18,8 +18,8 @@ const STORAGE_KEY = 'bt_display_prefs';
  */
 export const DISPLAY_OPTIONS = [
   { key: 'elo', label: 'Elo-luvut', hint: 'Kauden Elo joukkueen nimen alla', default: true },
-  { key: 'probs', label: 'Todennäköisyyspalkki', hint: 'Mallin 1X2-jakauma palkkina', default: true },
-  { key: 'odds', label: 'Kerroinvertailu', hint: 'Kaikkien toimistojen hinnat', default: true },
+  { key: 'probs', label: 'Kerroinruudut', hint: 'Paras hinta, malli kentällä ja odotusarvo', default: true },
+  { key: 'odds', label: 'Kerroinvertailu', hint: 'Kaikkien toimistojen hinnat taulukkona', default: true },
   { key: 'stats', label: 'Tunnusluvut', hint: 'Sarjasija, muoto, maalit per peli', default: true },
   { key: 'preview', label: 'Ennakko ja ottelukonteksti', hint: 'Kausiennakon plussat ja miinukset sekä käsin syötetyt kontekstipillerit (voittoputki, hankinta, loukkaantuminen)', default: true },
   { key: 'news', label: 'Uutiset', hint: 'Otteluun liitetyt uutiset', default: true },

@@ -143,8 +143,8 @@ function row(r) {
   const mark = (hit) =>
     hit ? '<span style="color:var(--c-success)">osui</span>' : '<span style="color:var(--c-danger)">pieleen</span>';
   const L = { home: '1', draw: 'X', away: '2' };
-  return `<div style="display:grid;grid-template-columns:1fr auto auto auto;gap:6px;font-size:.64rem;padding:4px 0;border-bottom:1px dashed oklch(1 1 0/0.08);align-items:center">
-    <span>${esc(r.home)} – ${esc(r.away)}<br><span style="color:var(--c-text-muted);font-size:.58rem">${esc(r.day)} · ${esc(r.league)}</span></span>
+  return `<div style="display:grid;grid-template-columns:1fr auto auto auto;gap:6px;font-size:var(--t-sm);padding:4px 0;border-bottom:1px solid var(--c-line);align-items:center">
+    <span>${esc(r.home)} – ${esc(r.away)}<br><span style="color:var(--c-text-muted);font-size:var(--t-xs)">${esc(r.day)} · ${esc(r.league)}</span></span>
     <b style="font-variant-numeric:tabular-nums">${esc(r.score)}</b>
     <span title="Mallin veikkaus">${L[r.modelPick]} ${mark(r.modelPick === r.actual)}</span>
     <span title="Markkinan veikkaus" style="color:var(--c-text-muted)">${L[r.marketPick]} ${mark(r.marketPick === r.actual)}</span>
@@ -154,7 +154,7 @@ function row(r) {
 function comparison(label, model, market, format, lowerIsBetter = false) {
   if (model === null || market === null) return '';
   const better = lowerIsBetter ? model < market : model > market;
-  return `<div style="display:grid;grid-template-columns:1fr auto auto;gap:8px;font-size:.66rem;padding:3px 0">
+  return `<div style="display:grid;grid-template-columns:1fr auto auto;gap:8px;font-size:var(--t-sm);padding:3px 0">
     <span style="color:var(--c-text-muted)">${esc(label)}</span>
     <span><b style="color:${better ? 'var(--c-success)' : 'var(--c-text)'}">${format(model)}</b> malli</span>
     <span style="color:var(--c-text-muted)">${format(market)} markkina</span>
@@ -166,24 +166,24 @@ export function render(containerId = 'review-content') {
   if (!el) return;
 
   if (state.loading) {
-    el.innerHTML = '<div class="card"><div style="font-size:.7rem;color:var(--c-text-muted)">Haetaan tuloksia…</div></div>';
+    el.innerHTML = '<div class="card"><div style="font-size:var(--t-sm);color:var(--c-text-muted)">Haetaan tuloksia…</div></div>';
     return;
   }
 
   if (!state.loadedAt) {
     el.innerHTML = `<div class="card">
-      <div style="font-size:.78rem;font-weight:700;margin-bottom:5px">🔍 Miten malli on pärjännyt</div>
-      <div style="font-size:.66rem;color:var(--c-text-muted);margin-bottom:8px">
+      <div style="font-size:var(--t-md);font-weight:700;margin-bottom:5px">Miten malli on pärjännyt</div>
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-bottom:8px">
         Vertaa arkistoituja ennusteita toteutuneisiin tuloksiin. Arkisto täyttyy
         joka kerta kun sovellus lataa kohteet.
       </div>
-      <button class="btn btn-primary btn-block" style="font-size:.7rem" onclick="window.BTA.load()">🔍 Arvioi ennusteet</button>
+      <button class="btn btn-sm btn-primary btn-block" onclick="window.BTA.load()">Arvioi ennusteet</button>
     </div>`;
     return;
   }
 
   if (state.error) {
-    el.innerHTML = `<div class="card"><div style="font-size:.68rem;color:var(--c-danger)">⚠️ ${esc(state.error)}</div></div>`;
+    el.innerHTML = `<div class="card"><div style="font-size:var(--t-sm);color:var(--c-danger)">${esc(state.error)}</div></div>`;
     return;
   }
 
@@ -191,8 +191,8 @@ export function render(containerId = 'review-content') {
 
   if (!s.n) {
     el.innerHTML = `<div class="card">
-      <div style="font-size:.78rem;font-weight:700;margin-bottom:5px">🔍 Miten malli on pärjännyt</div>
-      <div style="font-size:.66rem;color:var(--c-text-muted)">
+      <div style="font-size:var(--t-md);font-weight:700;margin-bottom:5px">Miten malli on pärjännyt</div>
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted)">
         Yhtään arkistoitua ennustetta ei ole vielä ratkennut. Arkistossa on
         ${archivedDays().length} päivää — tulokset ilmestyvät kun ottelut pelataan.
       </div>
@@ -202,40 +202,40 @@ export function render(containerId = 'review-content') {
 
   const warning =
     s.n < MIN_SAMPLE
-      ? `<div style="background:oklch(0.72 0.16 85 / 0.15);border:1px solid var(--c-warning);border-radius:6px;padding:7px 9px;font-size:.66rem;margin-bottom:8px">
-           ⚠️ <b>Otos on liian pieni.</b> ${s.n} ottelua, tarvitaan ${MIN_SAMPLE}.
+      ? `<div style="background:color-mix(in srgb,var(--c-warning) 15%,transparent);border:1px solid var(--c-warning);border-radius:6px;padding:7px 9px;font-size:var(--t-sm);margin-bottom:8px">
+           <b>Otos on liian pieni.</b> ${s.n} ottelua, tarvitaan ${MIN_SAMPLE}.
            Nämä luvut ovat kohinaa eivätkä kelpaa päätöksenteon perusteeksi.
          </div>`
       : '';
 
   el.innerHTML = `<div class="card">
     <div class="row">
-      <strong style="font-size:.78rem">🔍 Miten malli on pärjännyt</strong>
-      <button class="btn" style="font-size:.58rem;padding:3px 9px;min-height:24px;border-radius:12px;background:oklch(1 1 0/0.08);color:var(--c-text)" onclick="window.BTA.load()">🔄</button>
+      <strong style="font-size:var(--t-md)">Miten malli on pärjännyt</strong>
+      <button class="btn btn-sm" onclick="window.BTA.load()"></button>
     </div>
-    <div style="font-size:.62rem;color:var(--c-text-muted);margin-top:3px">${s.n} ratkennutta ottelua arkistosta</div>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:3px">${s.n} ratkennutta ottelua arkistosta</div>
 
     ${warning}
 
-    <div style="margin-top:6px;padding-top:6px;border-top:1px dashed oklch(1 1 0/0.12)">
+    <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--c-line)">
       ${comparison('Osumatarkkuus', s.modelHits / s.n, s.marketHits / s.n, (v) => pct(v, 0))}
       ${comparison('Brier (pienempi parempi)', s.modelBrier, s.marketBrier, (v) => v.toFixed(3), true)}
     </div>
 
     ${
       s.bets
-        ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed oklch(1 1 0/0.12);font-size:.66rem">
+        ? `<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--c-line);font-size:var(--t-sm)">
              <b>Paperitulos liputetuista</b><br>
              ${s.bets} kohdetta · 1 yksikkö kuhunkin ·
              tuotto <b style="color:${s.roi >= 0 ? 'var(--c-success)' : 'var(--c-danger)'}">${s.roi >= 0 ? '+' : ''}${(s.roi * 100).toFixed(1)} %</b>
-             <div style="font-size:.58rem;color:var(--c-text-muted);margin-top:2px">Ei oikeaa rahaa. Hinta on se jonka arkisto näki ennen ottelua.</div>
+             <div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:2px">Ei oikeaa rahaa. Hinta on se jonka arkisto näki ennen ottelua.</div>
            </div>`
         : ''
     }
   </div>
 
   <div class="card">
-    <div style="font-size:.68rem;font-weight:700;margin-bottom:4px">Ottelut</div>
+    <div style="font-size:var(--t-sm);font-weight:700;margin-bottom:4px">Ottelut</div>
     ${state.rows.map(row).join('')}
   </div>`;
 }

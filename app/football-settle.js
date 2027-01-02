@@ -53,11 +53,13 @@ export function findResult(gameId, sources = {}) {
     };
   }
 
-  // 2. Kalenteri: pistemäärä, tulkitaan itse
+  // 2. Kalenteri. Liigan rivillä on valmis 1X2-tulos, koska lukema sisältää
+  //    jatkoajan maalin eikä kerro miten veto ratkeaa. Muut tulkitaan lukemasta.
   const fx = calendar?.find?.((m) => m.match_id === gameId);
   if (fx?.status === 'finished') {
-    const outcome = outcomeFromScore(fx.home_score, fx.away_score);
-    if (outcome) return { outcome, label: `${fx.home_score}–${fx.away_score}`, source: 'otteluohjelma' };
+    const outcome = fx.outcome ?? outcomeFromScore(fx.home_score, fx.away_score);
+    const overtime = outcome === 'draw' && fx.home_score !== fx.away_score;
+    if (outcome) return { outcome, label: `${fx.home_score}–${fx.away_score}${overtime ? ' (jatkoaika, 1X2: X)' : ''}`, source: 'otteluohjelma' };
   }
 
   // 3. results.json
