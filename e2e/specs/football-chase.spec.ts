@@ -4,7 +4,7 @@
 // Kassa alkaa 100 €:sta, joten jokainen vaihe on tarkistettavissa laskien.
 
 import { test, expect } from '@playwright/test';
-import { useFootball, resetState, useFixtureSnapshot } from '../helpers.js';
+import { useFootball, resetState, useFixtureSnapshot, resetAll } from '../helpers.js';
 
 test.describe('Tappioketju', () => {
   test.beforeEach(async ({ page }) => {
@@ -55,7 +55,7 @@ test.describe('Tappioketju', () => {
     await expect(page.locator('#bankroll-display')).toContainText('90.00');
 
     // Häviö #1 → vaadittu jatko 20 €
-    await page.click('button:has-text("❌ Häviö")');
+    await page.click('button:has-text("Häviö")');
     await expect(page.locator('#chase-content')).toContainText('20.00');
     await expect(page.locator('button:has-text("Stop-loss")')).toHaveCount(0);
 
@@ -66,7 +66,7 @@ test.describe('Tappioketju', () => {
     await expect(page.locator('#bankroll-display')).toContainText('70.00'); // 90 − 20
 
     // Häviö #2 → vaadittu jatko 40 € (4× — vielä sallittu)
-    await page.click('button:has-text("❌ Häviö")');
+    await page.click('button:has-text("Häviö")');
     await expect(page.locator('#chase-content')).toContainText('40.00');
     await expect(page.locator('#chase-content')).not.toContainText('Stop-loss saavutettu');
 
@@ -77,7 +77,7 @@ test.describe('Tappioketju', () => {
     await expect(page.locator('#bankroll-display')).toContainText('30.00'); // 70 − 40
 
     // Häviö #3 → seuraava olisi 80 € = yli 4× → stop-loss
-    await page.click('button:has-text("❌ Häviö")');
+    await page.click('button:has-text("Häviö")');
     const view = page.locator('#chase-content');
     await expect(view).toContainText('Stop-loss saavutettu');
     await expect(page.locator('button:has-text("Aseta jatkoveto")')).toHaveCount(0);
@@ -96,14 +96,14 @@ test.describe('Tappioketju', () => {
     await page.locator('#chase-stake').fill('10');
     await page.click('button:has-text("Aloita ketju")');
 
-    await page.click('button:has-text("❌ Häviö")');
+    await page.click('button:has-text("Häviö")');
     await page.selectOption('#chase-cont-match', { index: 1 });
     await page.locator('[data-chase-cont-side="away"]').click();
     await page.locator('#chase-cont-odds').fill('3.00'); // 20 € @ 3.00 → palautus 60 €
     await page.click('button:has-text("Aseta jatkoveto")');
 
     const kassaEnnen = await page.locator('#bankroll-display').innerText(); // 70.00
-    await page.click('button:has-text("✅ Voitto")');
+    await page.click('button:has-text("Voitto")');
 
     // 70 (jäljellä) + 60 (palautus) = 130, mutta kassa oli jo vähennetty 20:llä
     // kun veto asetettiin, joten voitto lisää koko payoutin: 70 + 60 = 130
@@ -121,7 +121,7 @@ test.describe('Tappioketju', () => {
     await page.locator('[data-chase-side="home"]').click();
     await page.locator('#chase-stake').fill('10');
     await page.click('button:has-text("Aloita ketju")');
-    await page.click('button:has-text("❌ Häviö")');
+    await page.click('button:has-text("Häviö")');
 
     await expect(page.locator('button:has-text("Luovuta tässä")')).toBeVisible();
     await page.click('button:has-text("Luovuta tässä")');
@@ -136,7 +136,7 @@ test.describe('Tappioketju', () => {
     await page.locator('#chase-stake').fill('10');
     await page.click('button:has-text("Aloita ketju")');
 
-    await page.click('#reset-header-btn');
+    await resetAll(page);
     await page.waitForTimeout(500);
 
     expect(await page.evaluate(() => localStorage.getItem('bt_chase_chains'))).toBeNull();

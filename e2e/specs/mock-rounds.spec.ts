@@ -11,7 +11,7 @@ import { useFootball, resetState } from '../helpers.js';
 async function enableMockRounds(page: Page) {
   await page.click('.tab[data-tab="admin"]');
   await page.click('#admin-content button:has-text("Harjoitus")');
-  await expect(page.locator('#admin-content button:has-text("Harjoitus")')).toContainText('✓');
+  await expect(page.locator('#admin-content button:has-text("Harjoitus")')).toHaveAttribute('aria-pressed', 'true');
   await page.click('.tab[data-tab="round"]');
   await expect(page.locator('#round-games')).toContainText('Harjoituskierros');
 }
@@ -32,7 +32,7 @@ test.describe('Harjoituskierrokset', () => {
   test('oletuksena käytössä on oikea data, ei harjoitus', async ({ page }) => {
     await expect(page.locator('#round-games')).not.toContainText('Harjoituskierros');
     await page.click('.tab[data-tab="admin"]');
-    await expect(page.locator('#admin-content button:has-text("Oikeat")')).toContainText('✓');
+    await expect(page.locator('#admin-content button:has-text("Oikeat")')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('harjoitustilaan voi vaihtaa ja se näyttää kierroksen 1/5', async ({ page }) => {
@@ -44,14 +44,13 @@ test.describe('Harjoituskierrokset', () => {
 
   test('kierroksella on kuusi ottelua ja kertoimia usealta toimistolta', async ({ page }) => {
     await enableMockRounds(page);
-    // banneri + kierrosnavigaatio + 6 ottelukorttia
-    expect(await page.locator('#round-games .card').count()).toBe(8);
+    expect(await page.locator('#round-games .match').count()).toBe(6);
     expect(await page.locator('#round-games .bk-odds').count()).toBeGreaterThan(50);
   });
 
   test('kertoimien peruste kerrotaan läpinäkyvästi analyysiosiossa', async ({ page }) => {
     await enableMockRounds(page);
-    const card = page.locator('#round-games .card').nth(2);
+    const card = page.locator('#round-games .match').nth(1);
     await card.locator('button:has-text("Analyysi")').click();
     await expect(card).toContainText('Elo');
   });
@@ -64,7 +63,7 @@ test.describe('Harjoituskierrokset', () => {
     await popup.locator('button:has-text("Veto")').click();
 
     await expect(page.locator('#bankroll-display')).toContainText('90.00');
-    await expect(page.locator('#slip-count')).toContainText('(1)');
+    await expect(page.locator('#slip-count')).toHaveText('1');
   });
 
   test('kierroksesta toiseen: otteluparit vaihtuvat', async ({ page }) => {
@@ -119,13 +118,13 @@ test.describe('Harjoituskierrokset', () => {
     const popup = page.locator('[id^="fbetpop-"]:visible');
     await popup.locator('input[type="number"]').fill('10');
     await popup.locator('button:has-text("Veto")').click();
-    await expect(page.locator('#slip-count')).toContainText('(1)');
+    await expect(page.locator('#slip-count')).toHaveText('1');
 
     await page.click('button:has-text("Seuraava kierros")');
     await expect(page.locator('#round-games')).toContainText(/Harjoituskierros 2 \/ \d+/);
 
     // Veto ei katoa — se on koko harjoituksen pointti
-    await expect(page.locator('#slip-count')).toContainText('(1)');
+    await expect(page.locator('#slip-count')).toHaveText('1');
   });
 
   test('simulaatio toimii harjoituskierroksella ja ratkaisee vedon', async ({ page }) => {
@@ -134,7 +133,7 @@ test.describe('Harjoituskierrokset', () => {
     // localStorage-tynka ei kelpaisi tassa: beforeEach on jo navigoinut,
     // joten addInitScript ei enaa ajaudu.
     await page.click('.tab[data-tab="admin"]');
-    await page.click('#admin-content button:has-text("Simulaatio")');
+    await page.click('#admin-content label.opt:has-text("Simulaatio")');
     await enableMockRounds(page);
     await page.locator('#round-games .bk-odds').first().click();
     const popup = page.locator('[id^="fbetpop-"]:visible');
@@ -159,6 +158,6 @@ test.describe('Harjoituskierrokset', () => {
     await page.click('.tab[data-tab="round"]');
 
     await expect(page.locator('#round-games')).not.toContainText('Harjoituskierros');
-    await expect(page.locator('#round-games')).toContainText('Päivän kohteet');
+    await expect(page.locator('#round-games .source')).toBeVisible();
   });
 });

@@ -23,11 +23,15 @@
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { config } from '../config.js';
-import { MatchResult, readResults, writeResults, mergeResults } from './results.js';
+import { MatchResult, readResults, writeResults, mergeResults, outcomeOf } from './results.js';
 import { fetchSeasonResultsEspn, hasEspnResults } from './results-espn.js';
+import { fetchLiigaGames, regulationScore, LiigaApiGame } from './stats-liiga.js';
+import { normalizeLiigaName } from '../analyze/liiga-priors.js';
 import { normalizeClubName } from '../publish/live-snapshot.js';
 import { readHistory } from '../publish/metrics.js';
 import { leagueLabel } from './odds-football.js';
+
+const LIIGA = 'icehockey_liiga';
 
 /** Historian ottelut haettavassa muodossa: normalisoitu avain → tunniste ja metatiedot */
 export interface HistoryIndex {
@@ -94,6 +98,45 @@ export function matchResultsToHistory(
   return { results, unmatched };
 }
 
+/**
+ * Liigan tulokset Liiga.fi:stä, VARSINAISEN PELIAJAN lukemalla.
+ *
+ * ESPN ei tunne SM-liigaa, joten sarja ohitettiin ja yli 300 ennustetta jäi
+ * ilman tulosta: mittarit kertoivat vain jalkapallosta. 1X2-kerroin koskee
+ * varsinaista peliaikaa, joten jatkoaikaottelu kirjataan tasapeliksi.
+ */
+export function liigaResultsToHistory(games: LiigaApiGame[], index: HistoryIndex, recordedAt: string): MatchResult[] {
+  const byKey = new Map<string, { id: string; league: string; kickoff: string; home: string; away: string }>();
+  const key = (day: string, home: string, away: string) => `${day}|${normalizeLiigaName(home)}|${normalizeLiigaName(away)}`;
+  for (const m of index.byKey.values()) {
+    if (m.id.startsWith(`${LIIGA}:`)) byKey.set(key(m.kickoff.slice(0, 10), m.home, m.away), m);
+  }
+
+  const out: MatchResult[] = [];
+  for (const g of games) {
+    const hg = g.homeTeam?.goals;
+    const ag = g.awayTeam?.goals;
+    if (!g.ended || !g.start || hg == null || ag == null) continue;
+    const hit = byKey.get(key(new Date(g.start).toISOString().slice(0, 10), g.homeTeam?.teamName ?? '', g.awayTeam?.teamName ?? ''));
+    if (!hit) continue;
+    const reg = regulationScore(hg, ag, g.finishedType);
+    out.push({
+      match_id: hit.id,
+      sport_key: LIIGA,
+      league: hit.league,
+      kickoff: hit.kickoff,
+      home: hit.home,
+      away: hit.away,
+      home_score: reg.home,
+      away_score: reg.away,
+      outcome: outcomeOf(reg.home, reg.away),
+      simulated: false,
+      recorded_at: recordedAt,
+    });
+  }
+  return out;
+}
+
 export async function ingestResultsFromEspn(publicDir: string, now = new Date()) {
   const index = buildHistoryIndex(publicDir);
   const existing = readResults(publicDir);
@@ -101,6 +144,19 @@ export async function ingestResultsFromEspn(publicDir: string, now = new Date())
   let added = 0;
 
   for (const sportKey of config.odds.footballSports) {
+    if (sportKey === LIIGA) {
+      try {
+        const results = liigaResultsToHistory(await fetchLiigaGames(now), index, now.toISOString());
+        const merge = mergeResults(all, results);
+        all = merge.merged;
+        added += merge.added;
+        console.log(`[Results] ${leagueLabel(sportKey)}: ${results.length} tunnistettu, ${merge.added} uutta`);
+      } catch (err) {
+        // ::warning:: näkyy ajon yhteenvedossa. Pelkkä lokirivi jäi lukematta kuukausiksi.
+        console.warn(`::warning::[Results] ${sportKey}: haku epäonnistui — ${(err as Error).message}`);
+      }
+      continue;
+    }
     if (!hasEspnResults(sportKey)) {
       console.log(`[Results] ${leagueLabel(sportKey)}: ei ESPN-lähdettä — ohitetaan`);
       continue;
@@ -116,7 +172,7 @@ export async function ingestResultsFromEspn(publicDir: string, now = new Date())
           (unmatched.length ? ` — ${unmatched.length} ei löytynyt historiasta` : '')
       );
     } catch (err) {
-      console.warn(`[Results] ${sportKey}: haku epäonnistui — ${(err as Error).message}`);
+      console.warn(`::warning::[Results] ${sportKey}: haku epäonnistui — ${(err as Error).message}`);
     }
   }
 

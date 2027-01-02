@@ -5,7 +5,7 @@
 // invarianttien pitävyyden — eivät yksittäisiä lukuja.
 
 import { test, expect } from '@playwright/test';
-import { useFootball, resetState, useFixtureSnapshot, useSimulation } from '../helpers.js';
+import { useFootball, resetState, useFixtureSnapshot, useSimulation, resetAll, openBooks } from '../helpers.js';
 
 test.describe('Jalkapallon päiväsimulaatio', () => {
   test.beforeEach(async ({ page }) => {
@@ -75,6 +75,7 @@ test.describe('Jalkapallon päiväsimulaatio', () => {
   test('veto ratkeaa ja voitto hyvittyy kassaan oikein', async ({ page }) => {
     // Lyödään kaikkiin kolmeen kohteeseen samasta ottelusta: tasan yksi voittaa
     await page.click('.tab[data-tab="round"]');
+    await openBooks(page);
     const row = page.locator('#round-games .card').nth(1).locator('.odds-row').nth(1);
 
     for (const col of [0, 1, 2]) {
@@ -146,7 +147,7 @@ test.describe('Jalkapallon päiväsimulaatio', () => {
       timeout: 45000,
     });
 
-    await page.click('#reset-header-btn');
+    await resetAll(page);
     await page.waitForTimeout(600);
 
     expect(await page.evaluate(() => localStorage.getItem('bt_sim_results'))).toBeNull();

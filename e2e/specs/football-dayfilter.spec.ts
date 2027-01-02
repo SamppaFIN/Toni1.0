@@ -34,7 +34,7 @@ test.describe('Paivanavigointi', () => {
   test('oletuksena tanaan on valittuna', async ({ page }) => {
     const today = page.locator('#round-games .day-nav .day-btn').nth(1);
     // Aktiivinen nappi on korostettu aksenttivarilla
-    const weight = await today.evaluate((el) => getComputedStyle(el).fontWeight);
+    const weight = await today.locator('b').evaluate((el) => getComputedStyle(el).fontWeight);
     expect(Number(weight)).toBeGreaterThanOrEqual(700);
   });
 
@@ -102,7 +102,8 @@ test.describe('Paivanapit molemmissa teemoissa (tiketti #66)', () => {
 
       const style = await btn.evaluate((el) => {
         const cs = getComputedStyle(el);
-        return { bg: cs.backgroundColor, border: cs.borderTopColor, width: cs.borderTopWidth };
+        const nav = getComputedStyle(el.closest('.day-nav')!);
+        return { bg: cs.backgroundColor, border: nav.borderTopColor, width: nav.borderTopWidth };
       });
 
       // Aiemmin tausta oli kovakoodattu 8 % valkoista joka katosi kasino-teeman
@@ -161,7 +162,7 @@ test.describe('Tyhjan sivun varakeino (regressio #60)', () => {
     // naytettava merkittyna. Tyhja sivu on aina huonompi kuin vanhentunut
     // kortti jonka vieressa lukee etta se on paattynyt.
     await expect(page.locator('#round-games .card').first()).toBeVisible({ timeout: 10000 });
-    await expect(page.locator('#round-games')).toContainText('päättyneet');
+    await expect(page.locator('#round-games')).toContainText('ovat jo alkaneet');
   });
 
   test('kaynnissa oleva ottelu nakyy normaalisti paalistalla, ei vain varakeinona', async ({ page }) => {
@@ -250,7 +251,7 @@ test.describe('Paattynyt ottelu jolla ON analyysi ei nayta vaarina "ei arkistoit
     const view = page.locator('#round-games');
     // Nakyvissa vain paattymaton ottelu, ja piilotus sanotaan aakisesti
     await expect(view).toContainText(upcoming.home.name);
-    await expect(view).toContainText('1 päättynyt');
+    await expect(view).toContainText('1 on jo päättynyt');
 
     // PAATTYNYT OTTELU EI SAA ILMESTYA "ei arkistoitu"-varakeinoon: sille ON
     // analyysi, se on vain piilotettu toisesta syysta.

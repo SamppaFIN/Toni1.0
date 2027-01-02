@@ -78,7 +78,7 @@ test.describe('Menneet kierrokset', () => {
   test('kierros nakyy yhteenvetoineen', async ({ page }) => {
     await openHistory(page);
     await expect(page.locator('#rounds-content')).toContainText('Menneet kierrokset', { timeout: 10000 });
-    await expect(page.locator('#rounds-content')).toContainText('2026-08-23');
+    await expect(page.locator('#rounds-content')).toContainText('23.8.2026');
   });
 
   test('MALLI JA MARKKINA aina rinnakkain', async ({ page }) => {
@@ -89,8 +89,8 @@ test.describe('Menneet kierrokset', () => {
 
   test('ANALYYSIVIRHE nostetaan varoituksena otsikkotasolle', async ({ page }) => {
     await openHistory(page);
-    await expect(page.locator('#rounds-content')).toContainText('ei ollut voitolla kertaakaan', { timeout: 10000 });
-    await expect(page.locator('#rounds-content')).toContainText('analyysivirheitä');
+    await expect(page.locator('#rounds-content')).toContainText('ei ollut voitolla minuuttiakaan', { timeout: 10000 });
+    await expect(page.locator('#rounds-content')).toContainText('arviointivirheen');
   });
 
   test('EPAONNI ja ANALYYSIVIRHE erottuvat toisistaan', async ({ page }) => {
@@ -126,7 +126,7 @@ test.describe('Menneet kierrokset', () => {
   test('kierroksen voi sulkea ja avata', async ({ page }) => {
     await openHistory(page);
     await expect(page.locator('#rounds-content')).toContainText('Newcastle United', { timeout: 10000 });
-    await page.click('#rounds-content button:has-text("2026-08-23")');
+    await page.click('#rounds-content button:has-text("23.8.2026")');
     await expect(page.locator('#rounds-content')).not.toContainText('Newcastle United');
   });
 
@@ -142,10 +142,10 @@ test.describe('Menneet kierrokset', () => {
     await expect(page.locator('#rounds-content')).toContainText('Kierrosarvioita ei saatu', { timeout: 10000 });
   });
 
-  test('osio on piilossa jaakiekkotilassa', async ({ page }) => {
+  test('jaakiekkotilassa osio kertoo Liigan kierroksista', async ({ page }) => {
     await useHockey(page);
     await page.goto('/demo.html');
     await page.click('.tab[data-tab="history"]');
-    await expect(page.locator('#rounds-content')).toBeHidden();
+    await expect(page.locator('#rounds-content')).toContainText('Liiga. Malli', { timeout: 10000 });
   });
 });

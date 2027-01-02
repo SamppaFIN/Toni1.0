@@ -323,7 +323,7 @@ test.describe('Ratkenneen ottelun kortti', () => {
 
     const card = page.locator('#round-games .card').filter({ hasText: 'Chelsea' });
     await expect(card).toContainText('2–3', { timeout: 10000 });
-    await expect(card).toContainText('ratkennut');
+    await expect(card).toContainText('Päättynyt');
     await expect(card).not.toContainText('alkanut');
   });
 
@@ -349,7 +349,7 @@ test.describe('Ratkenneen ottelun kortti', () => {
     await expect(page.locator('.day-nav')).toBeVisible({ timeout: 10000 });
     // Tanaan: kalenterissa alkamaton ottelu ilman kertoimia -> ei korttia,
     // mutta otsikko ei saa vaittaa sita ratkenneeksi
-    await expect(page.locator('#round-games')).not.toContainText('ratkennut', { timeout: 10000 });
+    await expect(page.locator('#round-games')).not.toContainText('Päättynyt', { timeout: 10000 });
   });
 });
 
@@ -371,7 +371,6 @@ test.describe('Lahdebanneri', () => {
     await yesterdayBtn(page).click();
     await expect(page.locator('#round-games')).toContainText('Fulham', { timeout: 10000 });
 
-    await expect(page.locator('#round-games')).toContainText('Menneen päivän kohteet');
     await expect(page.locator('#round-games')).toContainText('ARKISTO');
     await expect(page.locator('#round-games')).not.toContainText('VANHENTUNUT');
     await expect(page.locator('#round-games')).not.toContainText('Aja putki uudelleen');
@@ -387,7 +386,7 @@ test.describe('Lahdebanneri', () => {
   test('TANAAN: normaali banneri, ei arkistomerkintaa', async ({ page }) => {
     await page.goto('/demo.html');
     await expect(page.locator('.day-nav')).toBeVisible({ timeout: 10000 });
-    await expect(page.locator('#round-games')).toContainText('Päivän kohteet', { timeout: 10000 });
-    await expect(page.locator('#round-games')).not.toContainText('Menneen päivän');
+    await expect(page.locator('#round-games')).toContainText('OIKEAT KERTOIMET', { timeout: 10000 });
+    await expect(page.locator('#round-games')).not.toContainText('ARKISTO');
   });
 });

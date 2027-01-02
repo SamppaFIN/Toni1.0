@@ -103,7 +103,7 @@ function verdictBlock(card, actual) {
       ? '<span style="color:var(--c-success);font-weight:700">osui</span>'
       : '<span style="color:var(--c-danger)">pieleen</span>';
 
-  return `<div style="margin-top:6px;padding-top:5px;border-top:1px dashed oklch(1 1 0/0.12);font-size:.63rem">
+  return `<div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--c-line);font-size:var(--t-sm)">
     <div class="row">
       <span style="color:var(--c-text-muted)">Malli veikkasi</span>
       <span><b>${SIDE_LABEL[modelPick]}</b> ${pct(card.model.probs[modelPick], 0)} · ${mark(modelPick === actual)}</span>
@@ -127,19 +127,19 @@ function betsBlock(m, card, actual) {
   const rows = bets
     .map((b) => {
       const won = b.side === actual;
-      return `<div class="row" style="font-size:.64rem;padding:2px 0">
-        <span>🎫 ${SIDE_LABEL[b.side] ?? '?'} ${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)}</span>
+      return `<div class="row" style="font-size:var(--t-sm);padding:2px 0">
+        <span>${SIDE_LABEL[b.side] ?? '?'} ${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)}</span>
         <span>${
           won
-            ? `<b style="color:var(--c-success)">✅ +${(b.stake * (b.odds - 1)).toFixed(2)} €</b>`
-            : `<b style="color:var(--c-danger)">❌ −${b.stake.toFixed(2)} €</b>`
+            ? `<b style="color:var(--c-success)">+${(b.stake * (b.odds - 1)).toFixed(2)} €</b>`
+            : `<b style="color:var(--c-danger)">−${b.stake.toFixed(2)} €</b>`
         }</span>
       </div>`;
     })
     .join('');
 
-  return `<div style="margin-top:5px;padding-top:5px;border-top:1px dashed oklch(1 1 0/0.12)">
-    <div style="font-size:.63rem;font-weight:700;margin-bottom:2px">Omat vetosi</div>${rows}
+  return `<div style="margin-top:5px;padding-top:5px;border-top:1px solid var(--c-line)">
+    <div style="font-size:var(--t-sm);font-weight:700;margin-bottom:2px">Omat vetosi</div>${rows}
   </div>`;
 }
 
@@ -150,14 +150,14 @@ function resultCard(m) {
   const score =
     m.homeScore === null || m.awayScore === null
       ? '<span style="color:var(--c-text-muted)">– : –</span>'
-      : `<b style="font-size:1.05rem;font-variant-numeric:tabular-nums">${m.homeScore} – ${m.awayScore}</b>`;
+      : `<b style="font-size:var(--t-lg);font-variant-numeric:tabular-nums">${m.homeScore} – ${m.awayScore}</b>`;
 
   return `<div class="card">
     <div class="row">
-      <span style="font-size:.74rem">${esc(m.home)} – ${esc(m.away)}</span>
+      <span style="font-size:var(--t-md)">${esc(m.home)} – ${esc(m.away)}</span>
       ${score}
     </div>
-    ${card ? '' : '<div style="font-size:.6rem;color:var(--c-text-muted);margin-top:3px">Ei ollut kierroskortilla — ei mallin arviota</div>'}
+    ${card ? '' : '<div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:3px">Ei ollut kierroskortilla — ei mallin arviota</div>'}
     ${verdictBlock(card, actual)}
     ${betsBlock(m, card, actual)}
   </div>`;
@@ -173,22 +173,22 @@ export function render(containerId = 'round-played') {
   }
 
   if (state.error) {
-    container.innerHTML = `<div style="font-size:.63rem;color:var(--c-text-muted);margin:10px 0 4px 2px">
+    container.innerHTML = `<div style="font-size:var(--t-sm);color:var(--c-text-muted);margin:10px 0 4px 2px">
       Tämän päivän tuloksia ei saatu: ${esc(state.error)}
     </div>`;
     return;
   }
 
   if (!state.matches.length) {
-    container.innerHTML = `<div style="font-size:.63rem;color:var(--c-text-muted);margin:12px 0 4px 2px">
-      ✅ Ei vielä tämän päivän pelattuja otteluita.
+    container.innerHTML = `<div style="font-size:var(--t-sm);color:var(--c-text-muted);margin:12px 0 4px 2px">
+      Ei vielä tämän päivän pelattuja otteluita.
     </div>`;
     return;
   }
 
   const header = `<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px 2px">
-    <span style="font-size:.7rem;font-weight:700">✅ Tänään pelatut (${state.matches.length})</span>
-    <button class="btn" style="font-size:.58rem;padding:3px 9px;min-height:24px;border-radius:12px;background:oklch(1 1 0/0.08);color:var(--c-text)" onclick="window.BTR.refresh()">🔄</button>
+    <span style="font-size:var(--t-sm);font-weight:700">Tänään pelatut (${state.matches.length})</span>
+    <button class="btn btn-sm" onclick="window.BTR.refresh()"></button>
   </div>`;
 
   container.innerHTML = header + state.matches.map(resultCard).join('');

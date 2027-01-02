@@ -59,7 +59,7 @@ test.describe('Kysy LLM:ltä', () => {
 
   test('Admin varoittaa että avain on luettavissa selaimesta', async ({ page }) => {
     await page.click('.tab[data-tab="admin"]');
-    await expect(page.locator('#admin-content')).toContainText('luettavissa kenelle tahansa');
+    await expect(page.locator('#admin-content')).toContainText('kuka tahansa samalla koneella voi lukea sen');
   });
 
   test('avaimen syöttökenttä on salasanatyyppinen', async ({ page }) => {
@@ -109,7 +109,7 @@ test.describe('Kysy LLM:ltä', () => {
 
     await setKey(page);
     await page.click('#llm-content button:has-text("Kysy LLM:ltä analyysi")');
-    await expect(page.locator('#llm-content')).toContainText('🤖 test');
+    await expect(page.locator('#llm-content')).toContainText('test');
 
     const body = JSON.parse(sent);
     const prompt = body.messages[1].content;
@@ -134,7 +134,7 @@ test.describe('Kysy LLM:ltä', () => {
 
     await setKey(page, 'sk-or-v1-abc123');
     await page.click('#llm-content button:has-text("Kysy LLM:ltä analyysi")');
-    await expect(page.locator('#llm-content')).toContainText('🤖 test');
+    await expect(page.locator('#llm-content')).toContainText('test');
     expect(auth).toBe('Bearer sk-or-v1-abc123');
   });
 
@@ -197,15 +197,15 @@ test.describe('Kysy LLM:ltä', () => {
     await page.click('.tab[data-tab="slip"]');
     await page.click('#llm-content button:has-text("Kysy LLM:ltä analyysi")');
 
-    await expect(page.locator('#llm-content')).toContainText('🤖 test');
+    await expect(page.locator('#llm-content')).toContainText('test');
     expect(model).toBe('openai/gpt-4o-mini');
   });
 
-  test('paneeli on piilossa jääkiekkotilassa', async ({ page }) => {
+  test('paneeli toimii myös jääkiekkotilassa', async ({ page }) => {
     await page.click('.tab[data-tab="admin"]');
     await page.click('#admin-content button:has-text("Jääkiekko")');
     await page.click('.tab[data-tab="slip"]');
-    await expect(page.locator('#llm-content')).toBeEmpty();
+    await expect(page.locator('#llm-content')).toContainText('Kysy LLM:ltä');
   });
 });
 
@@ -298,7 +298,7 @@ test.describe('Kysy LLM:ltä — per ottelu kortilla', () => {
 
   test('osion voi piilottaa asetuksista', async ({ page }) => {
     await page.click('.tab[data-tab="admin"]');
-    await page.click('#admin-content button:has-text("Kysy LLM:ltä (per ottelu)")');
+    await page.click('#admin-content label.opt:has-text("Kysy LLM:ltä (per ottelu)")');
     await page.click('.tab[data-tab="round"]');
     await expect(page.locator('#round-games .card').nth(2).locator('button:has-text("Kysy LLM:ltä")')).toHaveCount(0);
   });

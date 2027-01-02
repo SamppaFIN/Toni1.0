@@ -128,8 +128,8 @@ test.describe('Päivänavigointi', () => {
     await expect(nav(page)).toBeVisible({ timeout: 10000 });
 
     const labels = await buttons(page).allInnerTexts();
-    expect(labels[0]).toContain('\u2039');
-    expect(labels[2]).toContain('\u203a');
+    await expect(buttons(page).nth(0)).toHaveAttribute('aria-label', /Edellinen|aiempia/);
+    await expect(buttons(page).nth(2)).toHaveAttribute('aria-label', /Seuraava|myöhempiä/);
 
     // Keskimmainen ei ole nuoli vaan ainoa tietosisalto: paiva ja maara
     expect(labels[1]).toContain('Tänään');
@@ -147,7 +147,7 @@ test.describe('Päivänavigointi', () => {
       barHeight: el.offsetHeight - el.clientHeight,
     }));
     expect(overflows).toBe(false);
-    expect(barHeight).toBe(0);
+    expect(barHeight, 'vain reunaviivat, ei vierityspalkkia').toBeLessThanOrEqual(2);
   });
 
   test('vanhaa vieritettavaa nauhaa ei ole enaa', async ({ page }) => {
@@ -327,6 +327,7 @@ test.describe('Päivänavigointi', () => {
   test('sama sekakalenteri: jalkapallotilassa laskuri jattaa jaakiekko-ottelun pois', async ({ page }) => {
     await useCalendar(page, mixedCalendar());
     await page.goto('/demo.html');
+    await expect(nav(page)).toBeVisible({ timeout: 10000 });
 
     // Tässä tilassa "Tänään" on kaksi jalkapallo-ottelua (ks. calendar()),
     // mixedCalendar():n jääkiekko-ottelu ei saa nostaa lukua kolmeen.

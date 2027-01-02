@@ -12,7 +12,7 @@
 //      suomalainen käyttäjä vertaili hintoja joita hän ei voi pelata.
 
 import { test, expect } from '@playwright/test';
-import { useLiigaFixture, resetState } from '../helpers.js';
+import { useLiigaFixture, resetState, openBooks } from '../helpers.js';
 
 test.describe('Liigan avauskierros', () => {
   test.beforeEach(async ({ page }) => {
@@ -31,7 +31,7 @@ test.describe('Liigan avauskierros', () => {
     // Merkitty lähtötasoksi eikä mitatuksi: kausi ei ole alkanut
     await expect(card).toContainText('1380');
     await expect(card).toContainText('1455');
-    await expect(card.locator('.matchup')).toContainText('lahtotaso');
+    await expect(card.locator('.matchup')).toContainText('lähtötaso');
   });
 
   test('ennakon plussat ja miinukset näkyvät ILMAN osion avaamista', async ({ page }) => {
@@ -65,8 +65,9 @@ test.describe('Liigan avauskierros', () => {
     await expect(card).toBeVisible({ timeout: 10000 });
 
     const rivi = card.locator('.odds-row').filter({ hasText: 'Veikkaus' });
+    await openBooks(page);
     await expect(rivi).toBeVisible();
-    await expect(rivi).toContainText('✍️');
+    await expect(rivi).toContainText('(käsin)');
     await expect(rivi).toContainText('2.82');
     await expect(rivi).toContainText('3.75');
     await expect(rivi).toContainText('2.37');
@@ -96,7 +97,7 @@ test.describe('Liigan avauskierros', () => {
     await expect(ruudut).toHaveCount(3);
 
     // Selite kertoo mita merkki tarkoittaa
-    await expect(card).toContainText('käsin syötetty hinta');
+    await expect(card).toContainText('Käsin syötetty hinta');
   });
 
   test('kerrointa voi klikata vedon asettamiseksi kuten muitakin', async ({ page }) => {
@@ -104,6 +105,7 @@ test.describe('Liigan avauskierros', () => {
     await expect(card).toBeVisible({ timeout: 10000 });
 
     const nappi = card.locator('.odds-row').filter({ hasText: 'Veikkaus' }).locator('button.bk-odds').first();
+    await openBooks(page);
     await nappi.click();
     await expect(card.locator('[id^="fbetpop-"]')).toContainText('Veikkaus');
   });

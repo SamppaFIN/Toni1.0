@@ -284,3 +284,16 @@ export async function useIsolatedArchives(page: Page): Promise<void> {
     }
   });
 }
+
+/** Nollaa kaikki Asetuksista. Nollausta ei voi perua, joten nappi vaatii vahvistuksen. */
+export async function resetAll(page: Page): Promise<void> {
+  await page.click('.tab[data-tab="admin"]');
+  await page.click('#reset-header-btn');
+  await page.click('#reset-header-btn');
+}
+
+/** Avaa kaikkien korttien toimistovertailut — ne ovat oletuksena taitettuina. */
+export async function openBooks(page: Page): Promise<void> {
+  await page.locator('#round-games .books').first().waitFor({ state: 'attached' });
+  await page.evaluate(() => document.querySelectorAll<HTMLDetailsElement>('#round-games .books').forEach((d) => (d.open = true)));
+}

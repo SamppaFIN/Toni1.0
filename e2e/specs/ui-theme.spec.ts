@@ -28,7 +28,7 @@ test.describe('Käyttöliittymäteema', () => {
     await expect
       .poll(() => page.evaluate(() => document.documentElement.getAttribute('data-ui-theme')))
       .toBe('casino');
-    await expect(page.locator('#admin-content button:has-text("Kasino")')).toContainText('✓');
+    await expect(page.locator('#admin-content button:has-text("Kasino")')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('teema säilyy sivun päivityksen yli', async ({ page }) => {
@@ -46,7 +46,7 @@ test.describe('Käyttöliittymäteema', () => {
     await page.click('#admin-content button:has-text("Kasino")');
     await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-ui-theme'))).toBe('casino');
 
-    await page.click('#admin-content button:has-text("Oletus")');
+    await page.click('#admin-content button:has-text("Laite")');
     await expect.poll(() => page.evaluate(() => document.documentElement.getAttribute('data-ui-theme'))).toBeNull();
   });
 
@@ -97,7 +97,7 @@ test.describe('Käyttöliittymäteema', () => {
     await page.click('.tab[data-tab="round"]');
 
     const eloFont = await page.evaluate(() => {
-      const span = document.querySelector('#round-games .matchup strong span');
+      const span = document.querySelector('#round-games .matchup .elo');
       return span ? getComputedStyle(span).fontFamily.toLowerCase() : null;
     });
     if (eloFont) expect(eloFont).not.toContain('cinzel');

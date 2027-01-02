@@ -1,62 +1,95 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T21:16:43.050Z",
+  "generated_at": "2027-01-02T02:10:39.349Z",
   "sample": {
     "predictions": 597,
-    "results": 97,
-    "matched": 96,
+    "results": 545,
+    "matched": 544,
     "sufficient": true,
     "minimum": 20
   },
   "accuracy": {
     "model": {
-      "total": 96,
-      "correct": 52,
-      "rate": 0.5416666666666666
+      "total": 544,
+      "correct": 268,
+      "rate": 0.49264705882352944
     },
     "market": {
-      "total": 96,
-      "correct": 50,
-      "rate": 0.5208333333333334
+      "total": 544,
+      "correct": 270,
+      "rate": 0.4963235294117647
     }
   },
+  "disagreement": {
+    "model_only": 12,
+    "market_only": 14
+  },
+  "edgeBuckets": [
+    {
+      "from": 0.03,
+      "to": 0.05,
+      "count": 45,
+      "model": 0.46972888888888903,
+      "market": 0.4388177777777777,
+      "hit": 0.4444444444444444,
+      "roi": -0.06400000000000004
+    },
+    {
+      "from": 0.05,
+      "to": 0.08,
+      "count": 23,
+      "model": 0.43496086956521746,
+      "market": 0.4001043478260869,
+      "hit": 0.34782608695652173,
+      "roi": -0.1612260869565217
+    },
+    {
+      "from": 0.08,
+      "to": null,
+      "count": 99,
+      "model": 0.3097141414141415,
+      "market": 0.2675474747474747,
+      "hit": 0.31313131313131315,
+      "roi": 0.11935656565656563
+    }
+  ],
   "brier": {
-    "model": 0.5921360848958334,
-    "market": 0.5960052642708332,
+    "model": 0.622435908161764,
+    "market": 0.6226832359558817,
     "uniform": 0.6666666666666667
   },
   "logLoss": {
-    "model": 0.9940837073058092,
-    "market": 0.9994991596511823
+    "model": 1.034869516128962,
+    "market": 1.0351339817931553
   },
   "calibration": [
     {
       "from": 0,
       "to": 0.2,
-      "predicted": 0.14335263157894734,
-      "observed": 0.10526315789473684,
-      "count": 38
+      "predicted": 0.15998983050847457,
+      "observed": 0.19491525423728814,
+      "count": 118
     },
     {
       "from": 0.2,
       "to": 0.4,
-      "predicted": 0.2837688235294118,
-      "observed": 0.27058823529411763,
-      "count": 170
+      "predicted": 0.27753529971455765,
+      "observed": 0.2721217887725975,
+      "count": 1051
     },
     {
       "from": 0.4,
       "to": 0.6000000000000001,
-      "predicted": 0.47028644067796604,
-      "observed": 0.5254237288135594,
-      "count": 59
+      "predicted": 0.4794910669975185,
+      "observed": 0.49379652605459057,
+      "count": 403
     },
     {
       "from": 0.6000000000000001,
       "to": 0.8,
-      "predicted": 0.6797684210526317,
-      "observed": 0.6842105263157895,
-      "count": 19
+      "predicted": 0.6646310344827586,
+      "observed": 0.5862068965517241,
+      "count": 58
     },
     {
       "from": 0.8,
@@ -1217,125 +1250,125 @@
     ]
   },
   "paperRoi": {
-    "bets": 30,
-    "staked": 30,
-    "returned": 35.94799999999999,
-    "profit": 5.947999999999993,
-    "roi": 0.19826666666666645,
-    "wins": 8,
-    "hitRate": 0.26666666666666666
+    "bets": 167,
+    "staked": 167,
+    "returned": 172.22809999999998,
+    "profit": 5.2280999999999835,
+    "roi": 0.031305988023952,
+    "wins": 59,
+    "hitRate": 0.3532934131736527
   },
   "blendCalibration": {
     "best": {
-      "weight": 0.45,
-      "brier": 0.592771578683972,
-      "logLoss": 0.9961591652715954
+      "weight": 0.2,
+      "brier": 0.6231510233159974,
+      "logLoss": 1.0359079209872153
     },
     "candidates": [
       {
         "weight": 0,
-        "brier": 0.5982322234894435,
-        "logLoss": 1.0033607009663656
+        "brier": 0.6238611750919569,
+        "logLoss": 1.036930755443592
       },
       {
         "weight": 0.05,
-        "brier": 0.5970981353095866,
-        "logLoss": 1.0016091745674203
+        "brier": 0.6235163681048037,
+        "logLoss": 1.0364206865967582
       },
       {
         "weight": 0.1,
-        "brier": 0.596095885600493,
-        "logLoss": 1.0001190082726354
+        "brier": 0.6232830739055398,
+        "logLoss": 1.0360828887015696
       },
       {
         "weight": 0.15,
-        "brier": 0.5952254739319436,
-        "logLoss": 0.9988732507499157
+        "brier": 0.6231612923554812,
+        "logLoss": 1.0359129573603245
       },
       {
         "weight": 0.2,
-        "brier": 0.5944868998737519,
-        "logLoss": 0.9978603068370365
+        "brier": 0.6231510233159974,
+        "logLoss": 1.0359079209872153
       },
       {
         "weight": 0.25,
-        "brier": 0.5938801629957648,
-        "logLoss": 0.997072883870078
+        "brier": 0.6232522666485101,
+        "logLoss": 1.0360660301454416
       },
       {
         "weight": 0.3,
-        "brier": 0.593405262867863,
-        "logLoss": 0.9965074001513617
+        "brier": 0.6234650222144981,
+        "logLoss": 1.036386638760986
       },
       {
         "weight": 0.35,
-        "brier": 0.5930621990599604,
-        "logLoss": 0.9961637320497052
+        "brier": 0.623789289875492,
+        "logLoss": 1.0368701545961165
       },
       {
         "weight": 0.4,
-        "brier": 0.592850971142003,
-        "logLoss": 0.9960452517058773
+        "brier": 0.6242250694930759,
+        "logLoss": 1.037518050198785
       },
       {
         "weight": 0.45,
-        "brier": 0.592771578683972,
-        "logLoss": 0.9961591652715954
+        "brier": 0.6247723609288891,
+        "logLoss": 1.038332936262057
       },
       {
         "weight": 0.5,
-        "brier": 0.5928240212558809,
-        "logLoss": 0.9965172233815288
+        "brier": 0.6254311640446265,
+        "logLoss": 1.039318710738675
       },
       {
         "weight": 0.55,
-        "brier": 0.5930082984277768,
-        "logLoss": 0.9971369647688598
+        "brier": 0.6262014787020351,
+        "logLoss": 1.0404808133749515
       },
       {
         "weight": 0.6,
-        "brier": 0.59332440976974,
-        "logLoss": 0.9980438114169099
+        "brier": 0.6270833047629162,
+        "logLoss": 1.041826643810132
       },
       {
         "weight": 0.65,
-        "brier": 0.5937723548518846,
-        "logLoss": 0.9992746490159582
+        "brier": 0.6280766420891252,
+        "logLoss": 1.043366257894823
       },
       {
         "weight": 0.7,
-        "brier": 0.5943521332443575,
-        "logLoss": 1.0008842251625256
+        "brier": 0.6291814905425739,
+        "logLoss": 1.045113581195883
       },
       {
         "weight": 0.75,
-        "brier": 0.5950637445173393,
-        "logLoss": 1.0029574191569794
+        "brier": 0.6303978499852232,
+        "logLoss": 1.0470886834196629
       },
       {
         "weight": 0.8,
-        "brier": 0.5959071882410434,
-        "logLoss": 1.0056352736882843
+        "brier": 0.6317257202790927,
+        "logLoss": 1.0493225108099002
       },
       {
         "weight": 0.85,
-        "brier": 0.5968824639857176,
-        "logLoss": 1.0091789159263491
+        "brier": 0.6331651012862547,
+        "logLoss": 1.0518683321640225
       },
       {
         "weight": 0.9,
-        "brier": 0.5979895713216421,
-        "logLoss": 1.0141666543835346
+        "brier": 0.6347159928688352,
+        "logLoss": 1.054836666251367
       },
       {
         "weight": 0.95,
-        "brier": 0.5992285098191306,
-        "logLoss": 1.0224219084937114
+        "brier": 0.6363783948890123,
+        "logLoss": 1.0585587418423728
       },
       {
         "weight": 1,
-        "brier": 0.6005992790485303,
-        "logLoss": 1.0580671360382408
+        "brier": 0.638152307209023,
+        "logLoss": 1.0672863113540227
       }
     ],
     "sufficientSample": true,
@@ -1343,117 +1376,1962 @@
   },
   "rhoCalibration": {
     "best": {
-      "rho": 0.05,
-      "brier": 0.5841709119187974
+      "rho": -0.06,
+      "brier": 0.6380226039654557
     },
     "candidates": [
       {
         "rho": -0.2,
-        "brier": 0.5948935403164666
+        "brier": 0.6389041495856612
       },
       {
         "rho": -0.19,
-        "brier": 0.5942809904189552
+        "brier": 0.6387841587347614
       },
       {
         "rho": -0.18,
-        "brier": 0.5936837442515775
+        "brier": 0.6386729407002624
       },
       {
         "rho": -0.17,
-        "brier": 0.5931018018143335
+        "brier": 0.638570495482162
       },
       {
         "rho": -0.16,
-        "brier": 0.5925351631072233
+        "brier": 0.6384768230804616
       },
       {
         "rho": -0.15,
-        "brier": 0.5919838281302467
+        "brier": 0.6383919234951625
       },
       {
         "rho": -0.14,
-        "brier": 0.5914477968834042
+        "brier": 0.6383157967262616
       },
       {
         "rho": -0.13,
-        "brier": 0.5909270693666947
+        "brier": 0.638248442773761
       },
       {
         "rho": -0.12,
-        "brier": 0.5904216455801193
+        "brier": 0.6381898616376603
       },
       {
         "rho": -0.11,
-        "brier": 0.5899315255236777
+        "brier": 0.6381400533179601
       },
       {
         "rho": -0.1,
-        "brier": 0.58945670919737
+        "brier": 0.6380990178146599
       },
       {
         "rho": -0.09,
-        "brier": 0.5889971966011956
+        "brier": 0.638066755127759
       },
       {
         "rho": -0.08,
-        "brier": 0.588552987735155
+        "brier": 0.6380432652572582
       },
       {
         "rho": -0.07,
-        "brier": 0.5881240825992483
+        "brier": 0.6380285482031578
       },
       {
         "rho": -0.06,
-        "brier": 0.5877104811934756
+        "brier": 0.6380226039654557
       },
       {
         "rho": -0.05,
-        "brier": 0.5873121835178364
+        "brier": 0.6380254325441543
       },
       {
         "rho": -0.04,
-        "brier": 0.5869291895723304
+        "brier": 0.6380370339392535
       },
       {
         "rho": -0.03,
-        "brier": 0.5865614993569587
+        "brier": 0.638057408150752
       },
       {
         "rho": -0.02,
-        "brier": 0.5862091128717204
+        "brier": 0.6380865551786505
       },
       {
         "rho": -0.01,
-        "brier": 0.5858720301166159
+        "brier": 0.6381244750229486
       },
       {
         "rho": 0,
-        "brier": 0.585550251091645
+        "brier": 0.6381711676836465
       },
       {
         "rho": 0.01,
-        "brier": 0.5852437757968081
+        "brier": 0.6382266331607455
       },
       {
         "rho": 0.02,
-        "brier": 0.5849526042321048
+        "brier": 0.6382908714542422
       },
       {
         "rho": 0.03,
-        "brier": 0.584676736397535
+        "brier": 0.6383638825641416
       },
       {
         "rho": 0.04,
-        "brier": 0.5844161722930994
+        "brier": 0.6384456664904383
       },
       {
         "rho": 0.05,
-        "brier": 0.5841709119187974
+        "brier": 0.638536223233137
       }
     ],
     "sufficientSample": true,
-    "atBoundary": true
+    "atBoundary": false
   },
-  "currentBlendWeight": 0.4
+  "currentBlendWeight": 0.4,
+  "by_sport": {
+    "football": {
+      "schema_version": 1,
+      "generated_at": "2027-01-02T02:10:39.349Z",
+      "sample": {
+        "predictions": 281,
+        "results": 238,
+        "matched": 237,
+        "sufficient": true,
+        "minimum": 20
+      },
+      "accuracy": {
+        "model": {
+          "total": 237,
+          "correct": 124,
+          "rate": 0.5232067510548524
+        },
+        "market": {
+          "total": 237,
+          "correct": 122,
+          "rate": 0.5147679324894515
+        }
+      },
+      "disagreement": {
+        "model_only": 4,
+        "market_only": 2
+      },
+      "edgeBuckets": [
+        {
+          "from": 0.03,
+          "to": 0.05,
+          "count": 14,
+          "model": 0.4996428571428572,
+          "market": 0.4747142857142857,
+          "hit": 0.35714285714285715,
+          "roi": -0.2978571428571429
+        },
+        {
+          "from": 0.05,
+          "to": 0.08,
+          "count": 8,
+          "model": 0.45071249999999996,
+          "market": 0.4225625,
+          "hit": 0.5,
+          "roi": 0.14022499999999996
+        },
+        {
+          "from": 0.08,
+          "to": null,
+          "count": 73,
+          "model": 0.26968767123287674,
+          "market": 0.22961369863013706,
+          "hit": 0.2602739726027397,
+          "roi": 0.11268904109589038
+        }
+      ],
+      "brier": {
+        "model": 0.6003948984810127,
+        "market": 0.6029629611814348,
+        "uniform": 0.6666666666666667
+      },
+      "logLoss": {
+        "model": 1.004600943477649,
+        "market": 1.0080806410329786
+      },
+      "calibration": [
+        {
+          "from": 0,
+          "to": 0.2,
+          "predicted": 0.15138554216867467,
+          "observed": 0.1566265060240964,
+          "count": 83
+        },
+        {
+          "from": 0.2,
+          "to": 0.4,
+          "predicted": 0.275929716981132,
+          "observed": 0.2665094339622642,
+          "count": 424
+        },
+        {
+          "from": 0.4,
+          "to": 0.6000000000000001,
+          "predicted": 0.4837044025157229,
+          "observed": 0.5094339622641509,
+          "count": 159
+        },
+        {
+          "from": 0.6000000000000001,
+          "to": 0.8,
+          "predicted": 0.6716813953488372,
+          "observed": 0.6511627906976745,
+          "count": 43
+        },
+        {
+          "from": 0.8,
+          "to": 1,
+          "predicted": 0.82465,
+          "observed": 1,
+          "count": 2
+        }
+      ],
+      "clv": {
+        "summary": {
+          "count": 105,
+          "average": 0.013174821619047615,
+          "beatRate": 0.5619047619047619
+        },
+        "picks": [
+          {
+            "matchId": "soccer_finland_veikkausliiga:2026-08-21:SJK-LAH",
+            "side": "draw",
+            "oddsTaken": 3.9,
+            "fairClosingOdds": 3.765060240963855,
+            "clv": 0.035840000000000094
+          },
+          {
+            "matchId": "soccer_epl:2026-08-21:ARS-COV",
+            "side": "draw",
+            "oddsTaken": 8.092,
+            "fairClosingOdds": 7.204610951008645,
+            "clv": 0.12316960000000021
+          },
+          {
+            "matchId": "soccer_epl:2026-08-21:ARS-COV",
+            "side": "away",
+            "oddsTaken": 21,
+            "fairClosingOdds": 15.4320987654321,
+            "clv": 0.3608
+          },
+          {
+            "matchId": "soccer_epl:2026-08-22:HUL-MAN",
+            "side": "home",
+            "oddsTaken": 9.668,
+            "fairClosingOdds": 10,
+            "clv": -0.03320000000000012
+          },
+          {
+            "matchId": "soccer_epl:2026-08-22:HUL-MAN",
+            "side": "draw",
+            "oddsTaken": 5.137,
+            "fairClosingOdds": 5.530973451327434,
+            "clv": -0.07123040000000003
+          },
+          {
+            "matchId": "soccer_epl:2026-08-22:IPS-SUN",
+            "side": "home",
+            "oddsTaken": 2.83,
+            "fairClosingOdds": 2.8977108084613152,
+            "clv": -0.023366999999999916
+          },
+          {
+            "matchId": "soccer_epl:2026-08-22:BRE-TOT",
+            "side": "home",
+            "oddsTaken": 2.53,
+            "fairClosingOdds": 2.205558006175562,
+            "clv": 0.14710200000000007
+          },
+          {
+            "matchId": "soccer_epl:2026-08-23:MAN-BOU",
+            "side": "away",
+            "oddsTaken": 6.75,
+            "fairClosingOdds": 6.697923643670463,
+            "clv": 0.007774999999999865
+          },
+          {
+            "matchId": "soccer_finland_veikkausliiga:2026-08-23:TPS-INT",
+            "side": "draw",
+            "oddsTaken": 3.9,
+            "fairClosingOdds": 3.6563071297989027,
+            "clv": 0.0666500000000001
+          },
+          {
+            "matchId": "soccer_epl:2026-08-23:NEW-LIV",
+            "side": "home",
+            "oddsTaken": 3.955,
+            "fairClosingOdds": 4.244482173174872,
+            "clv": -0.06820199999999987
+          },
+          {
+            "matchId": "soccer_epl:2026-08-24:FUL-CHE",
+            "side": "home",
+            "oddsTaken": 4.3,
+            "fairClosingOdds": 4.191114836546522,
+            "clv": 0.025979999999999892
+          },
+          {
+            "matchId": "soccer_netherlands_eredivisie:2026-08-28:GRO-FOR",
+            "side": "away",
+            "oddsTaken": 5.9,
+            "fairClosingOdds": 5.48847420417124,
+            "clv": 0.07498000000000005
+          },
+          {
+            "matchId": "soccer_spain_la_liga:2026-08-28:ALA-VIL",
+            "side": "home",
+            "oddsTaken": 3.25,
+            "fairClosingOdds": 3.301419610432486,
+            "clv": -0.015575000000000006
+          },
+          {
+            "matchId": "soccer_efl_champ:2026-08-29:MID-WES",
+            "side": "away",
+            "oddsTaken": 4.91,
+            "fairClosingOdds": 4.866180048661801,
+            "clv": 0.00900499999999993
+          },
+          {
+            "matchId": "soccer_germany_bundesliga:2026-08-29:ELV-BAY",
+            "side": "home",
+            "oddsTaken": 5.75,
+            "fairClosingOdds": 5.042864346949067,
+            "clv": 0.14022500000000004
+          },
+          {
+            "matchId": "soccer_efl_champ:2026-08-29:SOU-MIL",
+            "side": "away",
+            "oddsTaken": 3.81,
+            "fairClosingOdds": 3.856536829926726,
+            "clv": -0.01206700000000005
+          },
+          {
+            "matchId": "soccer_efl_champ:2026-08-29:WAT-WES",
+            "side": "home",
+            "oddsTaken": 3.955,
+            "fairClosingOdds": 4.6253469010175765,
+            "clv": -0.14492899999999997
+          },
+          {
+            "matchId": "soccer_spain_la_liga:2026-08-29:LEV-REA",
+            "side": "away",
+            "oddsTaken": 2.27,
+            "fairClosingOdds": 2.3618327822390173,
+            "clv": -0.03888199999999986
+          },
+          {
+            "matchId": "soccer_france_ligue_one:2026-08-29:STR-RC",
+            "side": "away",
+            "oddsTaken": 2.12,
+            "fairClosingOdds": 2.010454362685967,
+            "clv": 0.05448800000000009
+          },
+          {
+            "matchId": "soccer_italy_serie_a:2026-08-29:FIO-FRO",
+            "side": "away",
+            "oddsTaken": 5.8,
+            "fairClosingOdds": 5.2493438320209975,
+            "clv": 0.1049
+          },
+          {
+            "matchId": "soccer_netherlands_eredivisie:2026-08-29:AZ-GO",
+            "side": "away",
+            "oddsTaken": 7.3,
+            "fairClosingOdds": 7.53012048192771,
+            "clv": -0.03055999999999992
+          },
+          {
+            "matchId": "soccer_spain_la_liga:2026-08-29:REA-ESP",
+            "side": "away",
+            "oddsTaken": 4.37,
+            "fairClosingOdds": 4.47227191413238,
+            "clv": -0.02286800000000011
+          },
+          {
+            "matchId": "soccer_italy_serie_a:2026-08-29:JUV-PAR",
+            "side": "draw",
+            "oddsTaken": 7.107,
+            "fairClosingOdds": 6.596306068601582,
+            "clv": 0.07742120000000008
+          },
+          {
+            "matchId": "soccer_france_ligue_one:2026-08-29:BRE-TOU",
+            "side": "home",
+            "oddsTaken": 2.71,
+            "fairClosingOdds": 2.8042624789680315,
+            "clv": -0.03361400000000003
+          },
+          {
+            "matchId": "soccer_epl:2026-08-30:CHE-BRI",
+            "side": "away",
+            "oddsTaken": 4.152,
+            "fairClosingOdds": 4.2408821034775235,
+            "clv": -0.020958400000000044
+          },
+          {
+            "matchId": "soccer_germany_bundesliga:2026-08-30:FRE-WER",
+            "side": "home",
+            "oddsTaken": 2.07,
+            "fairClosingOdds": 1.9952114924181965,
+            "clv": 0.03748399999999985
+          },
+          {
+            "matchId": "soccer_epl:2026-08-30:MAN-IPS",
+            "side": "away",
+            "oddsTaken": 7.8,
+            "fairClosingOdds": 8.726003490401396,
+            "clv": -0.10611999999999999
+          },
+          {
+            "matchId": "soccer_spain_la_liga:2026-08-30:CEL-ATH",
+            "side": "home",
+            "oddsTaken": 2.4775,
+            "fairClosingOdds": 2.9770765108663295,
+            "clv": -0.16780775000000003
+          },
+          {
+            "matchId": "soccer_finland_veikkausliiga:2026-08-31:ILV-HJK",
+            "side": "home",
+            "oddsTaken": 3.76,
+            "fairClosingOdds": 3.725782414307004,
+            "clv": 0.009184000000000081
+          },
+          {
+            "matchId": "soccer_efl_champ:2026-09-01:BIR-SOU",
+            "side": "away",
+            "oddsTaken": 2.9,
+            "fairClosingOdds": 2.801120448179272,
+            "clv": 0.03529999999999989
+          },
+          {
+            "matchId": "soccer_efl_champ:2026-09-02:WES-CHA",
+            "side": "away",
+            "oddsTaken": 5.0385,
+            "fairClosingOdds": 4.743833017077799,
+            "clv": 0.06211579999999994
+          },
+          {
+            "matchId": "soccer_efl_champ:2026-09-02:BUR-MID",
+            "side": "away",
+            "oddsTaken": 2.576,
+            "fairClosingOdds": 2.4968789013732833,
+            "clv": 0.03168800000000016
+          },
+          {
+            "matchId": "soccer_epl:2026-09-12:CHE-HUL",
+            "side": "away",
+            "oddsTaken": 12,
+            "fairClosingOdds": 13.88888888888889,
+            "clv": -0.136
+          },
+          {
+            "matchId": "soccer_epl:2026-09-12:TOT-EVE",
+            "side": "away",
+            "oddsTaken": 3.7,
+            "fairClosingOdds": 3.840245775729646,
+            "clv": -0.036519999999999775
+          },
+          {
+            "matchId": "soccer_epl:2026-09-18:BRE-CHE",
+            "side": "home",
+            "oddsTaken": 3.0193,
+            "fairClosingOdds": 2.815315315315315,
+            "clv": 0.07245535999999997
+          },
+          {
+            "matchId": "soccer_epl:2026-09-19:NEW-HUL",
+            "side": "away",
+            "oddsTaken": 5.6295,
+            "fairClosingOdds": 5.467468562055768,
+            "clv": 0.029635550000000066
+          },
+          {
+            "matchId": "soccer_epl:2026-09-20:LEE-CRY",
+            "side": "home",
+            "oddsTaken": 1.85,
+            "fairClosingOdds": 1.7286084701815039,
+            "clv": 0.07022499999999998
+          },
+          {
+            "matchId": "soccer_epl:2026-10-10:ARS-LEE",
+            "side": "away",
+            "oddsTaken": 9.077,
+            "fairClosingOdds": 8.116883116883116,
+            "clv": 0.11828640000000012
+          },
+          {
+            "matchId": "soccer_epl:2026-10-10:AST-BRE",
+            "side": "away",
+            "oddsTaken": 2.69,
+            "fairClosingOdds": 2.6048450117218023,
+            "clv": 0.032691000000000026
+          },
+          {
+            "matchId": "soccer_epl:2026-10-10:CHE-BOU",
+            "side": "away",
+            "oddsTaken": 4.8415,
+            "fairClosingOdds": 4.8285852245292125,
+            "clv": 0.0026746500000001117
+          },
+          {
+            "matchId": "soccer_epl:2026-10-10:SUN-BRI",
+            "side": "away",
+            "oddsTaken": 2.49,
+            "fairClosingOdds": 2.43842965130456,
+            "clv": 0.021149000000000084
+          },
+          {
+            "matchId": "soccer_epl:2026-10-10:IPS-FUL",
+            "side": "home",
+            "oddsTaken": 2.8518,
+            "fairClosingOdds": 2.873563218390805,
+            "clv": -0.00757360000000018
+          },
+          {
+            "matchId": "soccer_epl:2026-10-11:LIV-MAN",
+            "side": "away",
+            "oddsTaken": 2.67,
+            "fairClosingOdds": 2.2016732716864817,
+            "clv": 0.21271399999999985
+          },
+          {
+            "matchId": "soccer_epl:2026-10-17:EVE-CHE",
+            "side": "home",
+            "oddsTaken": 3.27,
+            "fairClosingOdds": 3.3579583613163195,
+            "clv": -0.02619399999999994
+          },
+          {
+            "matchId": "soccer_epl:2026-10-17:BRE-LIV",
+            "side": "home",
+            "oddsTaken": 2.51,
+            "fairClosingOdds": 2.5068939583855605,
+            "clv": 0.001238999999999768
+          },
+          {
+            "matchId": "soccer_epl:2026-10-17:FUL-HUL",
+            "side": "away",
+            "oddsTaken": 5.18,
+            "fairClosingOdds": 5.555555555555555,
+            "clv": -0.0676
+          },
+          {
+            "matchId": "soccer_epl:2026-10-18:BRI-CRY",
+            "side": "home",
+            "oddsTaken": 1.63,
+            "fairClosingOdds": 1.4790711433219936,
+            "clv": 0.1020430000000001
+          },
+          {
+            "matchId": "soccer_epl:2026-10-19:TOT-COV",
+            "side": "away",
+            "oddsTaken": 7.107,
+            "fairClosingOdds": 6.105006105006105,
+            "clv": 0.16412660000000012
+          },
+          {
+            "matchId": "soccer_epl:2026-10-23:IPS-NOT",
+            "side": "home",
+            "oddsTaken": 3.2,
+            "fairClosingOdds": 3.39328130302002,
+            "clv": -0.0569599999999999
+          },
+          {
+            "matchId": "soccer_epl:2026-10-24:ARS-EVE",
+            "side": "draw",
+            "oddsTaken": 5,
+            "fairClosingOdds": 4.721435316336167,
+            "clv": 0.05899999999999994
+          },
+          {
+            "matchId": "soccer_epl:2026-10-24:COV-FUL",
+            "side": "home",
+            "oddsTaken": 3.12,
+            "fairClosingOdds": 3.3211557622052474,
+            "clv": -0.060567999999999955
+          },
+          {
+            "matchId": "soccer_epl:2026-10-24:CHE-TOT",
+            "side": "home",
+            "oddsTaken": 1.76,
+            "fairClosingOdds": 1.9821605550049557,
+            "clv": -0.11208000000000018
+          },
+          {
+            "matchId": "soccer_epl:2026-10-25:HUL-BRE",
+            "side": "home",
+            "oddsTaken": 4.9,
+            "fairClosingOdds": 5.192107995846314,
+            "clv": -0.05625999999999998
+          },
+          {
+            "matchId": "soccer_epl:2026-10-25:LIV-BRI",
+            "side": "away",
+            "oddsTaken": 3.25,
+            "fairClosingOdds": 3.485535029627048,
+            "clv": -0.06757500000000005
+          },
+          {
+            "matchId": "soccer_epl:2026-10-25:SUN-LEE",
+            "side": "away",
+            "oddsTaken": 2.57,
+            "fairClosingOdds": 2.703433360367667,
+            "clv": -0.049356999999999984
+          },
+          {
+            "matchId": "soccer_epl:2026-10-31:BRE-NOT",
+            "side": "home",
+            "oddsTaken": 2.07,
+            "fairClosingOdds": 2.195871761089152,
+            "clv": -0.05732199999999987
+          },
+          {
+            "matchId": "soccer_epl:2026-10-31:MAN-BRI",
+            "side": "away",
+            "oddsTaken": 4.8415,
+            "fairClosingOdds": 4.576659038901602,
+            "clv": 0.057867749999999996
+          },
+          {
+            "matchId": "soccer_epl:2026-10-31:COV-SUN",
+            "side": "home",
+            "oddsTaken": 3.2655,
+            "fairClosingOdds": 3.115264797507788,
+            "clv": 0.04822550000000003
+          },
+          {
+            "matchId": "soccer_epl:2026-11-07:ARS-HUL",
+            "side": "draw",
+            "oddsTaken": 8.95,
+            "fairClosingOdds": 9.025270758122744,
+            "clv": -0.008340000000000125
+          },
+          {
+            "matchId": "soccer_epl:2026-11-08:IPS-BOU",
+            "side": "home",
+            "oddsTaken": 3.955,
+            "fairClosingOdds": 4.221190375685944,
+            "clv": -0.06306050000000007
+          },
+          {
+            "matchId": "soccer_epl:2026-11-08:BRI-BRE",
+            "side": "home",
+            "oddsTaken": 1.98,
+            "fairClosingOdds": 1.9508388607101055,
+            "clv": 0.014947999999999961
+          },
+          {
+            "matchId": "soccer_epl:2026-11-08:SUN-CHE",
+            "side": "away",
+            "oddsTaken": 2.09,
+            "fairClosingOdds": 2.0529665366454526,
+            "clv": 0.018038999999999916
+          },
+          {
+            "matchId": "soccer_epl:2026-11-21:BOU-NOT",
+            "side": "home",
+            "oddsTaken": 2.02,
+            "fairClosingOdds": 1.9900497512437814,
+            "clv": 0.015049999999999786
+          },
+          {
+            "matchId": "soccer_epl:2026-11-21:COV-CRY",
+            "side": "home",
+            "oddsTaken": 2.52,
+            "fairClosingOdds": 2.6659557451346307,
+            "clv": -0.05474800000000002
+          },
+          {
+            "matchId": "soccer_epl:2026-11-21:TOT-IPS",
+            "side": "away",
+            "oddsTaken": 6.319,
+            "fairClosingOdds": 5.9171597633136095,
+            "clv": 0.06791100000000005
+          },
+          {
+            "matchId": "soccer_epl:2026-11-28:MAN-BRE",
+            "side": "away",
+            "oddsTaken": 3.35,
+            "fairClosingOdds": 3.245699448231094,
+            "clv": 0.032135000000000025
+          },
+          {
+            "matchId": "soccer_epl:2026-11-28:IPS-AST",
+            "side": "home",
+            "oddsTaken": 3.73,
+            "fairClosingOdds": 3.68052999631947,
+            "clv": 0.013441000000000036
+          },
+          {
+            "matchId": "soccer_epl:2026-11-29:BRI-NEW",
+            "side": "home",
+            "oddsTaken": 1.591,
+            "fairClosingOdds": 1.6339869281045751,
+            "clv": -0.026307999999999998
+          },
+          {
+            "matchId": "soccer_epl:2026-11-29:CRY-HUL",
+            "side": "away",
+            "oddsTaken": 4.25,
+            "fairClosingOdds": 4.0273862263391065,
+            "clv": 0.05527499999999996
+          },
+          {
+            "matchId": "soccer_epl:2026-12-02:CHE-CRY",
+            "side": "home",
+            "oddsTaken": 1.69,
+            "fairClosingOdds": 1.7088174982911823,
+            "clv": -0.01101199999999991
+          },
+          {
+            "matchId": "soccer_epl:2026-12-02:HUL-NOT",
+            "side": "home",
+            "oddsTaken": 4.31,
+            "fairClosingOdds": 4.304778303917348,
+            "clv": 0.0012129999999999086
+          },
+          {
+            "matchId": "soccer_epl:2026-12-02:MAN-LEE",
+            "side": "away",
+            "oddsTaken": 5.6,
+            "fairClosingOdds": 5.007511266900351,
+            "clv": 0.11831999999999998
+          },
+          {
+            "matchId": "soccer_epl:2026-12-02:BRE-ARS",
+            "side": "home",
+            "oddsTaken": 4.6,
+            "fairClosingOdds": 4.046944556859572,
+            "clv": 0.13665999999999978
+          },
+          {
+            "matchId": "soccer_epl:2026-12-02:BOU-BRI",
+            "side": "away",
+            "oddsTaken": 2.8518,
+            "fairClosingOdds": 3.505082369435682,
+            "clv": -0.1863814600000001
+          },
+          {
+            "matchId": "soccer_epl:2026-12-02:NEW-MAN",
+            "side": "home",
+            "oddsTaken": 2.45,
+            "fairClosingOdds": 2.498126405196103,
+            "clv": -0.019264999999999977
+          },
+          {
+            "matchId": "soccer_epl:2026-12-05:BOU-HUL",
+            "side": "away",
+            "oddsTaken": 8.092,
+            "fairClosingOdds": 9.057971014492754,
+            "clv": -0.10664319999999994
+          },
+          {
+            "matchId": "soccer_epl:2026-12-05:MAN-COV",
+            "side": "away",
+            "oddsTaken": 6.57,
+            "fairClosingOdds": 5.515719801434088,
+            "clv": 0.191141
+          },
+          {
+            "matchId": "soccer_epl:2026-12-05:NOT-BRI",
+            "side": "away",
+            "oddsTaken": 2.5563,
+            "fairClosingOdds": 2.396931927133269,
+            "clv": 0.06648835999999991
+          },
+          {
+            "matchId": "soccer_epl:2026-12-05:BRE-MAN",
+            "side": "home",
+            "oddsTaken": 3.7,
+            "fairClosingOdds": 3.4141345168999657,
+            "clv": 0.08373000000000008
+          },
+          {
+            "matchId": "soccer_epl:2026-12-12:IPS-NEW",
+            "side": "home",
+            "oddsTaken": 3.758,
+            "fairClosingOdds": 3.7979491074819602,
+            "clv": -0.010518600000000156
+          },
+          {
+            "matchId": "soccer_epl:2026-12-13:COV-AST",
+            "side": "home",
+            "oddsTaken": 3.94,
+            "fairClosingOdds": 4.363001745200698,
+            "clv": -0.09695200000000004
+          },
+          {
+            "matchId": "soccer_epl:2026-12-13:CRY-MAN",
+            "side": "home",
+            "oddsTaken": 3.45,
+            "fairClosingOdds": 3.281916639317361,
+            "clv": 0.05121500000000023
+          },
+          {
+            "matchId": "soccer_epl:2026-12-14:HUL-TOT",
+            "side": "home",
+            "oddsTaken": 4.9,
+            "fairClosingOdds": 4.591368227731865,
+            "clv": 0.06722000000000006
+          },
+          {
+            "matchId": "soccer_epl:2026-12-19:BRE-NEW",
+            "side": "home",
+            "oddsTaken": 2.0244,
+            "fairClosingOdds": 1.9956096587507484,
+            "clv": 0.014426840000000052
+          },
+          {
+            "matchId": "soccer_epl:2026-12-19:BOU-COV",
+            "side": "away",
+            "oddsTaken": 8.88,
+            "fairClosingOdds": 7.5642965204236,
+            "clv": 0.1739360000000003
+          },
+          {
+            "matchId": "soccer_epl:2026-12-19:MAN-HUL",
+            "side": "draw",
+            "oddsTaken": 7.5,
+            "fairClosingOdds": 7.751937984496124,
+            "clv": -0.03249999999999997
+          },
+          {
+            "matchId": "soccer_epl:2026-12-19:MAN-HUL",
+            "side": "away",
+            "oddsTaken": 12.4,
+            "fairClosingOdds": 11.682242990654206,
+            "clv": 0.06143999999999994
+          },
+          {
+            "matchId": "soccer_epl:2026-12-26:FUL-BRI",
+            "side": "away",
+            "oddsTaken": 1.97,
+            "fairClosingOdds": 1.774937877174299,
+            "clv": 0.10989800000000005
+          },
+          {
+            "matchId": "soccer_epl:2026-12-26:HUL-LIV",
+            "side": "home",
+            "oddsTaken": 6.5,
+            "fairClosingOdds": 6.557377049180328,
+            "clv": -0.008750000000000036
+          },
+          {
+            "matchId": "soccer_epl:2026-12-26:HUL-LIV",
+            "side": "draw",
+            "oddsTaken": 4.72,
+            "fairClosingOdds": 5.107252298263534,
+            "clv": -0.075824
+          },
+          {
+            "matchId": "soccer_epl:2026-12-26:NEW-MAN",
+            "side": "home",
+            "oddsTaken": 4.1,
+            "fairClosingOdds": 3.9231071008238523,
+            "clv": 0.045090000000000074
+          },
+          {
+            "matchId": "soccer_epl:2026-12-27:COV-CHE",
+            "side": "home",
+            "oddsTaken": 5.1,
+            "fairClosingOdds": 4.914004914004915,
+            "clv": 0.03784999999999972
+          },
+          {
+            "matchId": "soccer_epl:2026-12-29:TOT-BRI",
+            "side": "away",
+            "oddsTaken": 2.77,
+            "fairClosingOdds": 2.4009603841536618,
+            "clv": 0.15370499999999976
+          },
+          {
+            "matchId": "soccer_epl:2026-12-29:HUL-LEE",
+            "side": "home",
+            "oddsTaken": 5.19,
+            "fairClosingOdds": 5.055611729019211,
+            "clv": 0.026582000000000106
+          },
+          {
+            "matchId": "soccer_epl:2026-12-29:EVE-MAN",
+            "side": "home",
+            "oddsTaken": 5.08,
+            "fairClosingOdds": 5.48847420417124,
+            "clv": -0.07442399999999993
+          },
+          {
+            "matchId": "soccer_epl:2026-12-30:MAN-SUN",
+            "side": "away",
+            "oddsTaken": 5.4325,
+            "fairClosingOdds": 6.34517766497462,
+            "clv": -0.14383800000000002
+          },
+          {
+            "matchId": "soccer_epl:2026-12-30:NEW-NOT",
+            "side": "home",
+            "oddsTaken": 2.2411,
+            "fairClosingOdds": 2.102165230187093,
+            "clv": 0.06609126999999981
+          },
+          {
+            "matchId": "soccer_epl:2026-12-30:AST-LIV",
+            "side": "home",
+            "oddsTaken": 2.75,
+            "fairClosingOdds": 2.6518164942985947,
+            "clv": 0.037024999999999864
+          },
+          {
+            "matchId": "soccer_epl:2026-12-30:IPS-CHE",
+            "side": "home",
+            "oddsTaken": 5.334,
+            "fairClosingOdds": 5.26592943654555,
+            "clv": 0.012926600000000121
+          },
+          {
+            "matchId": "soccer_epl:2027-01-02:BRI-MAN",
+            "side": "home",
+            "oddsTaken": 1.7585,
+            "fairClosingOdds": 1.8590816136828405,
+            "clv": -0.054102849999999925
+          },
+          {
+            "matchId": "soccer_epl:2027-01-02:BRE-CRY",
+            "side": "home",
+            "oddsTaken": 1.7,
+            "fairClosingOdds": 1.6136840406648378,
+            "clv": 0.05349000000000004
+          },
+          {
+            "matchId": "soccer_epl:2027-01-02:LIV-COV",
+            "side": "draw",
+            "oddsTaken": 7.107,
+            "fairClosingOdds": 7.385524372230429,
+            "clv": -0.037712200000000085
+          },
+          {
+            "matchId": "soccer_epl:2027-01-02:LIV-COV",
+            "side": "away",
+            "oddsTaken": 11.3425,
+            "fairClosingOdds": 12.004801920768308,
+            "clv": -0.05516975000000013
+          },
+          {
+            "matchId": "soccer_epl:2027-01-02:SUN-HUL",
+            "side": "away",
+            "oddsTaken": 3.955,
+            "fairClosingOdds": 4.407227853680036,
+            "clv": -0.10261050000000005
+          },
+          {
+            "matchId": "soccer_epl:2027-01-02:BOU-AST",
+            "side": "away",
+            "oddsTaken": 3.17,
+            "fairClosingOdds": 3.325573661456601,
+            "clv": -0.04678099999999996
+          }
+        ]
+      },
+      "paperRoi": {
+        "bets": 95,
+        "staked": 95,
+        "returned": 100.1781,
+        "profit": 5.178100000000001,
+        "roi": 0.05450631578947369,
+        "wins": 28,
+        "hitRate": 0.29473684210526313
+      },
+      "blendCalibration": {
+        "best": {
+          "weight": 0.35,
+          "brier": 0.6009292952286279,
+          "logLoss": 1.0056376524558857
+        },
+        "candidates": [
+          {
+            "weight": 0,
+            "brier": 0.6039126086680071,
+            "logLoss": 1.0096944609537777
+          },
+          {
+            "weight": 0.05,
+            "brier": 0.6031164092170396,
+            "logLoss": 1.0085380284512346
+          },
+          {
+            "weight": 0.1,
+            "brier": 0.6024435478872595,
+            "logLoss": 1.0075857991597124
+          },
+          {
+            "weight": 0.15,
+            "brier": 0.6018940241692554,
+            "logLoss": 1.006828271814207
+          },
+          {
+            "weight": 0.2,
+            "brier": 0.6014678375536701,
+            "logLoss": 1.0062585457155324
+          },
+          {
+            "weight": 0.25,
+            "brier": 0.6011649875311978,
+            "logLoss": 1.0058718522226942
+          },
+          {
+            "weight": 0.3,
+            "brier": 0.6009854735925843,
+            "logLoss": 1.0056652813759173
+          },
+          {
+            "weight": 0.35,
+            "brier": 0.6009292952286279,
+            "logLoss": 1.0056376524558857
+          },
+          {
+            "weight": 0.4,
+            "brier": 0.6009964519301791,
+            "logLoss": 1.0057895079724462
+          },
+          {
+            "weight": 0.45,
+            "brier": 0.6011869431881394,
+            "logLoss": 1.0061232341401043
+          },
+          {
+            "weight": 0.5,
+            "brier": 0.6015007684934631,
+            "logLoss": 1.0066433359125708
+          },
+          {
+            "weight": 0.55,
+            "brier": 0.6019379273371577,
+            "logLoss": 1.0073569305923302
+          },
+          {
+            "weight": 0.6,
+            "brier": 0.6024984192102804,
+            "logLoss": 1.008274587258177
+          },
+          {
+            "weight": 0.65,
+            "brier": 0.6031822436039416,
+            "logLoss": 1.0094117656326629
+          },
+          {
+            "weight": 0.7,
+            "brier": 0.6039894000093043,
+            "logLoss": 1.0107913877195944
+          },
+          {
+            "weight": 0.75,
+            "brier": 0.6049198879175823,
+            "logLoss": 1.0124487643835796
+          },
+          {
+            "weight": 0.8,
+            "brier": 0.6059737068200429,
+            "logLoss": 1.0144420339497744
+          },
+          {
+            "weight": 0.85,
+            "brier": 0.6071508562080044,
+            "logLoss": 1.0168777652205
+          },
+          {
+            "weight": 0.9,
+            "brier": 0.6084513355728358,
+            "logLoss": 1.0199898414086708
+          },
+          {
+            "weight": 0.95,
+            "brier": 0.6098751444059617,
+            "logLoss": 1.0245106905024448
+          },
+          {
+            "weight": 1,
+            "brier": 0.6114222821988549,
+            "logLoss": 1.040092931950087
+          }
+        ],
+        "sufficientSample": true,
+        "atBoundary": false
+      },
+      "rhoCalibration": {
+        "best": {
+          "rho": -0.03,
+          "brier": 0.606152091359202
+        },
+        "candidates": [
+          {
+            "rho": -0.2,
+            "brier": 0.6083235736638787
+          },
+          {
+            "rho": -0.19,
+            "brier": 0.6080752794356054
+          },
+          {
+            "rho": -0.18,
+            "brier": 0.607842055204214
+          },
+          {
+            "rho": -0.17,
+            "brier": 0.6076239009697046
+          },
+          {
+            "rho": -0.16,
+            "brier": 0.6074208167320782
+          },
+          {
+            "rho": -0.15,
+            "brier": 0.6072328024913329
+          },
+          {
+            "rho": -0.14,
+            "brier": 0.6070598582474704
+          },
+          {
+            "rho": -0.13,
+            "brier": 0.6069019840004896
+          },
+          {
+            "rho": -0.12,
+            "brier": 0.6067591797503916
+          },
+          {
+            "rho": -0.11,
+            "brier": 0.6066314454971756
+          },
+          {
+            "rho": -0.1,
+            "brier": 0.6065187812408415
+          },
+          {
+            "rho": -0.09,
+            "brier": 0.606421186981389
+          },
+          {
+            "rho": -0.08,
+            "brier": 0.606338662718819
+          },
+          {
+            "rho": -0.07,
+            "brier": 0.6062712084531311
+          },
+          {
+            "rho": -0.06,
+            "brier": 0.606218824184326
+          },
+          {
+            "rho": -0.05,
+            "brier": 0.6061815099124022
+          },
+          {
+            "rho": -0.04,
+            "brier": 0.6061592656373609
+          },
+          {
+            "rho": -0.03,
+            "brier": 0.606152091359202
+          },
+          {
+            "rho": -0.02,
+            "brier": 0.6061599870779242
+          },
+          {
+            "rho": -0.01,
+            "brier": 0.6061829527935301
+          },
+          {
+            "rho": 0,
+            "brier": 0.6062209885060172
+          },
+          {
+            "rho": 0.01,
+            "brier": 0.6062740942153861
+          },
+          {
+            "rho": 0.02,
+            "brier": 0.6063422699216376
+          },
+          {
+            "rho": 0.03,
+            "brier": 0.6064255156247715
+          },
+          {
+            "rho": 0.04,
+            "brier": 0.6065238313247877
+          },
+          {
+            "rho": 0.05,
+            "brier": 0.606637217021685
+          }
+        ],
+        "sufficientSample": true,
+        "atBoundary": false
+      },
+      "currentBlendWeight": 0.4
+    },
+    "hockey": {
+      "schema_version": 1,
+      "generated_at": "2027-01-02T02:10:39.349Z",
+      "sample": {
+        "predictions": 316,
+        "results": 307,
+        "matched": 307,
+        "sufficient": true,
+        "minimum": 20
+      },
+      "accuracy": {
+        "model": {
+          "total": 307,
+          "correct": 144,
+          "rate": 0.46905537459283386
+        },
+        "market": {
+          "total": 307,
+          "correct": 148,
+          "rate": 0.4820846905537459
+        }
+      },
+      "disagreement": {
+        "model_only": 8,
+        "market_only": 12
+      },
+      "edgeBuckets": [
+        {
+          "from": 0.03,
+          "to": 0.05,
+          "count": 31,
+          "model": 0.4562193548387098,
+          "market": 0.4226064516129033,
+          "hit": 0.4838709677419355,
+          "roi": 0.04161290322580645
+        },
+        {
+          "from": 0.05,
+          "to": 0.08,
+          "count": 15,
+          "model": 0.42656000000000005,
+          "market": 0.3881266666666667,
+          "hit": 0.26666666666666666,
+          "roi": -0.32199999999999995
+        },
+        {
+          "from": 0.08,
+          "to": null,
+          "count": 26,
+          "model": 0.4220961538461538,
+          "market": 0.3740538461538461,
+          "hit": 0.46153846153846156,
+          "roi": 0.13807692307692307
+        }
+      ],
+      "brier": {
+        "model": 0.6394512804560265,
+        "market": 0.637907031140065,
+        "uniform": 0.6666666666666667
+      },
+      "logLoss": {
+        "model": 1.0582364598369784,
+        "market": 1.056018808373486
+      },
+      "calibration": [
+        {
+          "from": 0,
+          "to": 0.2,
+          "predicted": 0.18039428571428573,
+          "observed": 0.2857142857142857,
+          "count": 35
+        },
+        {
+          "from": 0.2,
+          "to": 0.4,
+          "predicted": 0.27862105263157894,
+          "observed": 0.2759170653907496,
+          "count": 627
+        },
+        {
+          "from": 0.4,
+          "to": 0.6000000000000001,
+          "predicted": 0.4767454918032787,
+          "observed": 0.48360655737704916,
+          "count": 244
+        },
+        {
+          "from": 0.6000000000000001,
+          "to": 0.8,
+          "predicted": 0.6444200000000001,
+          "observed": 0.4,
+          "count": 15
+        },
+        {
+          "from": 0.8,
+          "to": 1,
+          "predicted": 0,
+          "observed": 0,
+          "count": 0
+        }
+      ],
+      "clv": {
+        "summary": {
+          "count": 58,
+          "average": -0.024425844827586207,
+          "beatRate": 0.29310344827586204
+        },
+        "picks": [
+          {
+            "matchId": "icehockey_liiga:2026-09-08:HPK-ILV",
+            "side": "home",
+            "oddsTaken": 2.37,
+            "fairClosingOdds": 2.557544757033248,
+            "clv": -0.07333
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-09:JUK-HIF",
+            "side": "home",
+            "oddsTaken": 3.2,
+            "fairClosingOdds": 3.365870077415012,
+            "clv": -0.04927999999999999
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-09:LUK-JYP",
+            "side": "home",
+            "oddsTaken": 2.22,
+            "fairClosingOdds": 2.3337222870478413,
+            "clv": -0.04872999999999994
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-09:PEL-KAL",
+            "side": "home",
+            "oddsTaken": 2.2,
+            "fairClosingOdds": 2.3137436372049978,
+            "clv": -0.04915999999999998
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-09:ÄSS-JOK",
+            "side": "home",
+            "oddsTaken": 2.28,
+            "fairClosingOdds": 2.4061597690086622,
+            "clv": -0.052432000000000145
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-15:KAL-HPK",
+            "side": "home",
+            "oddsTaken": 2.07,
+            "fairClosingOdds": 2.271694684234439,
+            "clv": -0.08878600000000014
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-15:PEL-TAP",
+            "side": "home",
+            "oddsTaken": 2.85,
+            "fairClosingOdds": 2.8910089621277826,
+            "clv": -0.014185000000000003
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-15:ÄSS-SPO",
+            "side": "home",
+            "oddsTaken": 1.83,
+            "fairClosingOdds": 1.8740629685157422,
+            "clv": -0.023511999999999977
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-17:LUK-SPO",
+            "side": "home",
+            "oddsTaken": 1.66,
+            "fairClosingOdds": 1.5969338869370808,
+            "clv": 0.03949199999999986
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-17:TPS-TAP",
+            "side": "home",
+            "oddsTaken": 2.87,
+            "fairClosingOdds": 2.73972602739726,
+            "clv": 0.0475500000000002
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-18:KAL-ILV",
+            "side": "home",
+            "oddsTaken": 2.6,
+            "fairClosingOdds": 2.705627705627706,
+            "clv": -0.039040000000000075
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-18:JUK-PEL",
+            "side": "home",
+            "oddsTaken": 2.78,
+            "fairClosingOdds": 2.889338341519792,
+            "clv": -0.03784200000000004
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-19:SAI-KOO",
+            "side": "home",
+            "oddsTaken": 2.5,
+            "fairClosingOdds": 1.8191740949608879,
+            "clv": 0.37424999999999997
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-19:HPK-TPS",
+            "side": "away",
+            "oddsTaken": 2.75,
+            "fairClosingOdds": 2.9735355337496285,
+            "clv": -0.0751750000000001
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-19:PEL-JYP",
+            "side": "home",
+            "oddsTaken": 2.84,
+            "fairClosingOdds": 3.075030750307503,
+            "clv": -0.07643200000000006
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-19:JOK-TAP",
+            "side": "home",
+            "oddsTaken": 3.35,
+            "fairClosingOdds": 3.2754667540124465,
+            "clv": 0.02275500000000008
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-19:KÄR-SPO",
+            "side": "home",
+            "oddsTaken": 1.62,
+            "fairClosingOdds": 1.5750511891636478,
+            "clv": 0.028537999999999952
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-25:HIF-JYP",
+            "side": "away",
+            "oddsTaken": 2.03,
+            "fairClosingOdds": 2.13857998289136,
+            "clv": -0.05077199999999993
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-26:HPK-ÄSS",
+            "side": "away",
+            "oddsTaken": 2.7,
+            "fairClosingOdds": 3.1655587211142766,
+            "clv": -0.14706999999999992
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-26:KOO-JUK",
+            "side": "away",
+            "oddsTaken": 3.4,
+            "fairClosingOdds": 2.71665308340125,
+            "clv": 0.2515399999999999
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-26:KAL-LUK",
+            "side": "home",
+            "oddsTaken": 2.35,
+            "fairClosingOdds": 2.5393600812595225,
+            "clv": -0.07456999999999991
+          },
+          {
+            "matchId": "icehockey_liiga:2026-09-30:KÄR-SAI",
+            "side": "away",
+            "oddsTaken": 2.55,
+            "fairClosingOdds": 2.810567734682406,
+            "clv": -0.09271000000000007
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-02:ÄSS-LUK",
+            "side": "home",
+            "oddsTaken": 2.58,
+            "fairClosingOdds": 2.57864878803507,
+            "clv": 0.0005239999999999689
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-02:HPK-JYP",
+            "side": "away",
+            "oddsTaken": 2.14,
+            "fairClosingOdds": 2.072538860103627,
+            "clv": 0.03254999999999986
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-03:TPS-JYP",
+            "side": "away",
+            "oddsTaken": 2.9,
+            "fairClosingOdds": 3.21646831778707,
+            "clv": -0.09839000000000009
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-08:SAI-JYP",
+            "side": "home",
+            "oddsTaken": 2.32,
+            "fairClosingOdds": 2.3781212841854935,
+            "clv": -0.02444000000000013
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-09:KAL-TAP",
+            "side": "home",
+            "oddsTaken": 3.13,
+            "fairClosingOdds": 3.291639236339697,
+            "clv": -0.04910599999999998
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-09:KOO-JUK",
+            "side": "away",
+            "oddsTaken": 2.81,
+            "fairClosingOdds": 3.4782608695652177,
+            "clv": -0.1921250000000001
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-14:HIF-TPS",
+            "side": "home",
+            "oddsTaken": 3.25,
+            "fairClosingOdds": 3.147623544224111,
+            "clv": 0.032524999999999915
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-15:SAI-HPK",
+            "side": "home",
+            "oddsTaken": 1.83,
+            "fairClosingOdds": 1.965022597759874,
+            "clv": -0.06871299999999991
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-16:JOK-ÄSS",
+            "side": "away",
+            "oddsTaken": 2.75,
+            "fairClosingOdds": 3.035822707953855,
+            "clv": -0.09414999999999984
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-17:SAI-HIF",
+            "side": "home",
+            "oddsTaken": 1.9,
+            "fairClosingOdds": 1.9542700801250732,
+            "clv": -0.02776999999999996
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-20:SAI-KÄR",
+            "side": "home",
+            "oddsTaken": 2,
+            "fairClosingOdds": 2.224199288256228,
+            "clv": -0.1008
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-23:JUK-ILV",
+            "side": "home",
+            "oddsTaken": 3.33,
+            "fairClosingOdds": 3.279763857002296,
+            "clv": 0.015317000000000025
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-23:LUK-TPS",
+            "side": "home",
+            "oddsTaken": 2.42,
+            "fairClosingOdds": 2.382654276864427,
+            "clv": 0.015673999999999966
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-23:SPO-SAI",
+            "side": "away",
+            "oddsTaken": 2.14,
+            "fairClosingOdds": 2.0238818053025702,
+            "clv": 0.057374000000000036
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-24:KOO-JOK",
+            "side": "home",
+            "oddsTaken": 2.85,
+            "fairClosingOdds": 2.879355024474518,
+            "clv": -0.010195000000000065
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-27:KAL-SPO",
+            "side": "home",
+            "oddsTaken": 2.02,
+            "fairClosingOdds": 2.0521239482864764,
+            "clv": -0.015653999999999946
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-28:PEL-SAI",
+            "side": "away",
+            "oddsTaken": 2.69,
+            "fairClosingOdds": 2.9291154071470418,
+            "clv": -0.0816340000000001
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-30:TAP-ILV",
+            "side": "home",
+            "oddsTaken": 2.63,
+            "fairClosingOdds": 3.2237266279819474,
+            "clv": -0.18417400000000006
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-30:SAI-JYP",
+            "side": "home",
+            "oddsTaken": 2.23,
+            "fairClosingOdds": 2.356823002592505,
+            "clv": -0.05381099999999994
+          },
+          {
+            "matchId": "icehockey_liiga:2026-10-30:KAL-JOK",
+            "side": "home",
+            "oddsTaken": 2.5,
+            "fairClosingOdds": 2.621231979030144,
+            "clv": -0.0462499999999999
+          },
+          {
+            "matchId": "icehockey_liiga:2026-11-09:TPS-KAL",
+            "side": "away",
+            "oddsTaken": 3.35,
+            "fairClosingOdds": 3.4106412005457023,
+            "clv": -0.017779999999999907
+          },
+          {
+            "matchId": "icehockey_liiga:2026-11-11:HIF-JOK",
+            "side": "home",
+            "oddsTaken": 2.2,
+            "fairClosingOdds": 2.197319270490002,
+            "clv": 0.0012199999999999989
+          },
+          {
+            "matchId": "icehockey_liiga:2026-11-13:KOO-JYP",
+            "side": "away",
+            "oddsTaken": 2,
+            "fairClosingOdds": 2.105706464518846,
+            "clv": -0.05020000000000002
+          },
+          {
+            "matchId": "icehockey_liiga:2026-11-14:SPO-HPK",
+            "side": "away",
+            "oddsTaken": 3.38,
+            "fairClosingOdds": 3.2372936225315634,
+            "clv": 0.044081999999999955
+          },
+          {
+            "matchId": "icehockey_liiga:2026-11-18:JUK-JOK",
+            "side": "home",
+            "oddsTaken": 2.35,
+            "fairClosingOdds": 2.414875633904854,
+            "clv": -0.026864999999999917
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-02:ÄSS-JYP",
+            "side": "away",
+            "oddsTaken": 2.55,
+            "fairClosingOdds": 2.3490721165139767,
+            "clv": 0.08553500000000014
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-02:KOO-LUK",
+            "side": "away",
+            "oddsTaken": 1.78,
+            "fairClosingOdds": 1.7784101013693756,
+            "clv": 0.0008940000000001724
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-03:TAP-JYP",
+            "side": "away",
+            "oddsTaken": 3.45,
+            "fairClosingOdds": 3.4118048447628793,
+            "clv": 0.011195000000000066
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-04:LUK-KÄR",
+            "side": "home",
+            "oddsTaken": 1.83,
+            "fairClosingOdds": 1.926040061633282,
+            "clv": -0.04986400000000002
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-05:PEL-JOK",
+            "side": "home",
+            "oddsTaken": 2.4,
+            "fairClosingOdds": 2.413709872073377,
+            "clv": -0.005680000000000129
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-08:TAP-PEL",
+            "side": "away",
+            "oddsTaken": 3.67,
+            "fairClosingOdds": 4.071661237785016,
+            "clv": -0.09864800000000007
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-09:PEL-ILV",
+            "side": "home",
+            "oddsTaken": 4.1,
+            "fairClosingOdds": 4.2426813746287655,
+            "clv": -0.03363000000000016
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-11:SPO-JUK",
+            "side": "away",
+            "oddsTaken": 2.76,
+            "fairClosingOdds": 2.8686173264486516,
+            "clv": -0.03786400000000001
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-12:KAL-JOK",
+            "side": "home",
+            "oddsTaken": 2.19,
+            "fairClosingOdds": 2.2527596305474207,
+            "clv": -0.027859000000000078
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-20:JOK-SAI",
+            "side": "away",
+            "oddsTaken": 2.02,
+            "fairClosingOdds": 2.0802995631370917,
+            "clv": -0.028985999999999956
+          },
+          {
+            "matchId": "icehockey_liiga:2026-12-26:KÄR-JYP",
+            "side": "away",
+            "oddsTaken": 2.6,
+            "fairClosingOdds": 2.7662517289073305,
+            "clv": -0.06009999999999993
+          }
+        ]
+      },
+      "paperRoi": {
+        "bets": 72,
+        "staked": 72,
+        "returned": 72.05,
+        "profit": 0.04999999999999716,
+        "roi": 0.000694444444444405,
+        "wins": 31,
+        "hitRate": 0.4305555555555556
+      },
+      "blendCalibration": {
+        "best": {
+          "weight": 0,
+          "brier": 0.6394875521240522,
+          "logLoss": 1.058265852793947
+        },
+        "candidates": [
+          {
+            "weight": 0,
+            "brier": 0.6394875521240522,
+            "logLoss": 1.058265852793947
+          },
+          {
+            "weight": 0.05,
+            "brier": 0.6394963359002185,
+            "logLoss": 1.0582621021440894
+          },
+          {
+            "weight": 0.1,
+            "brier": 0.6396073692865261,
+            "logLoss": 1.0584056088426907
+          },
+          {
+            "weight": 0.15,
+            "brier": 0.6398206524346919,
+            "logLoss": 1.058695961038118
+          },
+          {
+            "weight": 0.2,
+            "brier": 0.6401361854964873,
+            "logLoss": 1.059133264950033
+          },
+          {
+            "weight": 0.25,
+            "brier": 0.6405539686237399,
+            "logLoss": 1.0597181361849253
+          },
+          {
+            "weight": 0.3,
+            "brier": 0.6410740019683313,
+            "logLoss": 1.060451702045956
+          },
+          {
+            "weight": 0.35,
+            "brier": 0.6416962856822014,
+            "logLoss": 1.0613356146059618
+          },
+          {
+            "weight": 0.4,
+            "brier": 0.6424208199173442,
+            "logLoss": 1.06237207494275
+          },
+          {
+            "weight": 0.45,
+            "brier": 0.6432476048258102,
+            "logLoss": 1.0635638695909215
+          },
+          {
+            "weight": 0.5,
+            "brier": 0.6441766405597047,
+            "logLoss": 1.0649144210191217
+          },
+          {
+            "weight": 0.55,
+            "brier": 0.6452079272711894,
+            "logLoss": 1.066427854888005
+          },
+          {
+            "weight": 0.6,
+            "brier": 0.6463414651124811,
+            "logLoss": 1.0681090881091633
+          },
+          {
+            "weight": 0.65,
+            "brier": 0.6475772542358533,
+            "logLoss": 1.0699639435001822
+          },
+          {
+            "weight": 0.7,
+            "brier": 0.6489152947936345,
+            "logLoss": 1.0719992994189749
+          },
+          {
+            "weight": 0.75,
+            "brier": 0.6503555869382086,
+            "logLoss": 1.0742232866645962
+          },
+          {
+            "weight": 0.8,
+            "brier": 0.6518981308220143,
+            "logLoss": 1.076645551016999
+          },
+          {
+            "weight": 0.85,
+            "brier": 0.6535429265975506,
+            "logLoss": 1.0792776096031136
+          },
+          {
+            "weight": 0.9,
+            "brier": 0.6552899744173666,
+            "logLoss": 1.0821333457114772
+          },
+          {
+            "weight": 0.95,
+            "brier": 0.6571392744340692,
+            "logLoss": 1.0852297153919832
+          },
+          {
+            "weight": 1,
+            "brier": 0.6590908268003219,
+            "logLoss": 1.0885877918871063
+          }
+        ],
+        "sufficientSample": true,
+        "atBoundary": true
+      },
+      "rhoCalibration": {
+        "best": {
+          "rho": -0.14,
+          "brier": 0.6626954287397187
+        },
+        "candidates": [
+          {
+            "rho": -0.2,
+            "brier": 0.6627569988046521
+          },
+          {
+            "rho": -0.19,
+            "brier": 0.6627370845881039
+          },
+          {
+            "rho": -0.18,
+            "brier": 0.6627210313871795
+          },
+          {
+            "rho": -0.17,
+            "brier": 0.6627088392018782
+          },
+          {
+            "rho": -0.16,
+            "brier": 0.6627005080322018
+          },
+          {
+            "rho": -0.15,
+            "brier": 0.6626960378781482
+          },
+          {
+            "rho": -0.14,
+            "brier": 0.6626954287397187
+          },
+          {
+            "rho": -0.13,
+            "brier": 0.6626986806169133
+          },
+          {
+            "rho": -0.12,
+            "brier": 0.6627057935097308
+          },
+          {
+            "rho": -0.11,
+            "brier": 0.6627167674181726
+          },
+          {
+            "rho": -0.1,
+            "brier": 0.6627316023422384
+          },
+          {
+            "rho": -0.09,
+            "brier": 0.6627502982819278
+          },
+          {
+            "rho": -0.08,
+            "brier": 0.6627728552372409
+          },
+          {
+            "rho": -0.07,
+            "brier": 0.662799273208177
+          },
+          {
+            "rho": -0.06,
+            "brier": 0.6628295521947382
+          },
+          {
+            "rho": -0.05,
+            "brier": 0.6628636921969221
+          },
+          {
+            "rho": -0.04,
+            "brier": 0.6629016932147294
+          },
+          {
+            "rho": -0.03,
+            "brier": 0.6629435552481614
+          },
+          {
+            "rho": -0.02,
+            "brier": 0.6629892782972164
+          },
+          {
+            "rho": -0.01,
+            "brier": 0.6630388623618951
+          },
+          {
+            "rho": 0,
+            "brier": 0.6630923074421983
+          },
+          {
+            "rho": 0.01,
+            "brier": 0.6631496135381247
+          },
+          {
+            "rho": 0.02,
+            "brier": 0.6632107806496751
+          },
+          {
+            "rho": 0.03,
+            "brier": 0.6632758087768492
+          },
+          {
+            "rho": 0.04,
+            "brier": 0.6633446979196467
+          },
+          {
+            "rho": 0.05,
+            "brier": 0.6634174480780681
+          }
+        ],
+        "sufficientSample": true,
+        "atBoundary": false
+      },
+      "currentBlendWeight": 0.4
+    }
+  }
 }

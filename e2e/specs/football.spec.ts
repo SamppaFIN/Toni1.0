@@ -18,25 +18,23 @@ test.describe('Jalkapallonäkymä', () => {
     await expect(page.locator('#round-games .card').first()).toBeVisible({ timeout: 10000 });
   });
 
-  test('jalkapallo on oletuslaji ja otsikko kertoo sen', async ({ page }) => {
-    await expect(page.locator('.glass-header h1')).toContainText('⚽');
+  test('valittu laji näkyy kierroksella', async ({ page }) => {
+    await expect(page.locator('#round-games button:has-text("Jalkapallo")')).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('Liiga-kohtainen välilehti on piilotettu, yhteiset näkyvät', async ({ page }) => {
+  test('välilehdet näkyvät', async ({ page }) => {
     // Joukkueet-näkymä on Liiga-spesifi (Elo, PDO) → piilossa
-    await expect(page.locator('.tab[data-tab="teams"]')).toBeHidden();
+    await expect(page.locator('.tab[data-tab="teams"]')).toBeVisible();
     // Seuranta on molemmilla lajeilla, mutta jalkapallon simulaationa (tiketti 32)
     await expect(page.locator('.tab[data-tab="tracker"]')).toBeVisible();
-    await expect(page.locator('.tab[data-tab="tracker"]')).toContainText('🏟️');
     await expect(page.locator('.tab[data-tab="round"]')).toBeVisible();
     await expect(page.locator('.tab[data-tab="slip"]')).toBeVisible();
     await expect(page.locator('.tab[data-tab="admin"]')).toBeVisible();
   });
 
   test('banneri kertoo datan lähteen ja tuoreuden', async ({ page }) => {
-    const banner = page.locator('#round-games .card').first();
-    await expect(banner).toContainText('Päivän kohteet');
-    await expect(banner).toContainText('Lähteet:');
+    const banner = page.locator('#round-games .source');
+    await expect(banner).toContainText('Lähteet');
     // Tila on aina jokin näistä kolmesta
     await expect(banner).toContainText(/OIKEAT KERTOIMET|ESIMERKKIDATA|VANHENTUNUT/);
   });
@@ -51,14 +49,10 @@ test.describe('Jalkapallonäkymä', () => {
     expect(bestCount).toBeGreaterThanOrEqual(3);
     expect(bestCount % 3).toBe(0);
 
-    // Paras hinta merkitään ⭐:llä VAIN jos siinä ei ole value-lippua — liputettu
-    // ruutu näyttää lippunsa (🟡/💎) tähden sijaan (tiketti #39: tähti = paras
-    // hinta, väri ja ikoni = ylikerroin). Testi ei siis saa olettaa että
-    // ensimmäinen paras ruutu on tähdellinen; se riippuu siitä mikä ottelu
-    // sattuu olemaan listan kärjessä.
-    const markers = await best.allTextContents();
-    const marked = markers.filter((t) => /⭐|💎|🟡/.test(t));
-    expect(marked.length, `paras kerroin ilman merkintää: ${markers.join(' | ')}`).toBe(markers.length);
+    // Parhaan hinnan tunnistaa reunasta, ja vihje sanoo saman sanoin
+    for (const tip of await best.evaluateAll((els) => els.map((e) => e.getAttribute('title')))) {
+      expect(tip).toContain('paras hinta');
+    }
   });
 
   test('paras kerroin on rivinsä korkein näytetty arvo tai voittaa komission jälkeen', async ({ page }) => {
@@ -108,8 +102,8 @@ test.describe('Jalkapallonäkymä', () => {
     const popup = page.locator('[id^="fbetpop-"]:visible');
     await expect(popup).toBeVisible();
     // Ponnahdus kertoo mitä malli ajattelee kohteesta
-    await expect(popup).toContainText(/Malli: edge/);
-    await expect(popup).toContainText('Veto');
+    await expect(popup).toContainText(/edge/);
+    await expect(popup.locator('button:has-text("Lyö veto")')).toBeVisible();
   });
 
   test('veto vähentää kassasta ja ilmestyy vetolappuun', async ({ page }) => {
@@ -121,18 +115,18 @@ test.describe('Jalkapallonäkymä', () => {
     await popup.locator('button:has-text("Veto")').click();
 
     await expect(page.locator('#bankroll-display')).toContainText('85.00');
-    await expect(page.locator('#slip-count')).toContainText('(1)');
+    await expect(page.locator('#slip-count')).toHaveText('1');
 
     await page.click('.tab[data-tab="slip"]');
-    await expect(page.locator('#slip-list')).toContainText('Panos: 15.00€');
+    await expect(page.locator('#slip-list')).toContainText('Panos 15.00 €');
     // Jalkapallovedon voi ratkaista manuaalisesti kunnes simulaatio on olemassa (tiketti 32)
-    await expect(page.locator('#slip-list button:has-text("✅")')).toBeVisible();
+    await expect(page.locator('#slip-list button:has-text("Voitti")')).toBeVisible();
   });
 
   test('asetettu veto näkyy myös ottelukortilla', async ({ page }) => {
     await page.locator('#round-games .bk-odds').first().click();
     await page.locator('[id^="fbetpop-"]:visible button:has-text("Veto")').click();
-    await expect(page.locator('#round-games')).toContainText('🎫');
+    await expect(page.locator('#round-games')).toContainText('Oma veto');
   });
 
   test('panos ei voi ylittää kassaa', async ({ page }) => {
@@ -151,7 +145,7 @@ test.describe('Jalkapallonäkymä', () => {
     await expect(page.locator('#admin-content button:has-text("Jalkapallo")')).toBeVisible();
     await expect(page.locator('#admin-content button:has-text("Jääkiekko")')).toBeVisible();
     // Jalkapallo on valittuna
-    await expect(page.locator('#admin-content button:has-text("Jalkapallo")')).toContainText('✓');
+    await expect(page.locator('#admin-content button:has-text("Jalkapallo")')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('näytetyt toimistot tulevat snapshotista — keksittyjä kertoimia ei ole', async ({ page }) => {
@@ -164,12 +158,12 @@ test.describe('Jalkapallonäkymä', () => {
     const allowed = new Set<string>(snapshot.matches.flatMap((m) => m.odds.map((o) => o.bookmaker)));
     expect(allowed.size).toBeGreaterThan(0);
 
-    const shown = await page.locator('#round-games .bk-name').allInnerTexts();
+    const shown = await page.locator('#round-games .bk-name').allTextContents();
     expect(shown.length).toBeGreaterThan(0);
     for (const name of shown) {
       // Tiketti #54: nimen perassa voi olla " ↗" kun API antoi suoran
       // syvalinkin kupongille. Se on merkinta, ei osa toimiston nimea.
-      const clean = name.replace(/s*↗s*$/, '').trim();
+      const clean = name.replace(/(↗|\(käsin\)|\s)+$/g, '').trim();
       expect(allowed, `toimisto "${clean}" ei löydy snapshotista — keksittyä dataa?`).toContain(clean);
     }
 

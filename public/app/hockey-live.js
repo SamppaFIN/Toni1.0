@@ -105,12 +105,12 @@ function ppBar(m) {
     ? [{ label: 'xG (odotetut maalit)', home: m.xg.home?.toFixed(2) ?? '—', away: m.xg.away?.toFixed(2) ?? '—' }]
     : [];
 
-  const line = (r) => `<div style="display:flex;justify-content:space-between;font-size:.64rem;padding:2px 0">
+  const line = (r) => `<div style="display:flex;justify-content:space-between;font-size:var(--t-sm);padding:2px 0">
     <b>${esc(String(r.home))}</b><span style="color:var(--c-text-muted)">${esc(r.label)}</span><b>${esc(String(r.away))}</b>
   </div>`;
 
-  return `<div style="margin-top:7px;padding-top:6px;border-top:1px dashed oklch(1 1 0/0.12)">
-    <div style="font-size:.64rem;font-weight:700;margin-bottom:3px">📊 Erikoistilanteet</div>
+  return `<div style="margin-top:7px;padding-top:6px;border-top:1px solid var(--c-line)">
+    <div style="font-size:var(--t-sm);font-weight:700;margin-bottom:3px">Erikoistilanteet</div>
     ${[...rows, ...xgRow].map(line).join('')}
   </div>`;
 }
@@ -122,15 +122,15 @@ function goalsBlock(m) {
   const rows = m.goals
     .slice(-6)
     .map((g) => {
-      const types = g.types.filter((t) => t).map((t) => `<span style="font-size:.55rem;color:var(--c-text-muted)">${esc(TYPE_LABEL[t] ?? t)}</span>`).join(' ');
+      const types = g.types.filter((t) => t).map((t) => `<span style="font-size:var(--t-xs);color:var(--c-text-muted)">${esc(TYPE_LABEL[t] ?? t)}</span>`).join(' ');
       const assists = g.assists.length ? ` (${g.assists.map(esc).join(', ')})` : '';
-      return `<div style="font-size:.62rem;color:var(--c-text-muted);padding:1px 0">
-        <b style="color:var(--c-text)">${g.minute}'</b> 🥅 ${esc(g.side === 'home' ? m.home : m.away)}: <b>${esc(g.scorer)}</b>${esc(assists)} ${types}
+      return `<div style="font-size:var(--t-sm);color:var(--c-text-muted);padding:1px 0">
+        <b style="color:var(--c-text)">${g.minute}'</b> ${esc(g.side === 'home' ? m.home : m.away)}: <b>${esc(g.scorer)}</b>${esc(assists)} ${types}
         <span style="float:right;font-variant-numeric:tabular-nums">${g.homeScore}–${g.awayScore}</span>
       </div>`;
     })
     .join('');
-  return `<div style="margin-top:6px;padding-top:5px;border-top:1px dashed oklch(1 1 0/0.12)">${rows}</div>`;
+  return `<div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--c-line)">${rows}</div>`;
 }
 
 const SIDE_NAME = { home: '1', draw: 'X', away: '2' };
@@ -144,53 +144,38 @@ function betsBlock(m, card) {
       const winning = lead !== null && b.side === lead;
       const status = m.completed
         ? winning
-          ? `<b style="color:var(--c-success)">✅ +${(b.stake * (b.odds - 1)).toFixed(2)} €</b>`
-          : '<b style="color:var(--c-danger)">❌ hävisi</b>'
+          ? `<b style="color:var(--c-success)">+${(b.stake * (b.odds - 1)).toFixed(2)} €</b>`
+          : '<b style="color:var(--c-danger)">hävisi</b>'
         : lead === null
           ? '<span style="color:var(--c-text-muted)">—</span>'
           : winning
             ? '<span style="color:var(--c-success)">johdossa</span>'
             : '<span style="color:var(--c-danger)">tappiolla</span>';
-      return `<div class="row" style="font-size:.65rem;padding:2px 0">
-        <span>🎫 ${SIDE_NAME[b.side] || '?'} ${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)}</span>
+      return `<div class="row" style="font-size:var(--t-sm);padding:2px 0">
+        <span>${SIDE_NAME[b.side] || '?'} ${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)}</span>
         <span>${status}</span>
       </div>`;
     })
     .join('');
-  return `<div style="margin-top:6px;padding-top:5px;border-top:1px dashed oklch(1 1 0/0.12)">
-    <div style="font-size:.64rem;font-weight:700;margin-bottom:2px">Omat vetosi</div>${rows}
+  return `<div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--c-line)">
+    <div style="font-size:var(--t-sm);font-weight:700;margin-bottom:2px">Omat vetosi</div>${rows}
   </div>`;
 }
 
 function matchCard(m) {
   const card = snapshotCardFor(m);
-  const lead = leader(m);
-
   const clock = m.inPlay
-    ? `<span class="badge badge-green">${esc(m.detail)}${m.clock ? ' ' + esc(m.clock) : ''}</span>`
-    : m.completed
-      ? '<span class="badge badge-muted">päättynyt</span>'
-      : '<span class="badge badge-muted">alkamassa</span>';
-
-  const score =
-    m.homeScore === null || m.awayScore === null
-      ? '<span style="color:var(--c-text-muted)">– : –</span>'
-      : `<span style="font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums">${m.homeScore} – ${m.awayScore}</span>`;
-
+    ? `<span class="badge badge-green">${esc(m.detail)}${m.clock ? " " + esc(m.clock) : ""}</span>`
+    : `<span class="hint">${m.completed ? 'Päättynyt' : 'Alkamassa'}</span>`;
+  const score = (v) => (v === null ? '–' : v);
+  const side = (name, goals) => `<div class="row" style="flex-wrap:nowrap"><strong style="font-size:var(--t-lg)">${esc(name)}</strong><span class="final-score">${score(goals)}</span></div>`;
   const model = card
-    ? `<div style="font-size:.62rem;color:var(--c-text-muted);margin-top:4px">
-        Mallin ennuste ennen ottelua: 1 <b>${pct(card.model.probs.home, 0)}</b> ·
-        X <b>${pct(card.model.probs.draw, 0)}</b> · 2 <b>${pct(card.model.probs.away, 0)}</b>
-        ${lead ? ` · tilanne suosii <b style="color:var(--c-text)">${lead === 'draw' ? 'tasapeliä' : esc(lead === 'home' ? m.home : m.away)}</b>` : ''}
-      </div>`
+    ? `<p class="hint" style="margin-top:6px">Malli ennen ottelua: 1 ${pct(card.model.probs.home, 0)}, X ${pct(card.model.probs.draw, 0)}, 2 ${pct(card.model.probs.away, 0)}</p>`
     : '';
 
   return `<div class="card">
-    <div class="row">
-      <strong style="font-size:.78rem">${esc(m.home)} – ${esc(m.away)}</strong>
-      ${clock}
-    </div>
-    <div style="text-align:center;padding:5px 0">${score}</div>
+    <div class="match-meta"><span></span>${clock}</div>
+    ${side(m.home, m.homeScore)}${side(m.away, m.awayScore)}
     ${model}
     ${ppBar(m)}
     ${goalsBlock(m)}
@@ -198,7 +183,7 @@ function matchCard(m) {
   </div>`;
 }
 
-export function render(containerId = 'live-content') {
+export function render(containerId = 'live-hockey') {
   container = document.getElementById(containerId) || container;
   if (!container) return;
 
@@ -207,26 +192,13 @@ export function render(containerId = 'live-content') {
   const shown = [...live, ...done];
 
   const header = `<div class="card">
-    <div class="row">
-      <strong style="font-size:.78rem">📡 Live-tilanne</strong>
-      <span style="display:flex;gap:5px;align-items:center">
-        ${live.length ? '<span class="badge badge-green">käynnissä</span>' : ''}
-        <button class="btn" style="font-size:.6rem;padding:3px 9px;min-height:26px;border-radius:12px;background:oklch(1 1 0/0.08);color:var(--c-text)" onclick="window.BTHV.refresh()">${state.loading ? '…' : '🔄 Päivitä'}</button>
-      </span>
-    </div>
-    <div style="font-size:.62rem;color:var(--c-text-muted);margin-top:4px">
-      ${state.updatedAt ? 'Päivitetty ' + esc(state.updatedAt.toLocaleTimeString('fi-FI')) : 'Ei haettu'}
-      ${live.length ? ' · päivittyy ' + POLL_MS / 1000 + ' s välein' : ''}
-      · lähde Liiga.fi
-    </div>
-    ${state.error ? `<div style="font-size:.62rem;color:var(--c-danger);margin-top:4px">⚠️ ${esc(state.error)}</div>` : ''}
+    <div class="row"><h3>Liiga${live.length ? ' <span class="badge badge-green">käynnissä</span>' : ''}</h3>
+      <button class="btn btn-sm" onclick="window.BTHV.refresh()">${state.loading ? 'Haetaan…' : 'Päivitä'}</button></div>
+    <p class="hint">${state.updatedAt ? 'Päivitetty ' + esc(state.updatedAt.toLocaleTimeString('fi-FI')) : 'Ei haettu'}, lähde Liiga.fi.${live.length ? ` Päivittyy ${POLL_MS / 1000} sekunnin välein.` : ''}</p>
+    ${state.error ? `<p class="neg" style="margin-top:6px">Tilannetta ei saatu: ${esc(state.error)}</p>` : ''}
+    ${shown.length ? '' : `<p style="margin-top:8px">${state.updatedAt ? 'Ei käynnissä olevia otteluita juuri nyt.' : 'Haetaan tilannetta.'}</p>`}
   </div>`;
-
-  const body = shown.length
-    ? shown.map(matchCard).join('')
-    : `<div class="empty">${state.updatedAt ? 'Ei käynnissä olevia otteluita juuri nyt.' : 'Paina 🔄 Päivitä hakeaksesi tilanteen.'}</div>`;
-
-  container.innerHTML = header + body;
+  container.innerHTML = header + shown.map(matchCard).join('');
 }
 
 /** Kutsutaan kun Seuranta-välilehti avataan jääkiekkotilassa */

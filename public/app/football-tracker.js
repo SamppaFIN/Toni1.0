@@ -78,7 +78,7 @@ export function quickBetNextGoal(matchId, side) {
   const match = snapshot?.matches.find((m) => m.id === matchId);
   if (!match) return;
   if (window.BT.getBankroll() < 5) {
-    window.BT.toast('⚠️ Vaatii vähintään 5 € kassan');
+    window.BT.toast('Vaatii vähintään 5 € kassan');
     return;
   }
 
@@ -98,7 +98,7 @@ export function quickBetNextGoal(matchId, side) {
   });
 
   const label = side === 'home' ? match.home.name : match.away.name;
-  window.BT.toast(`⚡ Pikaveto: ${label} tekee seuraavan maalin, 5 € @ ${odds}`);
+  window.BT.toast(`Pikaveto: ${label} tekee seuraavan maalin, 5 € @ ${odds}`);
   render();
 }
 
@@ -110,7 +110,7 @@ function resolveQuickBets(newGoals) {
       const won = bet.side === event.side;
       const scorer = event.side === 'home' ? sim.home.short : sim.away.short;
       window.BT.settleFootballBet(bet.id, won, `${scorer} teki maalin ${event.minute}' (simuloitu)`);
-      window.BT.toast(won ? `⚡ Pikaveto osui! ${scorer} ${event.minute}'` : `⚡ Pikaveto hävisi — ${scorer} ${event.minute}'`);
+      window.BT.toast(won ? `Pikaveto osui! ${scorer} ${event.minute}'` : `Pikaveto hävisi — ${scorer} ${event.minute}'`);
     }
   }
 }
@@ -121,10 +121,10 @@ function renderBetsForMatch(sim) {
   if (!el) return;
   const bets = window.BT.getBets().filter((b) => b.football && b.game_id === sim.matchId);
   el.innerHTML = bets.length
-    ? `<div style="margin-top:5px;padding-top:4px;border-top:1px dashed oklch(1 1 0/0.12);font-size:.63rem">${bets
+    ? `<div style="margin-top:5px;padding-top:4px;border-top:1px solid var(--c-line);font-size:var(--t-sm)">${bets
         .map((b) => {
-          const label = b.type === 'next_goal' ? `⚡ ${b.side === 'home' ? sim.home.short : sim.away.short} seuraava maali` : b.side === 'home' ? sim.home.short : b.side === 'away' ? sim.away.short : 'Tasapeli';
-          return `<div class="row"><span>🎫 ${esc(label)} ${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)}</span><span style="color:var(--c-success)">→ ${(b.stake * b.odds).toFixed(2)} €</span></div>`;
+          const label = b.type === 'next_goal' ? `${b.side === 'home' ? sim.home.short : sim.away.short} seuraava maali` : b.side === 'home' ? sim.home.short : b.side === 'away' ? sim.away.short : 'Tasapeli';
+          return `<div class="row"><span>${esc(label)} ${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)}</span><span style="color:var(--c-success)">→ ${(b.stake * b.odds).toFixed(2)} €</span></div>`;
         })
         .join('')}</div>`
     : '';
@@ -132,8 +132,8 @@ function renderBetsForMatch(sim) {
 
 function quickBetButtons(sim) {
   return `<div style="display:flex;gap:4px;margin-top:5px">
-    <button class="btn" style="flex:1;font-size:.6rem;padding:5px 4px;min-height:28px;background:oklch(0.62 0.18 240 / 0.2);color:var(--c-text);border-radius:6px" onclick="window.BTT.quickBetNextGoal('${esc(sim.matchId)}','home')">⚡ ${esc(sim.home.short)} seuraava maali 5 €</button>
-    <button class="btn" style="flex:1;font-size:.6rem;padding:5px 4px;min-height:28px;background:oklch(0.62 0.20 145 / 0.2);color:var(--c-text);border-radius:6px" onclick="window.BTT.quickBetNextGoal('${esc(sim.matchId)}','away')">⚡ ${esc(sim.away.short)} seuraava maali 5 €</button>
+    <button class="btn btn-sm" style="flex:1" onclick="window.BTT.quickBetNextGoal('${esc(sim.matchId)}','home')">${esc(sim.home.short)} seuraava maali 5 €</button>
+    <button class="btn btn-sm" style="flex:1" onclick="window.BTT.quickBetNextGoal('${esc(sim.matchId)}','away')">${esc(sim.away.short)} seuraava maali 5 €</button>
   </div>`;
 }
 
@@ -151,9 +151,7 @@ export function render() {
   const simVisible = isVisible('sim');
   if (buttonEl) buttonEl.style.display = simVisible ? 'block' : 'none';
   if (!simVisible && !isRunning() && !isFinished()) {
-    listEl.innerHTML =
-      '<div class="empty">Seuranta näyttää käynnissä olevat ottelut oikeasta datasta.<br>' +
-      '<span style="font-size:.62rem;color:var(--c-text-muted)">Simulaation saa käyttöön Admin-välilehdeltä.</span></div>';
+    listEl.innerHTML = '<p class="hint" style="margin:0 4px">Simulaation saa käyttöön Asetuksista.</p>';
     return;
   }
 
@@ -184,8 +182,8 @@ export function render() {
   const matchCount = snapshot?.matches.length ?? 0;
 
   let html = `<div class="card">
-    <div class="row"><strong style="font-size:.8rem">🏟️ Pelipäivän simulaatio</strong><span class="badge badge-yellow" style="font-size:.5rem">SIMULOITU</span></div>
-    <div style="font-size:.65rem;color:var(--c-text-muted);margin-top:5px;line-height:1.6">
+    <div class="row"><strong style="font-size:var(--t-md)">Pelipäivän simulaatio</strong><span class="badge badge-yellow" style="font-size:var(--t-xs)">SIMULOITU</span></div>
+    <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:5px;line-height:1.6">
       Simulaatio arpoo ${matchCount} ottelun tulokset <b>kortilla näkyvistä mallin todennäköisyyksistä</b>,
       ja maalimäärät odotettujen maalien (λ) mukaan. 90 minuuttia tiivistyy 20 sekuntiin.
       <br><br>
@@ -197,14 +195,14 @@ export function render() {
   if (bets.length) {
     const stake = bets.reduce((s, b) => s + b.stake, 0);
     const potential = bets.reduce((s, b) => s + b.stake * b.odds, 0);
-    html += `<div class="card"><div style="font-size:.75rem;font-weight:700;margin-bottom:4px">🎫 Avoimet vedot (${bets.length})</div>
+    html += `<div class="card"><div style="font-size:var(--t-md);font-weight:700;margin-bottom:4px">Avoimet vedot (${bets.length})</div>
       ${bets
-        .map((b) => `<div class="row" style="font-size:.66rem;margin:3px 0"><span>${esc(b.side === 'home' ? b.home : b.side === 'away' ? b.away : 'Tasapeli')}${b.type === 'next_goal' ? ' ⚡' : ''}</span><span>${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)}</span></div>`)
+        .map((b) => `<div class="row" style="font-size:var(--t-sm);margin:3px 0"><span>${esc(b.side === 'home' ? b.home : b.side === 'away' ? b.away : 'Tasapeli')}${b.type === 'next_goal' ? ' ' : ''}</span><span>${b.stake.toFixed(2)} € @ ${b.odds.toFixed(2)}</span></div>`)
         .join('')}
-      <div class="row" style="margin-top:6px;padding-top:5px;border-top:1px solid oklch(1 1 0/0.1);font-weight:700;font-size:.68rem"><span>Panokset / mahd. voitto</span><span>${stake.toFixed(2)} € / <span style="color:var(--c-success)">${potential.toFixed(2)} €</span></span></div>
+      <div class="row" style="margin-top:6px;padding-top:5px;border-top:1px solid var(--c-line);font-weight:700;font-size:var(--t-sm)"><span>Panokset / mahd. voitto</span><span>${stake.toFixed(2)} € / <span style="color:var(--c-success)">${potential.toFixed(2)} €</span></span></div>
     </div>`;
   } else {
-    html += `<div class="empty" style="font-size:.75rem">Aseta vetoja Kierros-välilehdellä, sitten käynnistä simulaatio.</div>`;
+    html += `<div class="empty" style="font-size:var(--t-md)">Aseta vetoja Kierros-välilehdellä, sitten käynnistä simulaatio.</div>`;
   }
 
   listEl.innerHTML = html;
@@ -229,7 +227,7 @@ function finalState(sim) {
 export function run() {
   const snapshot = getSnapshot();
   if (!snapshot?.matches.length) {
-    window.BT.toast('⚠️ Ei otteluita — hae kohteet ensin');
+    window.BT.toast('Ei otteluita — hae kohteet ensin');
     return;
   }
   if (isRunning()) return;
@@ -242,7 +240,7 @@ export function run() {
     snapshot.matches,
     (minute, states, newGoals) => {
       lastStates = states.map((s) => ({ ...s, minute }));
-      buttonEl.textContent = `🏟️ Pelipäivä käynnissä… ${minuteLabel(minute, states[0].sim)}`;
+      buttonEl.textContent = `Pelipäivä käynnissä… ${minuteLabel(minute, states[0].sim)}`;
       render();
       if (newGoals.length) resolveQuickBets(newGoals);
     },
@@ -250,9 +248,9 @@ export function run() {
       saveSimResults(sims);
       lastSettled = settleBets(sims);
       buttonEl.disabled = false;
-      buttonEl.textContent = '🔄 Simuloi uudelleen';
+      buttonEl.textContent = 'Simuloi uudelleen';
       render();
-      window.BT.toast('🏟️ Pelipäivä pelattu — kierrosraportti alla');
+      window.BT.toast('Pelipäivä pelattu — kierrosraportti alla');
     }
   );
 }
@@ -263,7 +261,7 @@ export function reset() {
   lastSettled = [];
   if (buttonEl) {
     buttonEl.disabled = false;
-    buttonEl.textContent = '▶️ Käynnistä pelipäivän simulaatio';
+    buttonEl.textContent = '▶ Käynnistä pelipäivän simulaatio';
     buttonEl.className = 'btn btn-success btn-block';
   }
   render();

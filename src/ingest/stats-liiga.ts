@@ -84,6 +84,21 @@ export function regulationScore(
   return { home: homeGoals, away: awayGoals, wentToOvertime: false };
 }
 
+/**
+ * Liiga.fi:n nimi → nimi jota kerroinlähde ja koko muu putki käyttää.
+ *
+ * Nimi on täsmäytysavain tilastoille, Elolle ja kalenterille. "K-Espoo" ei
+ * täsmännyt "Kiekko-Espooseen", joten malli ennusti sen otteluita kausiennakolla
+ * vielä 38 pelatun ottelun jälkeen. Korjataan lähteessä, ei jokaisessa liitoksessa.
+ */
+const LIIGA_NAME_FIX: Record<string, string> = { 'K-Espoo': 'Kiekko-Espoo' };
+
+export function canonicalNames(games: LiigaApiGame[]): LiigaApiGame[] {
+  const fix = (t: LiigaApiTeam | undefined) =>
+    t?.teamName && LIIGA_NAME_FIX[t.teamName] ? { ...t, teamName: LIIGA_NAME_FIX[t.teamName] } : t;
+  return games.map((g) => ({ ...g, homeTeam: fix(g.homeTeam), awayTeam: fix(g.awayTeam) }));
+}
+
 async function fetchGames(season: number): Promise<LiigaApiGame[]> {
   const url = `${BASE}/games?tournament=runkosarja&season=${season}`;
   const res = await fetch(url, {
@@ -92,7 +107,7 @@ async function fetchGames(season: number): Promise<LiigaApiGame[]> {
   if (!res.ok) throw new Error(`Liiga ${season}: ${res.status} ${res.statusText}`);
   const data = (await res.json()) as unknown;
   if (!Array.isArray(data)) throw new Error(`Liiga ${season}: odottamaton vastausmuoto`);
-  return data as LiigaApiGame[];
+  return canonicalNames(data as LiigaApiGame[]);
 }
 
 interface Tally {

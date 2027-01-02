@@ -34,12 +34,12 @@ test.describe('Kierros -näkymä', () => {
     expect(await cards.count()).toBeGreaterThanOrEqual(5);
   });
 
-  test('pelikortissa näkyy joukkuenimet ja Elo suluissa', async ({ page }) => {
+  test('pelikortissa näkyy joukkuenimet ja Elo', async ({ page }) => {
     await page.goto('/demo.html');
     const firstCard = matchCards(page).first();
     await expect(firstCard).toBeVisible({ timeout: 5000 });
     const text = await firstCard.textContent();
-    expect(text).toMatch(/\(\d{3,4}\)/);
+    expect(text).toMatch(/Elo \d{3,4}/);
   });
 
   test('näyttää kertoimet useilta vedonlyöntitoimistoilta', async ({ page }) => {
@@ -77,18 +77,16 @@ test.describe('Kierros -näkymä', () => {
 
   test('näyttää mallin todennäköisyydet', async ({ page }) => {
     await page.goto('/demo.html');
-    const modelLine = page.locator('#round-games .card:has-text("Malli:")').first();
-    await expect(modelLine).toBeVisible({ timeout: 5000 });
-    const text = await modelLine.textContent();
-    expect(text).toMatch(/\d+% \/ \d+% \/ \d+%/);
+    const model = matchCards(page).first().locator('.pick-ev small');
+    await expect(model).toHaveText([/malli \d+ %/, /malli \d+ %/, /malli \d+ %/], { timeout: 5000 });
   });
 
   test('vetoa voi lyödä kertoimia klikkaamalla', async ({ page }) => {
     await page.goto('/demo.html');
     const firstOdds = page.locator('#round-games .card .bk-odds').first();
     await firstOdds.click();
-    await expect(page.locator('button:has-text("✅ Veto")')).toBeVisible();
-    await page.click('button:has-text("✅ Veto")');
+    await expect(page.locator('button:has-text("Lyö veto")')).toBeVisible();
+    await page.click('button:has-text("Lyö veto")');
     // Kassa vähenee 100 → 90
     await expect(page.locator('#bankroll-display')).toHaveText(/90\.00 €/);
   });
@@ -96,7 +94,7 @@ test.describe('Kierros -näkymä', () => {
   test('Vetolappu-välilehti näyttää asetetun vedon', async ({ page }) => {
     await page.goto('/demo.html');
     await page.locator('#round-games .card .bk-odds').first().click();
-    await page.click('button:has-text("✅ Veto")');
+    await page.click('button:has-text("Lyö veto")');
     await page.click('.tab[data-tab="slip"]');
     await expect(page.locator('#slip-list .card').first()).toBeVisible();
   });

@@ -75,7 +75,7 @@ test.describe('Live-seuranta', () => {
 
     const live = page.locator('#live-content');
     await expect(live).toContainText('Newcastle United', { timeout: 10000 });
-    await expect(live).toContainText('2 – 1');
+    await expect(live.locator('.card').filter({ has: page.locator('.final-score') }).first().locator('.final-score')).toHaveText(['2', '1']);
     await expect(live).toContainText("77'");
     // Juuri nama kayttaja pyysi
     await expect(live).toContainText('Pallonhallinta');
@@ -110,7 +110,7 @@ test.describe('Live-seuranta', () => {
     await page.click('.tab[data-tab="tracker"]');
     // Simulaationappi on yha paikallaan -- live ei saa rikkoa muuta
     await expect(page.locator('#sim-btn')).toBeVisible();
-    await expect(page.locator('#live-content')).toContainText('Live-tilanne', { timeout: 10000 });
+    await expect(page.locator('#live-content')).toContainText('Päivitetty', { timeout: 10000 });
   });
 
 });
@@ -172,7 +172,7 @@ test.describe('Jaakiekon live-seuranta (Liiga.fi)', () => {
 
     const live = page.locator('#live-content');
     await expect(live).toContainText('KalPa', { timeout: 10000 });
-    await expect(live).toContainText('2 – 1');
+    await expect(live.locator('.card').filter({ has: page.locator('.final-score') }).first().locator('.final-score')).toHaveText(['2', '1']);
     await expect(live).toContainText('1. erä');
     await expect(live).toContainText('Ylivoimaa');
     await expect(live).toContainText('Teemu Testaaja');
@@ -185,7 +185,7 @@ test.describe('Jaakiekon live-seuranta (Liiga.fi)', () => {
     await page.click('.tab[data-tab="tracker"]');
 
     const live = page.locator('#live-content');
-    await expect(live).toContainText('päättynyt', { timeout: 10000 });
+    await expect(live).toContainText('Päättynyt', { timeout: 10000 });
   });
 
   test('Liiga.fi-virhe nakyy tekstina eika kaada nakymaa', async ({ page }) => {
@@ -193,8 +193,7 @@ test.describe('Jaakiekon live-seuranta (Liiga.fi)', () => {
     await page.goto('/demo.html');
     await page.click('.tab[data-tab="tracker"]');
     // Live-virhe ei saa kaataa muuta nakymaa -- otsikko nakyy silti
-    await expect(page.locator('#live-content')).toContainText('Live-tilanne', { timeout: 10000 });
-    await expect(page.locator('#live-content')).toContainText('⚠️');
+    await expect(page.locator('#live-content')).toContainText('Tilannetta ei saatu', { timeout: 10000 });
   });
 
   test('jalkapallotilassa jaakiekon live-osio pysyy tyhjana', async ({ page }) => {
@@ -205,7 +204,7 @@ test.describe('Jaakiekon live-seuranta (Liiga.fi)', () => {
     await useFixtureSnapshot(page);
     await page.goto('/demo.html');
     await page.click('.tab[data-tab="tracker"]');
-    await expect(page.locator('#live-content')).toContainText('Live-tilanne', { timeout: 10000 });
+    await expect(page.locator('#live-content')).toContainText('Päivitetty', { timeout: 10000 });
     await expect(page.locator('#live-content')).not.toContainText('KalPa');
   });
 });

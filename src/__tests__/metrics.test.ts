@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildTimelines, computeMetrics } from '../publish/metrics.js';
+import { buildTimelines, computeMetrics, edgeBuckets, computeMetricsBySport } from '../publish/metrics.js';
 import { parseScores, outcomeOf, mergeResults, MatchResult } from '../ingest/results.js';
 import { buildMatchCard, buildSnapshot } from '../publish/snapshot.js';
 import { predictPoisson } from '../analyze/poisson.js';
@@ -294,5 +294,24 @@ describe('Tulosten yhdistäminen', () => {
     const later = { ...b, kickoff: '2026-08-20T15:00:00.000Z' };
     const { merged } = mergeResults([], [later, a]);
     expect(merged[0].match_id).toBe('m1');
+  });
+});
+
+describe('edgeBuckets', () => {
+  const bet = (edge: number, won: boolean) => ({ edge, model: 0.5, market: 0.4, won, odds: 2.5 });
+  it('jakaa kohteet kortin rajoilla ja laskee tuoton yhden yksikön panoksella', () => {
+    const b = edgeBuckets([bet(0.04, true), bet(0.05, false), bet(0.2, false)]);
+    expect(b.map((x) => [x.from, x.count])).toEqual([[0.03, 2], [0.08, 1]]);
+    expect(b[0].hit).toBe(0.5);
+    expect(b[0].roi).toBeCloseTo(0.25);
+    expect(b[1].roi).toBe(-1);
+  });
+  it('tyhjä syöte ei tuota rivejä', () => expect(edgeBuckets([])).toEqual([]));
+});
+
+describe('computeMetricsBySport', () => {
+  it('kumpikin laji saa oman otoksensa eikä toisen', () => {
+    const m = computeMetricsBySport([], [], 0.4);
+    expect(Object.keys(m.by_sport!)).toEqual(['football', 'hockey']);
   });
 });

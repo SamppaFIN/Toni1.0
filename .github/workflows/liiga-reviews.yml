@@ -7,19 +7,9 @@
 # workflow'ssa olisi vienyt kvootan 480:sta 720:aan kuukaudessa (yli 500:n
 # ilmaisrajan). Erillinen workflow ajaa vain sen mika on ilmaista.
 #
-# AJASTUS: pelipaivan iltana klo 21.15 Suomen aikaa, kun runkosarjan ottelut
-# (alkavat yleensa 18.30) ovat paattyneet. GitHub Actionsin cron on AINA UTC,
-# eika Europe/Helsinki-ajastusta voi antaa suoraan.
-#
-#   18:15 UTC = 21:15 EEST (kesaaika, UTC+3) — TAMA AJASTUS, voimassa nyt
-#   18:15 UTC = 20:15 EET  (talviaika, UTC+2) — VAARIN talviaikaan!
-#
-# Suomen kesaaika paattyy lokakuun viimeisena sunnuntaina. Kun niin kay,
-# tama ajastus liukuu tuntia myohaisemmaksi kellonaikaan nahden — DST-
-# muunnos ei ole automaattinen GH Actionsissa (sama sudenkuoppa kuin #85:ssa,
-# jossa Helsinki-renderointia verrattiin raakaan UTC-lukuun). KORJAUS SILLOIN:
-# vaihda '15 18 * * *' -> '15 19 * * *'. EI ARVATA nyt, koska kausi on
-# viela kesaajassa.
+# AJASTUS: 19:41 UTC = 21:41 talvella ja 22:41 kesalla Suomen aikaa. Runkosarjan
+# ottelut (alkavat yleensa 18.30) ovat silloin paattyneet kummassakin, joten
+# kellonsiirto ei vaadi muutosta. Ei tasatuntia: GitHub ruuhkautuu silloin.
 #
 # Ei vaadi salaisuuksia: Liiga.fi:n rajapinta on julkinen, eika odds-history
 # haeta uudelleen tassa ajossa.
@@ -28,7 +18,7 @@ name: Jaakiekon kierrosarviointi
 
 on:
   schedule:
-    - cron: '15 18 * * *' # 21:15 Suomen kesaaika — ks. yllaoleva DST-huomautus
+    - cron: '41 19 * * *' # ks. ylla
   workflow_dispatch: # manuaalinen ajo (mm. taannehtivien paivien taydennys)
 
 # Sama ryhma kuin football-snapshot.yml ja pages-deploy.yml: kaikki kolme

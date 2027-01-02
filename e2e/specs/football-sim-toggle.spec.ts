@@ -26,7 +26,7 @@ test.describe('Simulaation nakyvyys', () => {
     await page.goto('/demo.html');
 
     await page.click('.tab[data-tab="tracker"]');
-    await expect(page.locator('#tracker-list')).toContainText('Admin');
+    await expect(page.locator('#tracker-list')).toContainText('Asetuksista');
   });
 
   test('Admin-toggle tuo napin nakyviin', async ({ page }) => {

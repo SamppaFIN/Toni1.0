@@ -17,6 +17,7 @@ import path from 'node:path';
 import { config } from '../config.js';
 import { Snapshot, MatchCard, SideProbs, MarketSide } from '../types-football.js';
 import { readResults, MatchResult } from '../ingest/results.js';
+import { sportOf } from '../leagues.js';
 import { predictFromLambda, DEFAULT_RHO } from '../analyze/poisson.js';
 import {
   Outcome,
@@ -43,6 +44,18 @@ export interface MetricsFile {
   /** Montako ottelua on ratkennut ja käytettävissä */
   sample: { predictions: number; results: number; matched: number; sufficient: boolean; minimum: number };
   accuracy: { model: ReturnType<typeof accuracy>; market: ReturnType<typeof accuracy> };
+  /**
+   * Ottelut joissa vain toinen osui. Kahden lähes samanlaisen ennustajan ero
+   * syntyy pelkästään näistä, joten niiden määrä kertoo paljonko erosta on
+   * sattumaa (McNemar): keskihajonta on √(model_only + market_only) / n.
+   */
+  disagreement: { model_only: number; market_only: number };
+  /**
+   * Liputetut kohteet edgen koon mukaan: osuivatko ne niin usein kuin malli
+   * lupasi vai niin usein kuin markkina arvioi. Vastaa kysymykseen pitääkö
+   * isoon eroon luottaa vai sitä epäillä — datasta, ei mielipiteestä.
+   */
+  edgeBuckets: Array<{ from: number; to: number | null; count: number; model: number; market: number; hit: number; roi: number }>;
   brier: { model: number | null; market: number | null; uniform: number };
   logLoss: { model: number | null; market: number | null };
   calibration: ReturnType<typeof calibration>;
@@ -53,6 +66,30 @@ export interface MetricsFile {
   rhoCalibration: ReturnType<typeof calibrateRho>;
   /** Käytössä oleva paino, jotta UI voi verrata suositukseen */
   currentBlendWeight: number;
+  /**
+   * Samat mittarit lajeittain. Jääkiekon ja jalkapallon maalimäärät ja
+   * tasapeliosuudet ovat niin eri, että yhteisluku ei kerro kummastakaan.
+   */
+  by_sport?: Partial<Record<'football' | 'hockey', Omit<MetricsFile, 'by_sport'>>>;
+}
+
+/** Mittarit kaikista otteluista ja erikseen kummastakin lajista */
+export function computeMetricsBySport(
+  history: HistoryEntry[],
+  results: MatchResult[],
+  currentBlendWeight: number,
+  now = new Date()
+): MetricsFile {
+  const only = (sport: 'football' | 'hockey') => {
+    const mine = (id: string) => sportOf(id.split(':')[0]) === sport;
+    return computeMetrics(
+      history.map((h) => ({ ...h, snapshot: { ...h.snapshot, matches: h.snapshot.matches.filter((m) => mine(m.id)) } })),
+      results.filter((r) => mine(r.match_id)),
+      currentBlendWeight,
+      now
+    );
+  };
+  return { ...computeMetrics(history, results, currentBlendWeight, now), by_sport: { football: only('football'), hockey: only('hockey') } };
 }
 
 // ─── Historian lukeminen ──────────────────────────────────────────────────
@@ -163,6 +200,28 @@ function marketProbs(match: MatchCard): SideProbs | null {
   return match.market.sharp ?? (match.market.implied.home > 0 ? match.market.implied : null);
 }
 
+/** Rajat ovat samat kuin kortilla: kandidaatti 3 %, vahva 5 %, poikkeuksellinen 8 % */
+export function edgeBuckets(
+  bets: Array<{ edge: number; model: number; market: number; won: boolean; odds: number }>
+): MetricsFile['edgeBuckets'] {
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  return ([[0.03, 0.05], [0.05, 0.08], [0.08, null]] as const)
+    .map(([from, to]) => {
+      const mine = bets.filter((b) => b.edge > from && (to === null || b.edge <= to));
+      if (!mine.length) return null;
+      return {
+        from,
+        to,
+        count: mine.length,
+        model: mean(mine.map((b) => b.model)),
+        market: mean(mine.map((b) => b.market)),
+        hit: mean(mine.map((b) => (b.won ? 1 : 0))),
+        roi: mean(mine.map((b) => (b.won ? b.odds - 1 : -1))),
+      };
+    })
+    .filter((b) => b !== null);
+}
+
 export function computeMetrics(
   history: HistoryEntry[],
   results: MatchResult[],
@@ -178,6 +237,7 @@ export function computeMetrics(
   const outcomes: Outcome[] = [];
   const clvPicks: ClvResult[] = [];
   const paperBets: PaperBet[] = [];
+  const flagged: Array<{ edge: number; model: number; market: number; won: boolean; odds: number }> = [];
   const blendSamples: Array<{ poisson: SideProbs; market: SideProbs; actual: MarketSide }> = [];
   const rhoSamples: Array<{ lambdaHome: number; lambdaAway: number; actual: MarketSide }> = [];
 
@@ -216,6 +276,7 @@ export function computeMetrics(
     for (const edge of timeline.opening.analysis.edges) {
       if (edge.flag === 'none') continue;
       paperBets.push({ matchId: timeline.matchId, side: edge.side, odds: edge.odds_effective, stake: 1 });
+      flagged.push({ edge: edge.edge, model: edge.model_prob, market: edge.implied_prob, won: edge.side === result.outcome, odds: edge.odds_effective });
     }
 
     // Blend-painon kalibrointi tarvitsee sekä Poissonin että markkinan erikseen
@@ -248,6 +309,11 @@ export function computeMetrics(
       model: accuracy(outcomes, (o) => o.model),
       market: accuracy(outcomes, (o) => o.market),
     },
+    disagreement: {
+      model_only: outcomes.filter((o) => o.market && argmax(o.model) === o.actual && argmax(o.market) !== o.actual).length,
+      market_only: outcomes.filter((o) => o.market && argmax(o.model) !== o.actual && argmax(o.market) === o.actual).length,
+    },
+    edgeBuckets: edgeBuckets(flagged),
     brier: {
       model: brierScore(outcomes, (o) => o.model),
       market: brierScore(outcomes, (o) => o.market),
@@ -277,7 +343,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 
   const history = readHistory(publicDir);
   const results = readResults(publicDir).results;
-  const metrics = computeMetrics(history, results, config.model.blendWeight);
+  const metrics = computeMetricsBySport(history, results, config.model.blendWeight);
   const timelines = buildTimelines(history);
   const file = writeMetrics(publicDir, metrics);
 
@@ -292,6 +358,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log('Osumatarkkuus     malli ' + pctOf(metrics.accuracy.model.rate) + '   markkina ' + pctOf(metrics.accuracy.market.rate));
   console.log(`Brier score       malli ${fmt(metrics.brier.model)}   markkina ${fmt(metrics.brier.market)}   tasajako ${fmt(metrics.brier.uniform)}`);
   console.log(`Log loss          malli ${fmt(metrics.logLoss.model)}   markkina ${fmt(metrics.logLoss.market)}`);
+
+  for (const [sport, m] of Object.entries(metrics.by_sport ?? {})) {
+    console.log(`  ${sport.padEnd(9)} ${m.sample.matched} ratkennutta · malli ${pctOf(m.accuracy.model.rate)} / markkina ${pctOf(m.accuracy.market.rate)} · Brier ${fmt(m.brier.model)} / ${fmt(m.brier.market)}`);
+  }
 
   const clv = metrics.clv.summary;
   console.log(`\nCLV               ${clv.count} valintaa · keskiarvo ${clv.count ? (clv.average * 100 >= 0 ? '+' : '') + (clv.average * 100).toFixed(1) + ' %' : '—'} · voitti linjan ${clv.count ? pctOf(clv.beatRate) : '—'}`);

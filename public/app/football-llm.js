@@ -161,7 +161,7 @@ export function buildPrompt(snapshot, bets = []) {
 
 export async function askLlm(prompt, { apiKey, model, signal } = {}) {
   const key = apiKey ?? getApiKey();
-  if (!key) throw new Error('OpenRouter-avain puuttuu — lisää se Admin-välilehdellä');
+  if (!key) throw new Error('OpenRouter-avain puuttuu — lisää se Asetuksissa');
 
   const res = await fetch(API_URL, {
     method: 'POST',
@@ -220,9 +220,9 @@ export async function askLlm(prompt, { apiKey, model, signal } = {}) {
 export function renderMarkdown(md) {
   const safe = esc(md);
   return safe
-    .replace(/^### (.*)$/gm, '<div style="font-weight:700;font-size:.82rem;margin:10px 0 4px">$1</div>')
-    .replace(/^## (.*)$/gm, '<div style="font-weight:700;font-size:.88rem;margin:12px 0 5px;color:var(--c-accent)">$1</div>')
-    .replace(/^# (.*)$/gm, '<div style="font-weight:800;font-size:.95rem;margin:12px 0 6px">$1</div>')
+    .replace(/^### (.*)$/gm, '<div style="font-weight:700;font-size:var(--t-md);margin:10px 0 4px">$1</div>')
+    .replace(/^## (.*)$/gm, '<div style="font-weight:700;font-size:var(--t-lg);margin:12px 0 5px;color:var(--c-accent)">$1</div>')
+    .replace(/^# (.*)$/gm, '<div style="font-weight:800;font-size:var(--t-lg);margin:12px 0 6px">$1</div>')
     .replace(/^\s*[-*] (.*)$/gm, '<div style="padding-left:14px;position:relative"><span style="position:absolute;left:2px">·</span>$1</div>')
     .replace(/^\s*(\d+)\. (.*)$/gm, '<div style="padding-left:16px;position:relative"><span style="position:absolute;left:0;font-weight:700">$1.</span>$2</div>')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
@@ -263,34 +263,34 @@ export function render(containerId = 'llm-content') {
 
   const button = () => {
     if (state.status === 'loading') {
-      return `<button class="btn btn-block" style="background:oklch(1 1 0/0.1);color:var(--c-text)" onclick="window.BTL.cancel()">⏳ Analysoidaan… (peruuta)</button>`;
+      return `<button class="btn btn-block" onclick="window.BTL.cancel()">Analysoidaan… (peruuta)</button>`;
     }
     if (!hasKey) {
-      return `<div style="padding:10px;border-radius:8px;background:oklch(0.72 0.16 85 / 0.14);font-size:.68rem;line-height:1.55">
-        <b>⚠️ OpenRouter-avain puuttuu.</b> Lisää se Admin-välilehdellä, niin voit pyytää analyysin.
+      return `<div style="padding:10px;border-radius:8px;background:color-mix(in srgb,var(--c-warning) 14%,transparent);font-size:var(--t-sm);line-height:1.55">
+        <b>OpenRouter-avain puuttuu.</b> Lisää se Asetuksissa, niin voit pyytää analyysin.
       </div>`;
     }
     if (!matchCount) {
-      return `<div class="empty" style="font-size:.72rem">Ei otteluita analysoitavaksi.</div>`;
+      return `<div class="empty" style="font-size:var(--t-sm)">Ei otteluita analysoitavaksi.</div>`;
     }
-    return `<button class="btn btn-primary btn-block" onclick="window.BTL.ask()">🤖 Kysy LLM:ltä analyysi (${matchCount} ottelua)</button>`;
+    return `<button class="btn btn-primary btn-block" onclick="window.BTL.ask()">Kysy LLM:ltä analyysi (${matchCount} ottelua)</button>`;
   };
 
   const result = () => {
     if (state.status === 'error') {
       return `<div class="card" style="border-color:var(--c-danger)">
-        <div style="font-weight:700;font-size:.78rem;color:var(--c-danger)">Analyysi epäonnistui</div>
-        <div style="font-size:.68rem;color:var(--c-text-muted);margin-top:5px">${esc(state.error)}</div>
+        <div style="font-weight:700;font-size:var(--t-md);color:var(--c-danger)">Analyysi epäonnistui</div>
+        <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:5px">${esc(state.error)}</div>
       </div>`;
     }
     if (state.status !== 'done' || !state.text) return '';
     return `<div class="card">
-      <div class="row" style="font-size:.62rem;color:var(--c-text-muted);margin-bottom:6px">
-        <span>🤖 ${esc(state.model ?? '')}${usageLine()}</span>
+      <div class="row" style="font-size:var(--t-sm);color:var(--c-text-muted);margin-bottom:6px">
+        <span>${esc(state.model ?? '')}${usageLine()}</span>
         <span>${state.at ? new Date(state.at).toLocaleTimeString('fi') : ''}</span>
       </div>
-      <div style="font-size:.74rem;line-height:1.65">${renderMarkdown(state.text)}</div>
-      <div style="font-size:.6rem;color:var(--c-text-muted);margin-top:10px;padding-top:8px;border-top:1px dashed oklch(1 1 0/0.12)">
+      <div style="font-size:var(--t-md);line-height:1.65">${renderMarkdown(state.text)}</div>
+      <div style="font-size:var(--t-xs);color:var(--c-text-muted);margin-top:10px;padding-top:8px;border-top:1px solid var(--c-line)">
         Kielimallin tuottama teksti. Se ei näe kertoimia ennen omaa arviotaan, mutta se voi silti
         erehtyä, keksiä perusteluja tai olla eri mieltä kuin oma malli. Kohtele mielipiteenä.
       </div>
@@ -298,8 +298,8 @@ export function render(containerId = 'llm-content') {
   };
 
   el.innerHTML = `<div class="card">
-      <div class="row"><strong style="font-size:.82rem">🤖 Kysy LLM:ltä</strong>${hasKey ? '<span class="badge badge-green" style="font-size:.5rem">avain asetettu</span>' : '<span class="badge badge-muted" style="font-size:.5rem">ei avainta</span>'}</div>
-      <div style="font-size:.66rem;color:var(--c-text-muted);margin:6px 0 10px;line-height:1.55">
+      <div class="row"><strong style="font-size:var(--t-md)">Kysy LLM:ltä</strong>${hasKey ? '<span class="badge badge-green" style="font-size:var(--t-xs)">avain asetettu</span>' : '<span class="badge badge-muted" style="font-size:var(--t-xs)">ei avainta</span>'}</div>
+      <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin:6px 0 10px;line-height:1.55">
         Lähettää koko kierroksen datan — tunnusluvut, uutiset, oman mallin arvion ja markkinan hinnat —
         valitulle kielimallille ja pyytää analyysin. Myös avoimet vetosi lähetetään arvioitavaksi.
       </div>
@@ -367,30 +367,30 @@ export function renderForMatch(containerId, match, bets = []) {
 
   const button = () => {
     if (matchState.status === 'loading') {
-      return `<button class="btn btn-block" style="background:oklch(1 1 0/0.1);color:var(--c-text);font-size:.68rem" onclick="window.BTL.cancelMatch('${esc(match.id)}')">⏳ Analysoidaan… (peruuta)</button>`;
+      return `<button class="btn btn-sm btn-block" onclick="window.BTL.cancelMatch('${esc(match.id)}')">Analysoidaan… (peruuta)</button>`;
     }
     if (!hasKey) {
-      return `<div style="font-size:.65rem;color:var(--c-text-muted);padding:8px;background:oklch(1 1 0/0.04);border-radius:8px">
-        Lisää OpenRouter-avain Admin-välilehdellä käyttääksesi tätä ottelukohtaisesti.
+      return `<div style="font-size:var(--t-sm);color:var(--c-text-muted);padding:8px;background:var(--c-sunken);border-radius:8px">
+        Lisää OpenRouter-avain Asetuksissa käyttääksesi tätä ottelukohtaisesti.
       </div>`;
     }
-    return `<button class="btn btn-primary btn-block" style="font-size:.7rem" onclick="window.BTL.askMatch('${esc(match.id)}')">🤖 Kysy LLM:ltä tästä ottelusta</button>`;
+    return `<button class="btn btn-sm btn-primary btn-block" onclick="window.BTL.askMatch('${esc(match.id)}')">Kysy LLM:ltä tästä ottelusta</button>`;
   };
 
   const result = () => {
     if (matchState.status === 'error') {
-      return `<div style="margin-top:6px;padding:8px;border-radius:8px;background:oklch(0.52 0.22 25 / 0.12);border:1px solid var(--c-danger)">
-        <div style="font-weight:700;font-size:.7rem;color:var(--c-danger)">Analyysi epäonnistui</div>
-        <div style="font-size:.62rem;color:var(--c-text-muted);margin-top:4px">${esc(matchState.error)}</div>
+      return `<div style="margin-top:6px;padding:8px;border-radius:8px;background:color-mix(in srgb,var(--c-danger) 12%,transparent);border:1px solid var(--c-danger)">
+        <div style="font-weight:700;font-size:var(--t-sm);color:var(--c-danger)">Analyysi epäonnistui</div>
+        <div style="font-size:var(--t-sm);color:var(--c-text-muted);margin-top:4px">${esc(matchState.error)}</div>
       </div>`;
     }
     if (matchState.status !== 'done' || !matchState.text) return '';
-    return `<div style="margin-top:6px;padding:8px;background:oklch(1 1 0/0.04);border-radius:8px">
-      <div class="row" style="font-size:.58rem;color:var(--c-text-muted);margin-bottom:5px">
-        <span>🤖 ${esc(matchState.model ?? '')}${matchUsageLine(matchState)}</span>
+    return `<div style="margin-top:6px;padding:8px;background:var(--c-sunken);border-radius:8px">
+      <div class="row" style="font-size:var(--t-xs);color:var(--c-text-muted);margin-bottom:5px">
+        <span>${esc(matchState.model ?? '')}${matchUsageLine(matchState)}</span>
         <span>${matchState.at ? new Date(matchState.at).toLocaleTimeString('fi') : ''}</span>
       </div>
-      <div style="font-size:.7rem;line-height:1.6">${renderMarkdown(matchState.text)}</div>
+      <div style="font-size:var(--t-sm);line-height:1.6">${renderMarkdown(matchState.text)}</div>
     </div>`;
   };
 
@@ -424,7 +424,7 @@ async function askMatch(matchId) {
     const doneState = { status: 'done', text, error: null, model, usage, at: new Date().toISOString() };
     perMatchState.set(matchId, doneState);
     persistMatchState(matchId, doneState);
-    window.BT.toast('🤖 Analyysi valmis');
+    window.BT.toast('Analyysi valmis');
   } catch (err) {
     if (err.name === 'AbortError') {
       perMatchState.set(matchId, { status: 'idle', text: null, error: null, model: null, usage: null, at: null });
@@ -452,7 +452,7 @@ const publicApi = {
   cancelMatch,
   async ask() {
     const snapshot = getSnapshot();
-    if (!snapshot?.matches.length) return window.BT.toast('⚠️ Ei otteluita');
+    if (!snapshot?.matches.length) return window.BT.toast('Ei otteluita');
 
     controller = new AbortController();
     state = { status: 'loading', text: null, error: null, model: null, usage: null, at: null };
@@ -465,7 +465,7 @@ const publicApi = {
 
       state = { status: 'done', text, error: null, model, usage, at: new Date().toISOString() };
       localStorage.setItem(LAST_ANALYSIS, JSON.stringify(state));
-      window.BT.toast('🤖 Analyysi valmis');
+      window.BT.toast('Analyysi valmis');
     } catch (err) {
       if (err.name === 'AbortError') {
         state = { status: 'idle', text: null, error: null, model: null, usage: null, at: null };
@@ -485,12 +485,12 @@ const publicApi = {
     setApiKey(key);
     render();
     if (typeof window.renderAdmin === 'function') window.renderAdmin();
-    window.BT.toast(key ? '🔑 Avain tallennettu' : '🔑 Avain poistettu');
+    window.BT.toast(key ? 'Avain tallennettu' : 'Avain poistettu');
   },
   saveModel(model) {
     setModel(model);
     if (typeof window.renderAdmin === 'function') window.renderAdmin();
-    window.BT.toast(`🤖 Malli: ${model}`);
+    window.BT.toast(`Malli: ${model}`);
   },
   getApiKey,
   getModel,

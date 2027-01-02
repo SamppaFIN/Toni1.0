@@ -6,8 +6,8 @@
 # ja deployaa sen Pagesiin. Se on koko snapshot-arkkitehtuurin viimeinen palanen.
 #
 # Kaksi ajoa vuorokaudessa on tarkoituksellista:
-#   08:00 UTC — avauslinja
-#   14:00 UTC — lähellä iltapäivän aloituksia
+#   07:23 UTC — avauslinja
+#   13:37 UTC — lähellä iltapäivän aloituksia
 # Molemmat tallentuvat erikseen data/history/-kansioon, mikä antaa CLV-mittarille
 # (tiketti 33) avaus- ja sulkeutumiskertoimen vertailtavaksi.
 
@@ -15,8 +15,12 @@ name: Jalkapallosnapshot
 
 on:
   schedule:
-    - cron: '0 8 * * *'
-    - cron: '0 14 * * *'
+    # EI TASATUNTIA. GitHub ruuhkautuu tasatunneilta, ja vuodenvaihteessa 2026–27
+    # nämä ajot käynnistyivät 7–8 h myöhässä: päivän "avauslinja" haettiin vasta
+    # kun ottelut olivat alkamassa. Jos viive jatkuu, ajo pitää laukaista muualta
+    # (workflow_dispatch), koska GitHub ei takaa ajastuksen täsmällisyyttä.
+    - cron: '23 7 * * *'
+    - cron: '37 13 * * *'
   workflow_dispatch: # manuaalinen ajo
 
 # Vain yksi ajo kerrallaan: kaksi rinnakkaista committia samaan haaraan

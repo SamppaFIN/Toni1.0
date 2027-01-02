@@ -189,8 +189,8 @@ export function esc(s) {
 // ─── Value-lippujen esitys ────────────────────────────────────────────────
 
 export const FLAG_META = {
-  strong: { icon: '💎', label: 'Vahva signaali', badge: 'badge-green' },
-  candidate: { icon: '🟡', label: 'Kandidaatti', badge: 'badge-yellow' },
+  strong: { icon: '', label: 'Vahva signaali', badge: 'badge-green' },
+  candidate: { icon: '', label: 'Kandidaatti', badge: 'badge-yellow' },
   none: { icon: '', label: 'Ei arvoa', badge: 'badge-muted' },
 };
 

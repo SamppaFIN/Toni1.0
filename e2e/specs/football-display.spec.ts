@@ -2,7 +2,7 @@
 // (tiketti #39)
 
 import { test, expect, Page } from '@playwright/test';
-import { useFootball, resetState, useFixtureSnapshot } from '../helpers.js';
+import { useFootball, resetState, useFixtureSnapshot, openBooks } from '../helpers.js';
 
 async function openSection(page: Page, cardIndex: number, label: string) {
   const card = page.locator('#round-games .card').nth(cardIndex);
@@ -13,7 +13,7 @@ async function openSection(page: Page, cardIndex: number, label: string) {
 /** Käännä yksi näyttöasetus ja palaa Kierrokseen */
 async function toggleDisplay(page: Page, label: string) {
   await page.click('.tab[data-tab="admin"]');
-  await page.locator(`#admin-content button:has-text("${label}")`).first().click();
+  await page.locator(`#admin-content label.opt:has(b:text-is("${label}"))`).first().click();
   await page.click('.tab[data-tab="round"]');
 }
 
@@ -26,10 +26,10 @@ test.describe('Elo ja laskentaerittely', () => {
     await expect(page.locator('#round-games .card').first()).toBeVisible({ timeout: 10000 });
   });
 
-  test('Elo-luku näkyy suluissa joukkueen nimen perässä', async ({ page }) => {
+  test('Elo-luku näkyy joukkueen nimen rivillä', async ({ page }) => {
     const matchup = page.locator('#round-games .card').nth(2).locator('.matchup');
     // Molemmille joukkueille oma luku sulkeissa, muutosnuoli mukana
-    await expect(matchup).toContainText(/\(1[3-6]\d\d[▲▼·]\d+\)/);
+    await expect(matchup).toContainText(/Elo 1[3-6]\d\d/);
     const parens = await matchup.locator('span[title*="Kauden Elo"]').count();
     expect(parens).toBe(2);
   });
@@ -86,19 +86,20 @@ test.describe('Kerroinvärit erottavat parhaan hinnan ylikertoimesta', () => {
     await expect(page.locator('#round-games .card').first()).toBeVisible({ timeout: 10000 });
   });
 
-  test('paras hinta ilman valueta saa tähden muttei väritaustaa', async ({ page }) => {
+  test('paras hinta ilman valueta saa reunan muttei väritaustaa', async ({ page }) => {
     // Tämä on se korjaus jota käyttäjä pyysi: aiemmin jokainen paras hinta
     // näytti vihreältä vaikka odotusarvo oli negatiivinen
     const plainBest = page.locator('#round-games .bk-odds.best:not(.value-strong):not(.value-candidate):not(.value-elite)').first();
+    await openBooks(page);
     await expect(plainBest).toBeVisible();
-    await expect(plainBest).toContainText('⭐');
+    await expect(plainBest).toHaveAttribute('title', /paras hinta/);
 
     const bg = await plainBest.evaluate((el) => getComputedStyle(el).backgroundColor);
     // Läpinäkyvä tai täysin läpinäkyvä väri — ei täytettä
     expect(bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent').toBe(true);
   });
 
-  test('ylikerroin saa väritaustan ja value-ikonin, ei tähteä', async ({ page }) => {
+  test('ylikerroin merkitään keltaisella', async ({ page }) => {
     const value = page.locator('#round-games .bk-odds.value-strong, #round-games .bk-odds.value-candidate').first();
     await expect(value).toBeVisible();
     await expect(value).not.toContainText('⭐');
@@ -140,21 +141,22 @@ test.describe('Kerroinvärit erottavat parhaan hinnan ylikertoimesta', () => {
     // ylikerrointa, testi menisi läpi tyhjänä
     expect(expected.colored).toBeGreaterThan(0);
     const painted = await page.locator(
-      '#round-games .bk-odds.value-candidate, #round-games .bk-odds.value-strong, #round-games .bk-odds.value-elite'
+      '#round-games .odds-row .bk-odds.value-candidate, #round-games .odds-row .bk-odds.value-strong, #round-games .odds-row .bk-odds.value-elite'
     ).count();
     expect(painted).toBe(expected.colored);
-    expect(await page.locator('#round-games .bk-odds').count()).toBe(expected.cells);
+    expect(await page.locator('#round-games .odds-row .bk-odds').count()).toBe(expected.cells);
   });
 
   test('ruudussa näkyy oma odotusarvoprosentti', async ({ page }) => {
     // Väri ilman lukua jättäisi käyttäjän arvaamaan miksi ruutu on keltainen
-    const first = page.locator('#round-games .bk-odds').first();
+    await openBooks(page);
+    const first = page.locator('#round-games .odds-row .bk-odds').first();
     await expect(first.locator('.ev')).toBeVisible();
     await expect(first.locator('.ev')).toContainText('%');
   });
 
-  test('selite kertoo että tähti ei tarkoita kannattavaa vetoa', async ({ page }) => {
-    await expect(page.locator('#round-games')).toContainText('ei tarkoita että veto kannattaa');
+  test('selite kertoo mitä keltainen vaatii', async ({ page }) => {
+    await expect(page.locator('#round-games')).toContainText('prosenttiyksikön eron malliin ja markkinaan');
   });
 });
 
@@ -190,10 +192,9 @@ test.describe('Value-tieto joka kortilla', () => {
   test('ilman value-kohdetta kortti sanoo sen suoraan ja perustelee', async ({ page }) => {
     const card = page.locator('#round-games .card').filter({ hasText: 'Arsenal' });
     await expect(card).toContainText('Ei value-kohdetta');
-    await expect(card).toContainText('alle 3 %:n kynnyksen');
-    await expect(card).toContainText('panossuositusta ei anneta');
+    await expect(card).toContainText('kynnys on 3 %');
     // Panossuositusta euroina ei tarjota — se on value-rivin muoto
-    await expect(card).not.toContainText('· panos');
+    await expect(card.locator('.verdict')).not.toContainText('panos');
   });
 });
 
@@ -212,9 +213,12 @@ test.describe('Välilehtipalkki', () => {
     await expect(page.locator('#round-games .card').first()).toBeVisible({ timeout: 10000 });
 
     const bar = await page.locator('#tab-bar').boundingBox();
+    // Alapalkissa neljä päänäkymää ja Lisää, jonka takaa löytyvät loput
+    await expect(page.locator('.tab:visible')).toHaveCount(4);
+    await page.click('#tab-more');
     const tabs = page.locator('.tab:visible');
+    await expect(tabs).toHaveCount(8);
     const count = await tabs.count();
-    expect(count).toBeGreaterThanOrEqual(7);
 
     for (let i = 0; i < count; i++) {
       const box = await tabs.nth(i).boundingBox();
@@ -225,12 +229,14 @@ test.describe('Välilehtipalkki', () => {
     }
   });
 
-  test('Admin-välilehti on klikattavissa suoraan ilman vieritystä', async ({ page }) => {
+  test('Asetuksiin pääsee Lisää-valikosta ilman vieritystä', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/demo.html');
     await expect(page.locator('#round-games .card').first()).toBeVisible({ timeout: 10000 });
 
+    await page.click('#tab-more');
     await page.locator('.tab[data-tab="admin"]').click({ timeout: 3000 });
+    await expect(page.locator('#tab-extra')).toBeHidden();
     await expect(page.locator('#admin-content')).toContainText('Teema');
   });
 });
@@ -245,16 +251,16 @@ test.describe('Näyttöasetukset', () => {
   });
 
   test('Elo-luvut voi piilottaa ja palauttaa', async ({ page }) => {
-    await expect(page.locator('#round-games')).toContainText('📈 Elo');
+    await expect(page.locator('#round-games')).toContainText('Elo-ero');
     await toggleDisplay(page, 'Elo-luvut');
-    await expect(page.locator('#round-games')).not.toContainText('📈 Elo');
+    await expect(page.locator('#round-games')).not.toContainText('Elo-ero');
     await toggleDisplay(page, 'Elo-luvut');
-    await expect(page.locator('#round-games')).toContainText('📈 Elo');
+    await expect(page.locator('#round-games')).toContainText('Elo-ero');
   });
 
   test('kerroinvertailun voi piilottaa ilman että kortti hajoaa', async ({ page }) => {
     await toggleDisplay(page, 'Kerroinvertailu');
-    await expect(page.locator('#round-games .bk-odds')).toHaveCount(0);
+    await expect(page.locator('#round-games .books')).toHaveCount(0);
     // Kortit ovat yhä olemassa ja osiot toimivat
     await expect(page.locator('#round-games .card').nth(2)).toBeVisible();
     const card = await openSection(page, 2, 'Tunnusluvut');
@@ -275,24 +281,24 @@ test.describe('Näyttöasetukset', () => {
   });
 
   test('asetukset säilyvät sivun päivityksen yli', async ({ page }) => {
-    await toggleDisplay(page, 'Todennäköisyyspalkki');
-    await expect(page.locator('#round-games .progress-bar')).toHaveCount(0);
+    await toggleDisplay(page, 'Tunnusluvut');
+    await expect(page.locator('#round-games button:has-text("Tunnusluvut")')).toHaveCount(0);
 
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.locator('#round-games .card').first()).toBeVisible({ timeout: 10000 });
-    await expect(page.locator('#round-games .progress-bar')).toHaveCount(0);
+    await expect(page.locator('#round-games button:has-text("Tunnusluvut")')).toHaveCount(0);
   });
 
   test('palauta oletukset tuo kaiken takaisin', async ({ page }) => {
     await toggleDisplay(page, 'Elo-luvut');
     await toggleDisplay(page, 'Uutiset');
-    await expect(page.locator('#round-games')).not.toContainText('📈 Elo');
+    await expect(page.locator('#round-games')).not.toContainText('Elo-ero');
 
     await page.click('.tab[data-tab="admin"]');
     await page.click('#admin-content button:has-text("Palauta oletukset")');
     await page.click('.tab[data-tab="round"]');
 
-    await expect(page.locator('#round-games')).toContainText('📈 Elo');
+    await expect(page.locator('#round-games')).toContainText('Elo-ero');
     await expect(page.locator('#round-games button:has-text("Uutiset")').first()).toBeVisible();
   });
 

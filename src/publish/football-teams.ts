@@ -8,8 +8,7 @@
 // puolustusvoimat oikeasta datasta (strength.ts, Poisson-malliin). Tässä sama
 // voima näytetään KOKO sarjalle taulukkona, ei vain päivän otteluiden joukkueille.
 //
-// Sarja on kiinnitetty Valioliigaan (soccer_epl) ensimmäisenä oikean datan
-// kohteena — Veikkausliiga-koodiin ei kosketa.
+// Julkaistavat sarjat: Liiga (Liiga.fi) ja Valioliiga, ks. TEAM_TABLES.
 
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { writeFileSync } from 'node:fs';
@@ -20,8 +19,6 @@ import { strengthForTeam, StrengthResult } from '../analyze/strength.js';
 import { teamRef } from '../ingest/odds-football.js';
 import { EloLookup, fetchEloMapFor, eloKeyFor, normalizeClubName } from './live-snapshot.js';
 import { STARTING_ELO } from '../analyze/season-elo.js';
-
-const SPORT_KEY = 'soccer_epl';
 
 export const TEAMS_SCHEMA_VERSION = 1;
 
@@ -128,34 +125,46 @@ export function buildTeamsFile(pair: LeagueStatsPair, elo: EloLookup | null = nu
   };
 }
 
-export function writeTeamsFile(publicDir: string, file: FootballTeamsFile): string {
-  const dest = path.join(publicDir, 'data', 'football-teams.json');
+/** Sarjat joista taulukko julkaistaan, ja tiedosto johon se kirjoitetaan */
+export const TEAM_TABLES = [
+  { sportKey: 'icehockey_liiga', file: 'liiga-teams.json' },
+  { sportKey: 'soccer_epl', file: 'football-teams.json' },
+];
+
+export function writeTeamsFile(publicDir: string, file: FootballTeamsFile, name = 'football-teams.json'): string {
+  const dest = path.join(publicDir, 'data', name);
   writeFileSync(dest, JSON.stringify(file, null, 2), 'utf8');
   return dest;
 }
 
+/** Yksi sarja. Palauttaa false jos lähdettä ei saatu — toinen sarja haetaan silti. */
+async function publishTable(publicDir: string, sportKey: string, name: string): Promise<boolean> {
+  try {
+    const pair = await fetchStatsFor(sportKey);
+    if (!pair) {
+      console.error(`[Joukkuetaulukko] ${sportKey}: tilastolähdettä ei saatu (FOOTBALL_DATA_TOKEN puuttuu tai haku epäonnistui) — ei julkaistu`);
+      return false;
+    }
+    // Elo on lisatieto: jos sen lahde pettaa, taulukko julkaistaan ilman sita
+    let elo: EloLookup | null = null;
+    try {
+      elo = await fetchEloMapFor(sportKey);
+    } catch (err) {
+      console.warn(`::warning::[Joukkuetaulukko] ${sportKey}: Elo-lukuja ei saatu: ${(err as Error).message}`);
+    }
+    const file = buildTeamsFile(pair, elo);
+    const dest = writeTeamsFile(publicDir, file, name);
+    console.log(`[Joukkuetaulukko] ${file.league} ${file.season}: ${file.teams.length} joukkuetta → ${dest}`);
+    return true;
+  } catch (err) {
+    console.error(`::warning::[Joukkuetaulukko] ${sportKey}: haku epäonnistui: ${(err as Error).message}`);
+    return false;
+  }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public');
-
-  fetchStatsFor(SPORT_KEY)
-    .then(async (pair) => {
-      if (!pair) {
-        console.error(`[Joukkuetaulukko] ${SPORT_KEY}: tilastolähdettä ei saatu (FOOTBALL_DATA_TOKEN puuttuu tai haku epäonnistui) — ei julkaistu`);
-        process.exit(1);
-      }
-      // Elo on lisatieto: jos ESPN pettaa, taulukko julkaistaan ilman sita
-      let elo: EloLookup | null = null;
-      try {
-        elo = await fetchEloMapFor(SPORT_KEY);
-      } catch (err) {
-        console.warn(`[Joukkuetaulukko] Elo-lukuja ei saatu: ${(err as Error).message}`);
-      }
-      const file = buildTeamsFile(pair, elo);
-      const dest = writeTeamsFile(publicDir, file);
-      console.log(`[Joukkuetaulukko] ${file.league} ${file.season}: ${file.teams.length} joukkuetta → ${dest}`);
-    })
-    .catch((err) => {
-      console.error('[Joukkuetaulukko] Haku epäonnistui:', err.message);
-      process.exit(1);
-    });
+  let ok = true;
+  for (const t of TEAM_TABLES) ok = (await publishTable(publicDir, t.sportKey, t.file)) && ok;
+  if (!ok) process.exitCode = 1;
 }

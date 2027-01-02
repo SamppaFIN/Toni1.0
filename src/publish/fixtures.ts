@@ -25,9 +25,10 @@ import { config } from '../config.js';
 import { leagueFor, leagueName } from '../leagues.js';
 import { normalizeClubName } from './live-snapshot.js';
 import { fetchVeikkausliigaFixtures } from '../ingest/fixtures-veikkausliiga.js';
-import { Snapshot } from '../types-football.js';
-
-const BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
+import { fetchEspnEvents } from '../ingest/results-espn.js';
+import { outcomeOf } from '../ingest/results.js';
+import { regulationScore, LiigaApiGame } from '../ingest/stats-liiga.js';
+import { MarketSide, Snapshot } from '../types-football.js';
 
 /** Kuinka monta päivää taaksepäin kalenteri ulottuu (menneet kierrokset) */
 export const DAYS_BACK = 21;
@@ -49,6 +50,12 @@ export interface FixtureMatch {
   status: 'upcoming' | 'live' | 'finished';
   home_score: number | null;
   away_score: number | null;
+  /**
+   * 1X2-tulos silloin kun se EI ole luettavissa lukemasta. Liigan lukema
+   * sisältää jatkoajan maalin, mutta 1X2 ratkeaa varsinaisella peliajalla:
+   * 3–2 jatkoajalla on vetona tasapeli.
+   */
+  outcome?: MarketSide;
   /** Onko kohteelle julkaistu kertoimia */
   has_odds: boolean;
 }
@@ -82,10 +89,6 @@ interface EspnEvent {
   date?: string;
   status?: { type?: { state?: string; completed?: boolean } };
   competitions?: Array<{ competitors?: EspnCompetitor[] }>;
-}
-
-function ymd(d: Date): string {
-  return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`;
 }
 
 /**
@@ -193,8 +196,11 @@ async function veikkausliigaFixtures(now: Date, from: Date, to: Date): Promise<F
  */
 async function liigaFixtures(now: Date, from: Date, to: Date): Promise<FixtureMatch[]> {
   const { fetchLiigaGames } = await import('../ingest/stats-liiga.js');
-  const games = await fetchLiigaGames(now);
+  return liigaToFixtures(await fetchLiigaGames(now), from, to);
+}
 
+/** Puhdas muunnos — testattavissa ilman verkkoa */
+export function liigaToFixtures(games: LiigaApiGame[], from: Date, to: Date): FixtureMatch[] {
   const out: FixtureMatch[] = [];
   for (const g of games) {
     const home = g.homeTeam?.teamName?.trim();
@@ -204,6 +210,11 @@ async function liigaFixtures(now: Date, from: Date, to: Date): Promise<FixtureMa
     const kickoff = new Date(g.start).toISOString();
     const t = Date.parse(kickoff);
     if (t < from.getTime() || t > to.getTime()) continue;
+
+    const hg = g.homeTeam?.goals ?? null;
+    const ag = g.awayTeam?.goals ?? null;
+    const settled = g.ended && hg !== null && ag !== null;
+    const reg = settled ? regulationScore(hg, ag, g.finishedType) : null;
 
     out.push({
       espn_id: `liiga-${g.id}`,
@@ -217,21 +228,14 @@ async function liigaFixtures(now: Date, from: Date, to: Date): Promise<FixtureMa
       // Liiga.fi ei erottele "kaynnissa"-tilaa yhdella kentalla samoin kuin
       // ESPN; sama yksinkertaistus kuin Palloliiton lahteessa (#85).
       status: g.ended ? 'finished' : 'upcoming',
-      home_score: g.ended ? (g.homeTeam?.goals ?? null) : null,
-      away_score: g.ended ? (g.awayTeam?.goals ?? null) : null,
+      home_score: g.ended ? hg : null,
+      away_score: g.ended ? ag : null,
+      ...(reg ? { outcome: outcomeOf(reg.home, reg.away) } : {}),
       has_odds: false,
     });
   }
 
   return out;
-}
-
-async function fetchLeagueFixtures(espnCode: string, from: Date, to: Date): Promise<EspnEvent[]> {
-  const url = `${BASE}/${espnCode}/scoreboard?dates=${ymd(from)}-${ymd(to)}&limit=500`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`ESPN ${espnCode}: ${res.status} ${res.statusText}`);
-  const data = (await res.json()) as { events?: EspnEvent[] };
-  return data.events ?? [];
 }
 
 // ─── Kertoimien liittäminen ───────────────────────────────────────────────
@@ -411,13 +415,13 @@ export async function buildFixtures(publicDir: string, now = new Date()): Promis
       continue;
     }
     try {
-      const events = await fetchLeagueFixtures(league.espn, from, to);
+      const events = await fetchEspnEvents<EspnEvent>(league.espn, from, to);
       const parsed = parseFixtures(events, sportKey, now);
       all.push(...parsed);
       console.log(`[Fixtures] ${league.name}: ${parsed.length} ottelua`);
     } catch (err) {
       // Yhden sarjan pettäminen ei saa tyhjentää koko kalenteria
-      console.warn(`[Fixtures] ${league.name} epäonnistui: ${(err as Error).message}`);
+      console.warn(`::warning::[Fixtures] ${league.name} epäonnistui: ${(err as Error).message}`);
     }
   }
 

@@ -101,12 +101,42 @@ export function parseEspnResults(events: EspnEvent[]): SeasonMatch[] {
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-async function fetchRange(leagueCode: string, from: Date, to: Date): Promise<EspnEvent[]> {
-  const url = `${BASE}/${leagueCode}/scoreboard?dates=${ymd(from)}-${ymd(to)}&limit=500`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`ESPN ${leagueCode}: ${res.status} ${res.statusText}`);
-  const data = (await res.json()) as { events?: EspnEvent[] };
-  return data.events ?? [];
+/** Kuukaudet jotka aikaväli koskettaa, ESPN:n muodossa YYYYMM */
+export function espnMonths(from: Date, to: Date): string[] {
+  const out: string[] = [];
+  const d = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), 1));
+  while (d <= to) {
+    out.push(ymd(d).slice(0, 6));
+    d.setUTCMonth(d.getUTCMonth() + 1);
+  }
+  return out;
+}
+
+/**
+ * Sarjan tapahtumat aikaväliltä, KUUKAUSI KERRALLAAN.
+ *
+ * ESPN lakkasi hyväksymästä päivävälejä (`dates=20260701-20270101`) syyskuun
+ * 2026 puolivälissä: vastaus on 400 Bad Request. Koska vaihe ei saa kaataa
+ * ajoa, tulokset, Elo ja kalenteri jäivät hiljaa päivittymättä kolme ja puoli
+ * kuukautta. Kuukausi (`dates=202612`) ja yksittäinen päivä toimivat.
+ *
+ * Yhdenkin kuukauden puuttuminen heittää virheen: vajaa kausi tuottaisi väärän
+ * Elon joka näyttäisi oikealta.
+ */
+export async function fetchEspnEvents<T extends { date?: string }>(leagueCode: string, from: Date, to: Date): Promise<T[]> {
+  const pages = await Promise.all(
+    espnMonths(from, to).map(async (month) => {
+      const res = await fetch(`${BASE}/${leagueCode}/scoreboard?dates=${month}&limit=500`);
+      if (!res.ok) throw new Error(`ESPN ${leagueCode} ${month}: ${res.status} ${res.statusText}`);
+      return ((await res.json()) as { events?: T[] }).events ?? [];
+    })
+  );
+  const first = ymd(from);
+  const last = ymd(to);
+  return pages.flat().filter((e) => {
+    const day = (e.date ?? '').slice(0, 10).replaceAll('-', '');
+    return day >= first && day <= last;
+  });
 }
 
 /**
@@ -119,7 +149,7 @@ export async function fetchSeasonResultsEspn(sportKey: string, now = new Date())
 
   const from = seasonStart(now);
   const key = `espn-results-${code}-${ymd(from)}-${ymd(now)}`;
-  const events = await cached(key, () => fetchRange(code, from, now), 3600_000);
+  const events = await cached(key, () => fetchEspnEvents<EspnEvent>(code, from, now), 3600_000);
   return parseEspnResults(events);
 }
 

@@ -521,15 +521,23 @@ export async function buildReviews(publicDir: string, now = new Date()): Promise
     if (code) espnById.set(f.match_id, { espnId: f.espn_id, code });
   }
 
-  const settled = history.matches.filter((m) => m.result);
+  // Liigalla on omat jälkiarvionsa (liiga-reviews-build.ts) — ei kahteen kertaan
+  const settled = history.matches.filter((m) => m.result && m.sport_key !== 'icehockey_liiga');
   console.log(`[Reviews] ${settled.length} ratkennutta ottelua · ${espnById.size} ESPN-liitosta`);
 
   const reviews: MatchReview[] = [];
   let withTimeline = 0;
 
+  // Kalenteri ulottuu kolme viikkoa taakse, joten vanhemman ottelun ESPN-ID:tä
+  // ei enää löydy. Kerran haettu maaliaikajana säilytetään edellisestä ajosta.
+  const previous = readJson<ReviewsFile>(path.join(dataDir, 'reviews.json'));
+  const knownGoals = new Map(
+    (previous?.rounds ?? []).flatMap((r) => r.matches).filter((m) => m.has_timeline).map((m) => [m.match_id, m.goals])
+  );
+
   for (const t of settled) {
     const ref = espnById.get(t.match_id);
-    const goals = ref ? await fetchGoals(ref.code, ref.espnId) : null;
+    const goals = knownGoals.get(t.match_id) ?? (ref ? await fetchGoals(ref.code, ref.espnId) : null);
     if (goals?.length) withTimeline++;
     const review = buildMatchReview(t, goals);
     if (review) reviews.push(review);

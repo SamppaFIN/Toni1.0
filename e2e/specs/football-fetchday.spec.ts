@@ -146,6 +146,6 @@ test.describe('Tulevan paivan ennakkohaku', () => {
       await expect(page.locator('#day-preview')).toContainText('Ei otteluita', { timeout: 10000 });
     }
     // Navigointi toimii yha
-    await expect(page.locator('#round-games button:has-text("Tänään")').first()).toBeVisible();
+    await expect(page.locator('#round-games button:has-text("palaa tähän päivään")').first()).toBeVisible();
   });
 });
