@@ -27,7 +27,7 @@
 
 import { esc, sportMode } from './snapshot.js';
 
-const SELECTED_KEY = 'bt_timeline_day';
+const HANDOFF_KEY = 'bt_timeline_keep';
 
 let calendar = null;
 let loadState = 'idle'; // idle | loading | ready | failed
@@ -46,21 +46,36 @@ export function shiftDay(date, days) {
   return todayKey(d);
 }
 
-/** Valittu päivä, tai null jos käyttäjä ei ole valinnut */
+// Valinta elää vain tämän sivulatauksen ajan: sivu avautuu aina tähän päivään.
+// Aiemmin päivä jäi localStorageen, ja seuraavana aamuna edessä oli eilinen.
+let chosen = null;
+let chosenOn = null;
+
+// Poikkeus: lajin vaihto lataa sivun uudelleen, eikä katsottu päivä saa vaihtua siitä
+try {
+  localStorage.removeItem('bt_timeline_day');
+  setSelectedDay(sessionStorage.getItem(HANDOFF_KEY));
+  sessionStorage.removeItem(HANDOFF_KEY);
+} catch {
+  /* selaimen tallennus estetty: avataan tähän päivään */
+}
+
+/** Valittu päivä, tai null jos käyttäjä ei ole valinnut. Vanhenee vuorokauden vaihtuessa. */
 export function getSelectedDay() {
-  try {
-    return localStorage.getItem(SELECTED_KEY) || null;
-  } catch {
-    return null;
-  }
+  return chosenOn === todayKey() ? chosen : null;
 }
 
 export function setSelectedDay(date) {
+  chosen = date || null;
+  chosenOn = todayKey();
+}
+
+/** Säilytä valinta seuraavan latauksen yli */
+export function keepDay() {
   try {
-    if (date) localStorage.setItem(SELECTED_KEY, date);
-    else localStorage.removeItem(SELECTED_KEY);
+    if (getSelectedDay()) sessionStorage.setItem(HANDOFF_KEY, getSelectedDay());
   } catch {
-    /* privaatti-ikkuna: valinta toimii istunnon ajan */
+    /* ei tallennusta: lajin vaihto palaa tähän päivään */
   }
 }
 
@@ -400,8 +415,18 @@ export function select(date) {
 }
 
 if (typeof window !== 'undefined') {
+  // Puhelimen selain jättää sivun auki yön yli. Kun siihen palataan uutena
+  // päivänä, haetaan uuden päivän kohteet eikä näytetä eilistä.
+  const openedOn = todayKey();
+  const refreshOnNewDay = () => {
+    if (document.visibilityState === 'visible' && todayKey() !== openedOn) location.reload();
+  };
+  document.addEventListener('visibilitychange', refreshOnNewDay);
+  window.addEventListener('pageshow', refreshOnNewDay);
+
   window.BTL2 = {
     load,
+    keepDay,
     select,
     renderNav,
     renderDayFixtures,
